@@ -6,7 +6,7 @@
 <title>Dylan Encarnacion Pell — Engineering Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -17,27 +17,30 @@
   <div class="wrap">
     <div class="masthead-top">
       <img class="headshot" src="assets/images/headshot.png" alt="Dylan Encarnacion Pell">
-      <div class="masthead-id">
+      <div>
         <p class="eyebrow">Engineering Portfolio</p>
         <h1>Dylan Encarnacion Pell</h1>
         <p class="role">Mechanical Engineering · Liquid Propulsion &amp; Fluid Systems</p>
       </div>
     </div>
-    <p class="thesis">I design, build, and test liquid rocket propulsion hardware. My work has moved from single components, to owning the feed system on a vehicle that flew, to leading the architecture of a full cryogenic fluid system.
+    <p class="thesis">I design, build, and test liquid rocket propulsion hardware, from single components to the feed system on a vehicle that flew to a full cryogenic fluid system.
 </p>
     <ul class="contact">
-      <li>Los Angeles, CA</li>
-      <li><a href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a></li>
+      <li><a class="btn btn-primary" href="Dylan_Pell_Portfolio.pdf">Download PDF</a></li>
+      <li><a class="btn" href="mailto:d.pell016@gmail.com">Email</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/dylan-pell">LinkedIn</a></li>
       
-      <li><a href="https://www.linkedin.com/in/dylan-pell">LinkedIn</a></li>
-      <li><a href="Dylan_Pell_Portfolio.pdf">Download PDF</a></li>
+      <li class="loc">Los Angeles, CA</li>
     </ul>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="intro">This portfolio is organized as a timeline. Each project records the problem, the constraints, the reasoning behind the design decisions, and how the result was validated. The through line is a progression in liquid propulsion, from component design, to owning the feed system on a vehicle that flew, to leading full-system architecture on a cryogenic stand. Alongside the hardware are the analysis tools I built for my teams to design against, and a professional R&amp;D internship that applied the same discipline, defining what good enough means and proving it, to a sourcing decision rather than a rocket.
+  <div class="section-label">
+    <h2>Projects</h2>
+    <p>Newest first. Each covers the problem, the key decisions, and how it was proven.
 </p>
+  </div>
 
   <ol class="timeline">
     
@@ -46,17 +49,15 @@
         <span class="bubble"><span class="tag">FS-03</span></span>
       </div>
       <article class="card">
-        <p class="period">2026 - Present <span class="live">active</span></p>
+        <p class="card-meta">
+          <span>2026 - Present</span><span class="sep">/</span><span>Highlander Space Program, UC Riverside</span>
+          <span class="live">Active</span>
+        </p>
         <h2><a href="clementine.html">Project Clementine</a></h2>
         <p class="subtitle">LOX / Ethanol Liquid Bipropellant Rocket</p>
-        <p class="role-line">Vice President; previously Lead Fluid Systems Engineer · Highlander Space Program, UC Riverside</p>
-        <p class="summary">Developed the P&amp;ID for a cryogenic LOX and ethanol fluid system, from component selection and pressure schedule through installation on the fluids test wall.
+        <p class="summary">Led the P&amp;ID for a cryogenic LOX and ethanol fluid system, from component selection and pressure schedule through installation on the test wall.
 </p>
         
-        
-        <ul class="skills"><li>P&amp;ID architecture</li><li>Cryogenic fluid systems</li><li>Pneumatics and regulators</li><li>Instrumentation and DAQ</li><li>Hazard analysis</li></ul>
-        
-        <a class="more" href="clementine.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -65,17 +66,15 @@
         <span class="bubble"><span class="tag">TM-01</span></span>
       </div>
       <article class="card">
-        <p class="period">2026 - Present <span class="live">active</span></p>
+        <p class="card-meta">
+          <span>2026 - Present</span><span class="sep">/</span><span>Personal project</span>
+          <span class="live">Active</span>
+        </p>
         <h2><a href="turbopump.html">Project Turbopump</a></h2>
         <p class="subtitle">Electric-drive propellant pumps, from first principles to first prints</p>
-        <p class="role-line">Sole designer · Personal project</p>
-        <p class="summary">A self-directed design of the pump end of a rocket turbopump for Clementine&#39;s 8.8 kN ethanol/LOX engine, driven electrically for now with turbine drive as a later phase. I took it from engine data sheets to a full first-cut LOX pump, a reusable sizing tool, and the first 3D-printed hardware, deriving every number from first principles and logging every decision, correction, and mistake along the way.
+        <p class="summary">A self-directed pump design for Clementine&#39;s 8.8 kN ethanol/LOX engine, electrically driven for now. Engine data to a first-cut LOX pump, a reusable sizing tool, and the first 3D-printed hardware, with every number derived from first principles.
 </p>
         
-        
-        <ul class="skills"><li>Turbomachinery design</li><li>Requirements derivation</li><li>Cavitation and NPSH analysis</li><li>Rotordynamics</li><li>Parametric CAD (Python / CadQuery)</li><li>Test planning and safety engineering</li></ul>
-        
-        <a class="more" href="turbopump.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -84,21 +83,19 @@
         <span class="bubble"><span class="tag">FS-02</span></span>
       </div>
       <article class="card">
-        <p class="period">2025 - 2026</p>
+        <p class="card-meta">
+          <span>2025 - 2026</span><span class="sep">/</span><span>Highlander Space Program, UC Riverside</span>
+          
+        </p>
         <h2><a href="poseidon.html">Project Poseidon</a></h2>
         <p class="subtitle">N₂O / Ethanol Liquid Bipropellant Rocket</p>
-        <p class="role-line">Lead Fluid Systems Engineer · Highlander Space Program, UC Riverside</p>
-        <p class="summary">Built the pressure vessel and designed, built, and validated the integrated feed system for UCR&#39;s first liquid bipropellant rocket. First place for Most Efficient Liquid Engine at the 2025 FAR-OUT competition; 7,340 ft flight.
+        <p class="summary">Built the pressure vessel and the integrated feed system for UCR&#39;s first liquid bipropellant rocket, which won Most Efficient Liquid Engine at FAR-OUT 2025.
 </p>
         
         <dl class="results">
-          <div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Advanced Propulsion Rocketry Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div>
+          <div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div>
         </dl>
         
-        
-        <ul class="skills"><li>Pressure vessel fabrication</li><li>Structural analysis</li><li>Feed system integration</li><li>Cold flow and static fire testing</li><li>Design for manufacture</li></ul>
-        
-        <a class="more" href="poseidon.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -107,17 +104,15 @@
         <span class="bubble"><span class="tag">SW-01</span></span>
       </div>
       <article class="card">
-        <p class="period">2025 - Present <span class="live">active</span></p>
+        <p class="card-meta">
+          <span>2025 - Present</span><span class="sep">/</span><span>Highlander Space Program, UC Riverside</span>
+          <span class="live">Active</span>
+        </p>
         <h2><a href="sizing-tool.html">Fluid System Sizing &amp; Trade Study Tool</a></h2>
         <p class="subtitle">Python / MATLAB design automation</p>
-        <p class="role-line">Author · Highlander Space Program, UC Riverside</p>
-        <p class="summary">Automated the fluid system sizing calculation so the team could iterate designs from the physics in seconds instead of hours of hand calculation.
+        <p class="summary">Automated fluid system sizing so the team can compare designs in seconds instead of hours of hand calculation.
 </p>
         
-        
-        <ul class="skills"><li>Python</li><li>MATLAB</li><li>Fluid mechanics</li><li>Trade studies</li><li>Design automation</li></ul>
-        
-        <a class="more" href="sizing-tool.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -126,17 +121,15 @@
         <span class="bubble"><span class="tag">RD-01</span></span>
       </div>
       <article class="card">
-        <p class="period">Jul 2025 - Oct 2025</p>
+        <p class="card-meta">
+          <span>Jul 2025 - Oct 2025</span><span class="sep">/</span><span>Spectrum Killian Dental Lab Alliance (SKDLA)</span>
+          
+        </p>
         <h2><a href="skdla.html">Supplier Cost-Benefit Analysis &amp; Validation</a></h2>
         <p class="subtitle">Materials sourcing for 3D-printed dental prosthetics</p>
-        <p class="role-line">Engineering Research &amp; Development Intern · Spectrum Killian Dental Lab Alliance (SKDLA)</p>
-        <p class="summary">Ran a cost-benefit analysis of an alternative supplier&#39;s materials for 3D-printed dental prosthetics and led a side-by-side validation test confirming the alternative met quality standards. The analysis quantified more than a 30% material cost reduction, six figures in projected annual savings, and drove the sourcing decision.
+        <p class="summary">Ran a cost-benefit analysis and side-by-side validation of an alternative supplier&#39;s material, showing equal quality at over 30% lower material cost, six figures a year.
 </p>
         
-        
-        <ul class="skills"><li>Cost-benefit analysis</li><li>Trade studies</li><li>Validation testing</li><li>Technical reporting</li><li>Standard operating procedures</li></ul>
-        
-        <a class="more" href="skdla.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -145,17 +138,15 @@
         <span class="bubble"><span class="tag">MF-01</span></span>
       </div>
       <article class="card">
-        <p class="period">2025</p>
+        <p class="card-meta">
+          <span>2025</span><span class="sep">/</span><span>Highlander Space Program, UC Riverside</span>
+          
+        </p>
         <h2><a href="drill-jig.html">Bulkhead Drill Jig</a></h2>
         <p class="subtitle">Overnight fixture design under a test deadline</p>
-        <p class="role-line">Designer and machinist · Highlander Space Program, UC Riverside</p>
-        <p class="summary">Designed and manufactured a drill jig overnight to locate the bulkhead holes on the pressure vessel so a scheduled hot fire could proceed on time.
+        <p class="summary">Designed and made a drill jig overnight to locate the pressure vessel&#39;s bulkhead holes so the scheduled hot fire could go ahead.
 </p>
         
-        
-        <ul class="skills"><li>Fixture design</li><li>Machining</li><li>Geometric tolerancing</li><li>Rapid turnaround</li></ul>
-        
-        <a class="more" href="drill-jig.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -164,17 +155,15 @@
         <span class="bubble"><span class="tag">ST-01</span></span>
       </div>
       <article class="card">
-        <p class="period">2024 - 2025</p>
+        <p class="card-meta">
+          <span>2024 - 2025</span><span class="sep">/</span><span>Highlander Space Program, UC Riverside</span>
+          
+        </p>
         <h2><a href="copv.html">Composite Overwrapped Pressure Vessel Study</a></h2>
         <p class="subtitle">Carbon fiber overwrap testing for higher tank pressure</p>
-        <p class="role-line">General Member · Highlander Space Program, UC Riverside</p>
-        <p class="summary">Designed two bulkheads and a drill jig in SolidWorks to cap a small test pressure vessel, then worked with two teammates to assemble it and overwrap it in carbon fiber, studying how much a COPV could raise allowable tank pressure for Project Poseidon.
+        <p class="summary">Designed the bulkheads and drill jig for a small test vessel, then helped overwrap it in carbon fiber to see if a COPV could raise Poseidon&#39;s allowable tank pressure.
 </p>
         
-        
-        <ul class="skills"><li>SolidWorks</li><li>Pressure vessel design</li><li>Carbon fiber composites</li><li>Composite layup</li><li>Design for manufacture</li></ul>
-        
-        <a class="more" href="copv.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -183,17 +172,15 @@
         <span class="bubble"><span class="tag">MD-01</span></span>
       </div>
       <article class="card">
-        <p class="period">2024 - 2025</p>
+        <p class="card-meta">
+          <span>2024 - 2025</span><span class="sep">/</span><span>Formula SAE, UC Riverside</span>
+          
+        </p>
         <h2><a href="fsae-upright.html">Formula SAE Suspension Upright</a></h2>
         <p class="subtitle">Three design iterations for manufacturability</p>
-        <p class="role-line">Suspension Engineer · Formula SAE, UC Riverside</p>
-        <p class="summary">Took a high-precision suspension upright through three design cycles in SolidWorks, improving manufacturability roughly 25% by reducing machining complexity and improving feature accessibility.
+        <p class="summary">Took a precision suspension upright through three SolidWorks iterations, improving manufacturability about 25% while keeping critical tolerances.
 </p>
         
-        
-        <ul class="skills"><li>SolidWorks</li><li>Design for manufacture</li><li>Machining processes</li><li>Iterative design</li></ul>
-        
-        <a class="more" href="fsae-upright.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -202,17 +189,15 @@
         <span class="bubble"><span class="tag">RS-01</span></span>
       </div>
       <article class="card">
-        <p class="period">Sep 2024 - Dec 2024</p>
+        <p class="card-meta">
+          <span>Sep 2024 - Dec 2024</span><span class="sep">/</span><span>NASA MCA L&#39;SPACE Academy</span>
+          
+        </p>
         <h2><a href="lspace.html">NASA L&#39;SPACE Mission Concept Academy</a></h2>
         <p class="subtitle">Power systems research for a space rover concept</p>
-        <p class="role-line">Electrical Engineer (team-selected) · NASA MCA L&#39;SPACE Academy</p>
-        <p class="summary">Selected as team Electrical Engineer; developed mission proposals and researched power generation and storage options for a space rover concept.
+        <p class="summary">Team-selected Electrical Engineer; researched power generation and storage for a space rover concept and contributed to mission proposals.
 </p>
         
-        
-        <ul class="skills"><li>Systems trade studies</li><li>Power systems</li><li>Technical proposal writing</li></ul>
-        
-        <a class="more" href="lspace.html">Read the design rationale &rarr;</a>
       </article>
     </li>
     
@@ -220,7 +205,8 @@
 </main>
 
 <footer class="wrap foot">
-  <p>Dylan Encarnacion Pell · d.pell016@gmail.com</p>
+  <p>Dylan Encarnacion Pell</p>
+  <p><a href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a></p>
 </footer>
 
 

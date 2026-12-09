@@ -10,8 +10,8 @@ status: complete
 order: 6
 featured: true
 summary: >
-  Designed and manufactured a drill jig overnight to locate the bulkhead holes on the
-  pressure vessel so a scheduled hot fire could proceed on time.
+  Designed and made a drill jig overnight to locate the pressure vessel's bulkhead holes so
+  the scheduled hot fire could go ahead.
 skills:
   - Fixture design
   - Machining
@@ -28,48 +28,38 @@ images:
 
 ## The problem
 
-The night before we were due to travel out and hot fire the rocket, the pressure vessel
-was not prepped. The bulkheads could not be installed because the holes at the ends had
-not been drilled. Without those holes there was no vessel, and without the vessel there
-was no test.
+The night before we left to hot fire the rocket, the pressure vessel's bulkhead holes had not
+been drilled. No holes, no vessel. No vessel, no test.
 
 ## Constraints
 
-- **One night.** The team was leaving in the morning.
-- **No second chance on the part.** This was the flight pressure vessel. A misplaced hole
-  would scrap a component we could not replace before the test.
-- **Repeatability across both ends**, and hole positions accurate enough that the
-  bulkhead fastener pattern would actually line up.
+- **One night.** The team left in the morning.
+- **No spare part.** This was the flight vessel. One misplaced hole would scrap it.
+- **Both ends had to match**, accurately enough for the bulkhead fasteners to line up.
 
 ## Design decisions
 
-The instinct under time pressure is to mark out the holes by hand and drill. I did not,
-because hand layout puts the positional accuracy of a flight part in a scribe line and a
-steady hand, and it has to be repeated independently at both ends. Each layout is a fresh
-opportunity to be wrong.
+The quick option was to mark the holes by hand and drill. I did not: that puts a flight
+part's accuracy in a scribe line, twice, once per end.
 
-A jig moves the accuracy problem off the part and into a fixture. The hole pattern is
-established once, in the jig, and then transferred identically to every part and every
-end. The bolt circle positions follow directly from the pattern geometry,
+A jig puts the accuracy in the fixture instead. The pattern is set once and transferred
+identically to both ends. Hole positions come from the bolt circle,
 
 $$ \theta_i = \frac{360^{\circ}}{n}\, i, \qquad
    x_i = R\cos\theta_i, \qquad y_i = R\sin\theta_i $$
 
-where $n$ is the number of fasteners and $R$ the bolt circle radius. Locating off the jig
-also constrains the drill against wandering at entry, which on a curved surface is the
-most likely way to lose position.
+where $n$ is the number of fasteners and $R$ the bolt circle radius. The jig also stops the
+drill wandering on the curved surface, the most likely way to lose position.
 
-Spending part of a very short night building a fixture rather than drilling immediately
-was the decision that mattered. It cost time up front and bought back accuracy and a
-second identical end.
+Spending part of a short night on a fixture cost time up front and bought accuracy and two
+matching ends.
 
 ## Outcome
 
-The vessel was drilled, the bulkheads fit on both ends, and the pressure vessel was ready
-by morning. We travelled on schedule and ran the hot fire.
+The bulkheads fit on both ends, the vessel was ready by morning, and we ran the hot fire on
+schedule.
 
 ## What I would do differently
 
-The jig should have existed before the night it was needed. The requirement was knowable
-weeks earlier. What this taught me is to look ahead at which operations on the critical
-path have no tooling yet, because those are the ones that turn into overnight problems.
+The jig should have existed weeks earlier; the need was knowable. Now I look ahead for
+critical-path operations with no tooling yet, because those become overnight problems.

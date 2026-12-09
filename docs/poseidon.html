@@ -6,7 +6,7 @@
 <title>Project Poseidon — Dylan Encarnacion Pell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -28,7 +28,6 @@
     <div><dt>Role</dt><dd>Lead Fluid Systems Engineer</dd></div>
     <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
     <div><dt>Period</dt><dd>2025 - 2026</dd></div>
-    <div><dt>Tag</dt><dd>FS-02</dd></div>
   </dl>
 
   
@@ -37,90 +36,65 @@
 
   
   <dl class="results big">
-    <div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Advanced Propulsion Rocketry Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div>
+    <div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div>
   </dl>
   
 
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Poseidon was UC Riverside's first liquid bipropellant rocket. Nothing existed to inherit:
-no prior feed system, no validated pressure vessel, no established test procedure. As
-Lead Fluid Systems Engineer I built the pressure vessel, and I designed, built, and
-validated the integrated fuel and oxidizer feed system.</p>
+<p>Poseidon was UC Riverside's first liquid bipropellant rocket, so there was nothing to
+inherit: no feed system, no proven pressure vessel, no test procedure. As Lead Fluid Systems
+Engineer I built the pressure vessel and designed, built, and validated the fuel and
+oxidizer feed system.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>First of its kind for the program.</strong> No internal heritage hardware or prior data to
-  design against.</li>
-<li><strong>Competition deadline.</strong> A fixed date that testing had to be complete before.</li>
-<li><strong>Student budget and shop access.</strong> Design had to be manufacturable with the machining
-  and assembly capability actually available to us.</li>
-<li><strong>Safety margin on a pressurized structure</strong> with people standing near it.</li>
+<li><strong>No heritage.</strong> No prior hardware or data to design against.</li>
+<li><strong>Competition deadline.</strong> Testing had to finish by a fixed date.</li>
+<li><strong>Student budget and shop.</strong> Everything had to be buildable with the tools we had.</li>
+<li><strong>People near a pressurized structure.</strong> Safety margin was not optional.</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<h3 id="why-nitrous-oxide-simplified-the-pressurization-problem">Why nitrous oxide simplified the pressurization problem</h3>
-<p>N₂O is self-pressurizing. At room temperature its vapor pressure sits near 700 to 750
-psi, so the propellant supplies its own tank pressure without a separate pressurant
-system. For a first liquid vehicle this removed an entire subsystem and let the team
-concentrate on the engine, the structure, and the feed path.</p>
-<p>The tradeoff is that vapor pressure is strongly temperature dependent, so tank pressure,
-and therefore engine performance, varies with ambient conditions on test day. That
-sensitivity is the reason our next vehicle moved to a separately pressurized
-architecture, which became <a href="clementine.html">Project Clementine</a>.</p>
-<h3 id="sizing-the-pressure-vessel">Sizing the pressure vessel</h3>
+<h3 id="nitrous-oxide-removed-the-pressurization-system">Nitrous oxide removed the pressurization system</h3>
+<p>N₂O pressurizes itself, with a vapor pressure near 700 to 750 psi at room temperature. That
+removed a whole subsystem and let the team focus on the engine, structure, and feed path.
+The cost: tank pressure, and so engine performance, shifts with the weather. That is why the
+next vehicle, <a href="clementine.html">Project Clementine</a>, moved to separate pressurization.</p>
+<h3 id="checking-the-pressure-vessel">Checking the pressure vessel</h3>
 <p>I did not originate the vessel's structural analysis, but I double-checked it before we
-committed to building the hardware. The vessel was analyzed as a thin-walled cylinder,
-valid where the radius to thickness ratio is greater than about 10. Under internal
-pressure the wall carries a hoop stress and an axial stress,</p>
-<p><div class="math-display">$$\sigma_{h} = \frac{p r}{t}, \qquad \sigma_{a} = \frac{p r}{2 t}$$</div></p>
-<p>Hoop stress is twice axial stress, so the hoop direction governs and sets the required
-wall thickness,</p>
-<p><div class="math-display">$$t \;\ge\; \frac{p_{\text{design}} \, r}{\sigma_{\text{allow}}},
-   \qquad \sigma_{\text{allow}} = \frac{\sigma_{y}}{FS}$$</div></p>
-<p>Design pressure was set from the maximum expected operating pressure with margin applied
-above it, rather than from nominal operating pressure, so that the structure is sized for
-the worst credible case rather than the intended one. The combined stress state was
-checked against yield using the von Mises criterion,</p>
+built. As a thin-walled cylinder (<span class="math-inline">$r/t > 10$</span>), hoop stress is twice axial stress, so hoop
+governs wall thickness:</p>
+<p><div class="math-display">$$\sigma_{h} = \frac{p r}{t}, \qquad \sigma_{a} = \frac{p r}{2 t}, \qquad
+   t \;\ge\; \frac{p_{\text{design}} \, r}{\sigma_{y} / FS}$$</div></p>
+<p>Design pressure came from maximum expected operating pressure plus margin, not nominal, and
+the combined stress was checked against yield with von Mises:</p>
 <p><div class="math-display">$$\sigma_{v} = \sqrt{\sigma_{h}^{2} - \sigma_{h}\sigma_{a} + \sigma_{a}^{2}}$$</div></p>
-<p>Material selection traded strength to weight against weldability and oxidizer
-compatibility, and the geometry was iterated in CAD against what the shop could actually
-produce and inspect.</p>
 <h3 id="designing-the-feed-path">Designing the feed path</h3>
-<p>The feed system had to deliver both propellants to the engine at the correct flow and
-pressure, sequence safely through fill and fire, and seal reliably. Line and orifice
-sizing followed the same incompressible relations used across the program,</p>
+<p>The feed system had to deliver both propellants at the right flow and pressure, sequence
+safely through fill and fire, and seal. Orifices and lines were sized with</p>
 <p><div class="math-display">$$\dot{m} = C_d \, A \sqrt{2 \rho \, \Delta p}$$</div></p>
-<p>with major and minor losses accumulated along each run to confirm the engine saw its
-design inlet condition rather than whatever the plumbing happened to deliver.</p>
+<p>plus major and minor losses along each run, to confirm the engine saw its design inlet
+condition.</p>
 <h2 id="what-i-built">What I built</h2>
-<p>The pressure vessel, which I built and fabricated, coordinating with manufacturing until
-it was real hardware. Then the integrated fuel and
-oxidizer feed system, assembling and validating the feed lines, valves, and interfaces
-that connected tanks to engine.</p>
+<p>The pressure vessel, built and fabricated with the manufacturing team until it was flight
+hardware, and the integrated fuel and oxidizer feed system: lines, valves, and interfaces
+from tanks to engine.</p>
 <h2 id="validation">Validation</h2>
-<p>Testing followed a deliberate ladder, each step qualifying the next:</p>
+<p>Each test step qualified the next:</p>
 <ol>
-<li><strong>Leak and pressure checks</strong> on the assembled system, to prove sealing before
-   introducing propellant.</li>
-<li><strong>Cold flow testing</strong>, flowing propellant through the complete feed path without
-   combustion. This validates flow rates, sequencing, and valve behavior while the
-   consequences of being wrong are still small.</li>
-<li><strong>Static fire</strong>, running the full engine with the vehicle restrained, to confirm the
-   feed system delivered propellant correctly under real operating and thermal
-   conditions.</li>
-<li><strong>Flight.</strong></li>
+<li><strong>Leak and pressure checks</strong> before any propellant.</li>
+<li><strong>Cold flow</strong>: propellant through the full feed path, no combustion, to prove flow rates,
+   sequencing, and valves while mistakes are still cheap.</li>
+<li><strong>Static fire</strong>: the full engine, restrained.</li>
+<li><strong>Flight</strong>: 7,340 ft, and first place for Most Efficient Liquid Engine at the 2025 FAR-OUT
+   Advanced Propulsion Rocketry Competition.</li>
 </ol>
-<p>The vehicle earned first place for Most Efficient Liquid Engine at the 2025 FAR-OUT
-Advanced Propulsion Rocketry Competition and reached 7,340 feet.</p>
 <blockquote>
-<p>The pressure vessel that flew was drilled the night before the hot fire using a jig I
-designed and manufactured on the spot. That story is written up separately in
-<a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
+<p>The vessel that flew was drilled the night before the hot fire using a jig I designed and
+made on the spot. See <a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
 </blockquote>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>I would instrument more heavily. We proved the system worked, but with more transducers
-across the feed path we would have had a far richer picture of <em>how</em> it worked, and a
-dataset to design the next vehicle against instead of starting Clementine's numbers from
-first principles again. The instrumentation density on Clementine is a direct response to
-this.</p></div>
+<p>Instrument more. We proved the system worked, but more transducers would have shown <em>how</em>,
+and given us data to design Clementine against instead of starting from scratch. Clementine's
+dense instrumentation is a direct response.</p></div>
 
   
   <section class="figures">
@@ -141,13 +115,14 @@ this.</p></div>
   
 
   <nav class="pager">
-    <a href="turbopump.html">&larr; Project Turbopump</a>
-    <a href="sizing-tool.html">Fluid System Sizing &amp; Trade Study Tool &rarr;</a>
+    <a href="turbopump.html"><span>&larr; Previous</span>Project Turbopump</a>
+    <a class="next" href="sizing-tool.html"><span>Next &rarr;</span>Fluid System Sizing &amp; Trade Study Tool</a>
   </nav>
 </main>
 
 <footer class="wrap foot">
-  <p>Dylan Encarnacion Pell · d.pell016@gmail.com</p>
+  <p><a href="index.html">Dylan Encarnacion Pell</a></p>
+  <p><a href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a></p>
 </footer>
 
 <script src="assets/vendor/katex/katex.min.js"></script>

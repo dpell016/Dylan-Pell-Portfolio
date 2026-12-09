@@ -192,7 +192,7 @@ def make_pdf(cfg):
         # document.fonts.check() is no good here: it reports success for a family with
         # no @font-face at all, so a blocked stylesheet looks fine. Count loaded faces.
         missing = page.evaluate(
-            """() => ['IBM Plex Sans', 'IBM Plex Serif', 'IBM Plex Mono'].filter(
+            """() => ['Inter', 'JetBrains Mono'].filter(
                  f => ![...document.fonts].some(
                    ff => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded'))"""
         )

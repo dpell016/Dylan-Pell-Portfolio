@@ -89,15 +89,22 @@ the methodology only.
 
 ## Design system
 
-Visual language is borrowed from P&IDs and instrument drawings, which is Dylan's actual
-domain. Do not replace this with a generic portfolio template.
+Dark "precision instrument" look (Linear-style), adopted 2026-12 at Dylan's request.
+Tokens live at the top of `assets/css/style.css`.
 
-- `--navy #193E5F` matches his resume and cover letters, so the PDF sits alongside them
-- `--cryo #2E7FA6` oxidizer and cryogenic, `--ember #B8431F` hot fire and active work
-- IBM Plex Sans (headings), Serif (body), Mono (tags, data, captions)
-- Signature element: the schematic spine on the index, with ISA-style instrument bubbles
-  carrying each project's tag number. Sequence is real information here, so the timeline
-  structure is earned rather than decorative.
+- Near-black canvas `#08090a`, card surfaces `#0f1011`, hairline borders `#23252a`
+  (inset box-shadows, not drop shadows). Text greys `#ffffff` / `#d0d6e0` / `#8a8f98`.
+- One accent, acid lime `#e4f222`: only the single primary action (Download PDF) and the
+  "active" indicators. Never decoration.
+- Inter at weights 400 / 510 / 590 (never 700+), tight tracking on large type.
+  JetBrains Mono only for tags, dates, and metadata.
+- Radii: 12px cards, 6px buttons, 9999px pills, 4px badges.
+- Kept from the original: the schematic spine on the index with ISA-style instrument
+  bubbles carrying each project's tag number. Sequence is real information here.
+- The PDF stays light: `print.css` remaps the semantic tokens (`--bg`, `--text-strong`,
+  etc.) to white paper with navy `#193E5F` headings to match the resume.
+- Copy is deliberately terse. Index cards show only meta, title, subtitle, one-sentence
+  summary, and results; keep summaries to one or two short lines.
 
 ## Current state
 

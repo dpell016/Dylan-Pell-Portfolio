@@ -10,8 +10,8 @@ status: active
 order: 1
 featured: true
 summary: >
-  Developed the P&ID for a cryogenic LOX and ethanol fluid system, from component
-  selection and pressure schedule through installation on the fluids test wall.
+  Led the P&ID for a cryogenic LOX and ethanol fluid system, from component selection and
+  pressure schedule through installation on the test wall.
 skills:
   - P&ID architecture
   - Cryogenic fluid systems
@@ -33,144 +33,89 @@ images:
 
 ## The problem
 
-Our previous vehicle, [Project Poseidon](poseidon.html), used nitrous oxide, which is
-self-pressurizing: the propellant supplies its own tank pressure through its vapor
-pressure, so there is no separate pressurization system to design. Moving to liquid
-oxygen removes that convenience. LOX has to be pushed, which means the whole
-pressurization architecture becomes something I had to design rather than inherit.
+[Project Poseidon](poseidon.html) ran on nitrous oxide, which pressurizes itself. Liquid
+oxygen does not. It has to be pushed, so the pressurization system became something I had
+to design rather than inherit.
 
-I led the P&ID and did the bulk of the design myself, with the wider fluids team
-contributing as the work came together. I sized the lines, calculated the pressure drops,
-and made sure the
-system delivered pressure and flow where they needed to go. I selected the pneumatics,
-valves, and regulators, set the pressure schedule, defined the interfaces between the
-pressurization, propellant, and ignition subsystems, presented the updates to the team
-every week, and installed the result on our fluids test wall. The P&ID itself belongs to
+I led the P&ID and did most of the design, with the fluids team contributing. I sized the
+lines and pressure drops, selected the pneumatics, valves, and regulators, set the pressure
+schedule, defined the interfaces between pressurization, propellant, and ignition, presented
+weekly to the team, and installed the result on our test wall. The P&ID belongs to
 Highlander Space Program.
 
 ## Constraints
 
-- **Single pressurant source.** One GN2 bottle had to serve both the pneumatic actuation
-  and the propellant tanks. Budget did not allow separate supplies.
-- **Cryogenic propellant.** LOX introduces material compatibility, thermal, and trapped
-  volume hazards that a room-temperature system does not have.
-- **Student build.** Commercial off-the-shelf components, limited machining, and a team
-  where members rotate in and need to operate the system safely without deep context.
-- **Every test is a hazardous operation.** The system had to be safe to operate and
-  legible to a new operator, not just correct on paper.
+- **One pressurant source.** A single GN2 bottle feeds both valve actuation and the tanks.
+- **Cryogenic propellant.** LOX brings material, thermal, and trapped-volume hazards.
+- **Student build.** Off-the-shelf parts, limited machining, and rotating operators who need
+  to run it safely without deep context.
+- **Every test is hazardous.** The system has to be safe and legible, not just correct.
 
 ## Design decisions
 
-### Holding tank pressure constant as the bottle drains
+### Constant tank pressure from a draining bottle
 
-A single GN2 bottle blows down as gas is consumed. Treating the bottle as ideal gas,
+As the GN2 bottle empties, its pressure falls:
 
 $$ \frac{p_1 V}{T_1} = \frac{p_2 V}{T_2} $$
 
-supply pressure falls continuously through a test. A single spring regulator tracks that
-decay: spring regulators exhibit **droop**, where outlet pressure falls as inlet pressure
-drops and as flow increases, because the spring force is fixed while the sensing area
-sees changing conditions.
-
-Inconsistent tank pressure means inconsistent chamber pressure, which means the engine
-is not being tested at the condition it was designed for.
-
-My solution was a **two-stage regulation scheme**: a spring regulator sets the reference
-pressure in the dome of a dome-loaded regulator. The dome regulator references that
-near-constant dome pressure across a large diaphragm area rather than a spring, so its
-outlet stays essentially flat as the bottle decays and as flow varies. The spring
-regulator only has to hold a low-flow reference, which is the job it does well.
+A single spring regulator **droops** with it, so tank pressure, and therefore chamber
+pressure, would drift during a test. I used **two-stage regulation**: a spring regulator
+sets the dome pressure of a dome-loaded regulator. The dome regulator references that steady
+pressure across a large diaphragm, so its outlet stays flat as the bottle drains and flow
+varies.
 
 ### Sizing the pressurant lines
 
-During checkout I measured a pressure drop across the GN2 lines that was larger than the
-budget allowed. Rather than raise the supply pressure to compensate, I traced it to
-undersized tubing and corrected the geometry.
+At checkout the GN2 line pressure drop was over budget. Instead of raising supply pressure,
+I traced it to undersized tubing. From Darcy-Weisbach and continuity,
 
-The reasoning is the Darcy-Weisbach relation for major losses,
+$$ \Delta p = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}, \qquad v = \frac{4Q}{\pi D^{2}} $$
 
-$$ \Delta p = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2} $$
+$$ \Delta p \;\propto\; \frac{1}{D^{5}} $$
 
-with the flow velocity set by continuity,
+At fixed flow, pressure drop scales with the **inverse fifth power** of diameter, so one tube
+size up fixes it at the source. Upsizing brought the drop back inside budget. Fittings and
+bends were added as minor losses, with the friction factor from Reynolds number:
 
-$$ v = \frac{4Q}{\pi D^{2}} $$
+$$ \Delta p_{\text{total}} = \sum f \frac{L}{D}\frac{\rho v^{2}}{2} + \sum K \frac{\rho v^{2}}{2}, \qquad Re = \frac{\rho v D}{\mu} $$
 
-Substituting velocity into the pressure drop shows why line diameter dominates:
+### A relief valve on every isolable section
 
-$$ \Delta p \;\propto\; \frac{1}{D}\cdot\frac{1}{D^{4}} \;=\; \frac{1}{D^{5}} $$
+Trapped LOX that warms expands roughly 860 times from liquid to gas. I walked the P&ID and
+put a relief valve on every volume that two valves could seal off. The rule: no operator
+sequence, right or wrong, can create a sealed volume with no relief path.
 
-At fixed volumetric flow, pressure drop scales with the **inverse fifth power** of
-internal diameter. Going up a single tube size is worth far more than any amount of
-tuning elsewhere in the run, and it fixes the problem at its source instead of masking it
-with higher supply pressure. Upsizing the GN2 lines brought the drop back inside budget.
+### A gauge and a transducer at every node
 
-Fittings, valves, and bends were then added as minor losses,
-
-$$ \Delta p_{\text{minor}} = K \, \frac{\rho v^{2}}{2}, \qquad
-   \Delta p_{\text{total}} = \sum \Delta p_{\text{major}} + \sum \Delta p_{\text{minor}} $$
-
-with the friction factor from the Reynolds number,
-
-$$ Re = \frac{\rho v D}{\mu} $$
-
-### Relief valves on every isolable section
-
-Any volume that can be closed off at both ends by ball valves can trap fluid. With a
-cryogenic system this is not a theoretical concern: trapped liquid oxygen warming toward
-ambient expands by roughly a factor of 860 from liquid to gas, and in a rigid closed
-volume that becomes a pressure rise that will find the weakest component.
-
-I walked the P&ID section by section, identified every volume that could be isolated
-between two valves, and placed a relief valve on each one. The rule I designed to was
-that no operator sequence, correct or incorrect, should be able to create a sealed
-volume with no path to relieve.
-
-### Instrumentation at every node
-
-Each measurement point carries **both** a mechanical pressure gauge and a pressure
-transducer. This is deliberate redundancy with two different failure modes:
-
-- The **transducer** feeds the DAQ, giving a continuous recorded trace for post-test
-  analysis and live monitoring.
-- The **gauge** is independent of power and software. An operator can confirm the state
-  of the system by eye during a walkdown, and a disagreement between gauge and transducer
-  immediately separates an instrumentation fault from a real fluid anomaly.
-
-That distinction matters during a no-go: knowing whether the sensor is lying or the
-system is genuinely off-nominal determines whether you safe the stand or keep working.
+The **transducer** feeds the DAQ for live monitoring and post-test data. The **gauge** works
+without power or software, so an operator can check state by eye. When they disagree, you
+know immediately whether it is a sensor fault or a real anomaly, which decides whether you
+safe the stand or keep working.
 
 ### Igniter propellant split
 
-The tanks divert a small portion of fuel and oxidizer to a torch igniter that lights the
-main combustion chamber. Sizing that bleed is an orifice problem,
+A small bleed of each propellant feeds the torch igniter. It is sized as an orifice,
 
 $$ \dot{m} = C_d \, A \sqrt{2 \rho \, \Delta p} $$
 
-The split has to deliver a reliable igniter flow without meaningfully disturbing the
-pressure or flow delivered to the main injector.
+large enough for reliable ignition without disturbing flow to the main injector.
 
 ## What I built
 
-A complete pressurization, propellant, and ignition fluid system: GN2 supply feeding both
-pneumatic actuation and tank pressurization through two-stage regulation, run tanks for
-fuel and oxidizer, poppet pneumatic valve actuation, a torch igniter feed, relief
-protection on every isolable section, and instrumentation at each node reporting to the
-DAQ. The system is installed on our fluids test wall and is the stand the team now tests
-on.
+A complete pressurization, propellant, and ignition system: GN2 supply with two-stage
+regulation, fuel and oxidizer run tanks, pneumatic poppet valves, a torch igniter feed,
+relief on every isolable section, and instrumentation at each node. It is installed on our
+test wall and is the stand the team now tests on.
 
 ## Validation
 
-1. **Component bench testing** before integration, to confirm each regulator, valve, and
-   transducer behaved as specified rather than as assumed.
-2. **System pressure checks** using the installed transducers, comparing measured drops
-   against the values predicted by the sizing model.
-3. **Correction and re-test**: the GN2 line pressure drop was identified here, corrected
-   by upsizing, and confirmed against the model.
+1. **Bench tests** of each regulator, valve, and transducer before integration.
+2. **System pressure checks**, comparing measured drops to the sizing model.
+3. **Fix and re-test**: the GN2 line drop was found here, corrected, and confirmed.
 
 ## What I would do differently
 
-I would build the pressure drop budget before selecting tubing rather than confirming it
-during checkout. The physics was not a surprise; I had the sizing tool that computes it.
-Running the numbers first would have caught the undersized run on paper and saved a
-rework cycle on hardware. It is the clearest lesson I have taken from this system:
-analysis is cheapest before you buy the fittings.
+Build the pressure-drop budget before buying tubing. I had the
+[sizing tool](sizing-tool.html) that would have caught the undersized run on paper and
+saved a rework cycle. Analysis is cheapest before you buy the fittings.

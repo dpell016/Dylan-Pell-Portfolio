@@ -10,9 +10,8 @@ status: complete
 order: 8
 featured: true
 summary: >
-  Took a high-precision suspension upright through three design cycles in SolidWorks,
-  improving manufacturability roughly 25% by reducing machining complexity and improving
-  feature accessibility.
+  Took a precision suspension upright through three SolidWorks iterations, improving
+  manufacturability about 25% while keeping critical tolerances.
 skills:
   - SolidWorks
   - Design for manufacture
@@ -29,36 +28,25 @@ images:
 
 ## The problem
 
-The upright carries wheel loads into the suspension and locates the hub, so it needs
-tight tolerances on its critical features. The first design achieved that geometry but
-was expensive to make: complex features and awkward tool access meant more machining
-operations than the part warranted.
-
-A part that cannot be produced accurately and repeatably with the equipment actually
-available is not a finished design, regardless of how it performs in CAD.
+The upright carries wheel loads into the suspension and locates the hub, so its critical
+features need tight tolerances. The first design hit the geometry but was expensive to make:
+complex features and poor tool access meant too many machining operations. A part that cannot
+be made accurately and repeatably with the shop you have is not finished.
 
 ## Design decisions
 
-Across three iterations I worked the geometry against the manufacturing process rather
-than only against the load case. The levers that mattered:
+Over three iterations I designed against the machining process, not just the load case:
 
-- **Reducing the number of setups.** Every time a part is unclamped and re-fixtured, cost
-  goes up and a new tolerance stack is introduced between features cut in different
-  orientations. Consolidating features into fewer orientations improves both cost and
-  achievable accuracy.
-- **Improving tool access.** Features that force long, thin tooling or unusual approach
-  angles machine slowly and chatter. Opening up access let standard tooling reach the
-  features.
-- **Simplifying geometry that was not carrying load.** Complexity that existed for its
-  own sake was removed; complexity that carried wheel loads stayed.
+- **Fewer setups.** Every re-fixture adds cost and a new tolerance stack. Fewer orientations
+  improves both.
+- **Better tool access.** Opening up features let standard tooling reach them without long,
+  chattering tools.
+- **Less non-structural geometry.** Complexity that carried load stayed; the rest went.
 
-The net result was roughly a 25% improvement in manufacturability by reduced machining
-complexity and better feature accessibility, while preserving the precision required at
-the hub and mounting interfaces.
+The result was about a 25% improvement in manufacturability, with the precision at the hub
+and mounting interfaces preserved.
 
 ## What I would do differently
 
-I would involve whoever is cutting the part in the first iteration rather than the
-second. Most of what I found in cycles two and three, a machinist would have flagged in
-five minutes looking at cycle one. Design for manufacture works far better as a
-conversation than as a solo review.
+Bring in the machinist at iteration one. Most of what I found in rounds two and three, they
+would have spotted in five minutes. Design for manufacture works best as a conversation.

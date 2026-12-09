@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dylan Encarnacion Pell — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/print.css">
@@ -14,14 +14,14 @@
   <p class="eyebrow">Engineering Portfolio</p>
   <h1>Dylan Encarnacion Pell</h1>
   <p class="role">Mechanical Engineering · Liquid Propulsion &amp; Fluid Systems</p>
-  <p class="thesis">I design, build, and test liquid rocket propulsion hardware. My work has moved from single components, to owning the feed system on a vehicle that flew, to leading the architecture of a full cryogenic fluid system.
+  <p class="thesis">I design, build, and test liquid rocket propulsion hardware, from single components to the feed system on a vehicle that flew to a full cryogenic fluid system.
 </p>
   <ul class="contact">
     <li>Los Angeles, CA</li><li>d.pell016@gmail.com</li>
     
   </ul>
   <hr>
-  <p class="intro">This portfolio is organized as a timeline. Each project records the problem, the constraints, the reasoning behind the design decisions, and how the result was validated. The through line is a progression in liquid propulsion, from component design, to owning the feed system on a vehicle that flew, to leading full-system architecture on a cryogenic stand. Alongside the hardware are the analysis tools I built for my teams to design against, and a professional R&amp;D internship that applied the same discipline, defining what good enough means and proving it, to a sourcing decision rather than a rocket.
+  <p class="intro">Newest first. Each covers the problem, the key decisions, and how it was proven.
 </p>
   <ol class="toc">
     
@@ -59,113 +59,68 @@
   <figure class="hero"><img src="assets/images/clementine/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The LOX and ethanol fluid wall, partway through assembly.</figcaption></figure>
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Our previous vehicle, <a href="poseidon.html">Project Poseidon</a>, used nitrous oxide, which is
-self-pressurizing: the propellant supplies its own tank pressure through its vapor
-pressure, so there is no separate pressurization system to design. Moving to liquid
-oxygen removes that convenience. LOX has to be pushed, which means the whole
-pressurization architecture becomes something I had to design rather than inherit.</p>
-<p>I led the P&amp;ID and did the bulk of the design myself, with the wider fluids team
-contributing as the work came together. I sized the lines, calculated the pressure drops,
-and made sure the
-system delivered pressure and flow where they needed to go. I selected the pneumatics,
-valves, and regulators, set the pressure schedule, defined the interfaces between the
-pressurization, propellant, and ignition subsystems, presented the updates to the team
-every week, and installed the result on our fluids test wall. The P&amp;ID itself belongs to
+<p><a href="poseidon.html">Project Poseidon</a> ran on nitrous oxide, which pressurizes itself. Liquid
+oxygen does not. It has to be pushed, so the pressurization system became something I had
+to design rather than inherit.</p>
+<p>I led the P&amp;ID and did most of the design, with the fluids team contributing. I sized the
+lines and pressure drops, selected the pneumatics, valves, and regulators, set the pressure
+schedule, defined the interfaces between pressurization, propellant, and ignition, presented
+weekly to the team, and installed the result on our test wall. The P&amp;ID belongs to
 Highlander Space Program.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>Single pressurant source.</strong> One GN2 bottle had to serve both the pneumatic actuation
-  and the propellant tanks. Budget did not allow separate supplies.</li>
-<li><strong>Cryogenic propellant.</strong> LOX introduces material compatibility, thermal, and trapped
-  volume hazards that a room-temperature system does not have.</li>
-<li><strong>Student build.</strong> Commercial off-the-shelf components, limited machining, and a team
-  where members rotate in and need to operate the system safely without deep context.</li>
-<li><strong>Every test is a hazardous operation.</strong> The system had to be safe to operate and
-  legible to a new operator, not just correct on paper.</li>
+<li><strong>One pressurant source.</strong> A single GN2 bottle feeds both valve actuation and the tanks.</li>
+<li><strong>Cryogenic propellant.</strong> LOX brings material, thermal, and trapped-volume hazards.</li>
+<li><strong>Student build.</strong> Off-the-shelf parts, limited machining, and rotating operators who need
+  to run it safely without deep context.</li>
+<li><strong>Every test is hazardous.</strong> The system has to be safe and legible, not just correct.</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<h3 id="holding-tank-pressure-constant-as-the-bottle-drains">Holding tank pressure constant as the bottle drains</h3>
-<p>A single GN2 bottle blows down as gas is consumed. Treating the bottle as ideal gas,</p>
+<h3 id="constant-tank-pressure-from-a-draining-bottle">Constant tank pressure from a draining bottle</h3>
+<p>As the GN2 bottle empties, its pressure falls:</p>
 <p><div class="math-display">$$\frac{p_1 V}{T_1} = \frac{p_2 V}{T_2}$$</div></p>
-<p>supply pressure falls continuously through a test. A single spring regulator tracks that
-decay: spring regulators exhibit <strong>droop</strong>, where outlet pressure falls as inlet pressure
-drops and as flow increases, because the spring force is fixed while the sensing area
-sees changing conditions.</p>
-<p>Inconsistent tank pressure means inconsistent chamber pressure, which means the engine
-is not being tested at the condition it was designed for.</p>
-<p>My solution was a <strong>two-stage regulation scheme</strong>: a spring regulator sets the reference
-pressure in the dome of a dome-loaded regulator. The dome regulator references that
-near-constant dome pressure across a large diaphragm area rather than a spring, so its
-outlet stays essentially flat as the bottle decays and as flow varies. The spring
-regulator only has to hold a low-flow reference, which is the job it does well.</p>
+<p>A single spring regulator <strong>droops</strong> with it, so tank pressure, and therefore chamber
+pressure, would drift during a test. I used <strong>two-stage regulation</strong>: a spring regulator
+sets the dome pressure of a dome-loaded regulator. The dome regulator references that steady
+pressure across a large diaphragm, so its outlet stays flat as the bottle drains and flow
+varies.</p>
 <h3 id="sizing-the-pressurant-lines">Sizing the pressurant lines</h3>
-<p>During checkout I measured a pressure drop across the GN2 lines that was larger than the
-budget allowed. Rather than raise the supply pressure to compensate, I traced it to
-undersized tubing and corrected the geometry.</p>
-<p>The reasoning is the Darcy-Weisbach relation for major losses,</p>
-<p><div class="math-display">$$\Delta p = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}$$</div></p>
-<p>with the flow velocity set by continuity,</p>
-<p><div class="math-display">$$v = \frac{4Q}{\pi D^{2}}$$</div></p>
-<p>Substituting velocity into the pressure drop shows why line diameter dominates:</p>
-<p><div class="math-display">$$\Delta p \;\propto\; \frac{1}{D}\cdot\frac{1}{D^{4}} \;=\; \frac{1}{D^{5}}$$</div></p>
-<p>At fixed volumetric flow, pressure drop scales with the <strong>inverse fifth power</strong> of
-internal diameter. Going up a single tube size is worth far more than any amount of
-tuning elsewhere in the run, and it fixes the problem at its source instead of masking it
-with higher supply pressure. Upsizing the GN2 lines brought the drop back inside budget.</p>
-<p>Fittings, valves, and bends were then added as minor losses,</p>
-<p><div class="math-display">$$\Delta p_{\text{minor}} = K \, \frac{\rho v^{2}}{2}, \qquad
-   \Delta p_{\text{total}} = \sum \Delta p_{\text{major}} + \sum \Delta p_{\text{minor}}$$</div></p>
-<p>with the friction factor from the Reynolds number,</p>
-<p><div class="math-display">$$Re = \frac{\rho v D}{\mu}$$</div></p>
-<h3 id="relief-valves-on-every-isolable-section">Relief valves on every isolable section</h3>
-<p>Any volume that can be closed off at both ends by ball valves can trap fluid. With a
-cryogenic system this is not a theoretical concern: trapped liquid oxygen warming toward
-ambient expands by roughly a factor of 860 from liquid to gas, and in a rigid closed
-volume that becomes a pressure rise that will find the weakest component.</p>
-<p>I walked the P&amp;ID section by section, identified every volume that could be isolated
-between two valves, and placed a relief valve on each one. The rule I designed to was
-that no operator sequence, correct or incorrect, should be able to create a sealed
-volume with no path to relieve.</p>
-<h3 id="instrumentation-at-every-node">Instrumentation at every node</h3>
-<p>Each measurement point carries <strong>both</strong> a mechanical pressure gauge and a pressure
-transducer. This is deliberate redundancy with two different failure modes:</p>
-<ul>
-<li>The <strong>transducer</strong> feeds the DAQ, giving a continuous recorded trace for post-test
-  analysis and live monitoring.</li>
-<li>The <strong>gauge</strong> is independent of power and software. An operator can confirm the state
-  of the system by eye during a walkdown, and a disagreement between gauge and transducer
-  immediately separates an instrumentation fault from a real fluid anomaly.</li>
-</ul>
-<p>That distinction matters during a no-go: knowing whether the sensor is lying or the
-system is genuinely off-nominal determines whether you safe the stand or keep working.</p>
+<p>At checkout the GN2 line pressure drop was over budget. Instead of raising supply pressure,
+I traced it to undersized tubing. From Darcy-Weisbach and continuity,</p>
+<p><div class="math-display">$$\Delta p = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}, \qquad v = \frac{4Q}{\pi D^{2}}$$</div></p>
+<p><div class="math-display">$$\Delta p \;\propto\; \frac{1}{D^{5}}$$</div></p>
+<p>At fixed flow, pressure drop scales with the <strong>inverse fifth power</strong> of diameter, so one tube
+size up fixes it at the source. Upsizing brought the drop back inside budget. Fittings and
+bends were added as minor losses, with the friction factor from Reynolds number:</p>
+<p><div class="math-display">$$\Delta p_{\text{total}} = \sum f \frac{L}{D}\frac{\rho v^{2}}{2} + \sum K \frac{\rho v^{2}}{2}, \qquad Re = \frac{\rho v D}{\mu}$$</div></p>
+<h3 id="a-relief-valve-on-every-isolable-section">A relief valve on every isolable section</h3>
+<p>Trapped LOX that warms expands roughly 860 times from liquid to gas. I walked the P&amp;ID and
+put a relief valve on every volume that two valves could seal off. The rule: no operator
+sequence, right or wrong, can create a sealed volume with no relief path.</p>
+<h3 id="a-gauge-and-a-transducer-at-every-node">A gauge and a transducer at every node</h3>
+<p>The <strong>transducer</strong> feeds the DAQ for live monitoring and post-test data. The <strong>gauge</strong> works
+without power or software, so an operator can check state by eye. When they disagree, you
+know immediately whether it is a sensor fault or a real anomaly, which decides whether you
+safe the stand or keep working.</p>
 <h3 id="igniter-propellant-split">Igniter propellant split</h3>
-<p>The tanks divert a small portion of fuel and oxidizer to a torch igniter that lights the
-main combustion chamber. Sizing that bleed is an orifice problem,</p>
+<p>A small bleed of each propellant feeds the torch igniter. It is sized as an orifice,</p>
 <p><div class="math-display">$$\dot{m} = C_d \, A \sqrt{2 \rho \, \Delta p}$$</div></p>
-<p>The split has to deliver a reliable igniter flow without meaningfully disturbing the
-pressure or flow delivered to the main injector.</p>
+<p>large enough for reliable ignition without disturbing flow to the main injector.</p>
 <h2 id="what-i-built">What I built</h2>
-<p>A complete pressurization, propellant, and ignition fluid system: GN2 supply feeding both
-pneumatic actuation and tank pressurization through two-stage regulation, run tanks for
-fuel and oxidizer, poppet pneumatic valve actuation, a torch igniter feed, relief
-protection on every isolable section, and instrumentation at each node reporting to the
-DAQ. The system is installed on our fluids test wall and is the stand the team now tests
-on.</p>
+<p>A complete pressurization, propellant, and ignition system: GN2 supply with two-stage
+regulation, fuel and oxidizer run tanks, pneumatic poppet valves, a torch igniter feed,
+relief on every isolable section, and instrumentation at each node. It is installed on our
+test wall and is the stand the team now tests on.</p>
 <h2 id="validation">Validation</h2>
 <ol>
-<li><strong>Component bench testing</strong> before integration, to confirm each regulator, valve, and
-   transducer behaved as specified rather than as assumed.</li>
-<li><strong>System pressure checks</strong> using the installed transducers, comparing measured drops
-   against the values predicted by the sizing model.</li>
-<li><strong>Correction and re-test</strong>: the GN2 line pressure drop was identified here, corrected
-   by upsizing, and confirmed against the model.</li>
+<li><strong>Bench tests</strong> of each regulator, valve, and transducer before integration.</li>
+<li><strong>System pressure checks</strong>, comparing measured drops to the sizing model.</li>
+<li><strong>Fix and re-test</strong>: the GN2 line drop was found here, corrected, and confirmed.</li>
 </ol>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>I would build the pressure drop budget before selecting tubing rather than confirming it
-during checkout. The physics was not a surprise; I had the sizing tool that computes it.
-Running the numbers first would have caught the undersized run on paper and saved a
-rework cycle on hardware. It is the clearest lesson I have taken from this system:
-analysis is cheapest before you buy the fittings.</p></div>
+<p>Build the pressure-drop budget before buying tubing. I had the
+<a href="sizing-tool.html">sizing tool</a> that would have caught the undersized run on paper and
+saved a rework cycle. Analysis is cheapest before you buy the fittings.</p></div>
   
   <section class="figures">
     <figure><img src="assets/images/clementine/pid-draft-5.png" alt=""><figcaption><span class="fig-num">Figure 2.</span> An early draft of the P&amp;ID, iteration 5.</figcaption></figure><figure><img src="assets/images/clementine/pid-draft-6.png" alt=""><figcaption><span class="fig-num">Figure 3.</span> Iteration 6.</figcaption></figure><figure><img src="assets/images/clementine/pid-draft-7.png" alt=""><figcaption><span class="fig-num">Figure 4.</span> Iteration 7, as the architecture converged.</figcaption></figure><figure><img src="assets/images/clementine/test-wall.jpg" alt=""><figcaption><span class="fig-num">Figure 5.</span> Drafting the fluid wall layout on a plank of wood, before the real build.</figcaption></figure>
@@ -187,113 +142,77 @@ analysis is cheapest before you buy the fittings.</p></div>
   
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p><a href="clementine.html">Project Clementine</a> is pressure-fed: high-pressure GN2 pushes on the LOX
-and ethanol to move them through the system. It works, but the gas and the vessels that hold
-it are dead weight, and tank pressure caps how hard I can run the engine. I wanted to know
-if I could pump instead. Two small motor-driven pumps, one per propellant, that add the
-pressure actively instead of storing it. That is the electric pump-fed idea, the one Rocket
-Lab flies on Rutherford, and I wanted to see if I could design it myself. So I started a
-personal project, branched it off Clementine, and worked backward from the engine: an 8.8 kN
-ethanol/LOX engine running 600 psig chamber pressure.</p>
-<p>One point of precision, because a good reviewer will check it: a "turbopump" strictly means
-a pump spun by a turbine. What I designed is the pump end, which is identical either way,
-driven by an electric motor for now. Turbine drive is a planned later phase. I keep the name
-Project Turbopump because that is where it is headed.</p>
+<p><a href="clementine.html">Project Clementine</a> is pressure-fed: GN2 pushes the propellants. That gas
+and its vessels are dead weight, and tank pressure caps how hard the engine can run. I wanted
+to see if I could pump instead, with two small motor-driven pumps, the electric pump-fed
+approach Rocket Lab flies on Rutherford. I worked backward from the engine: 8.8 kN,
+ethanol/LOX, 600 psig chamber pressure.</p>
+<p>Strictly, a "turbopump" is spun by a turbine. I designed the pump end, which is the same
+either way, driven by a motor for now. Turbine drive is a planned later phase.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>First principles, alone.</strong> No team, no inherited design. If I could not derive a number
-  and cite where the method came from, I did not use it.</li>
-<li><strong>Cryogenic oxygen service.</strong> LOX is not water. Material compatibility, cavitation, and
-  cleanliness all come with it, held to oxygen-service standards (CGA G-4.1, ASTM G93).</li>
+<li><strong>First principles, alone.</strong> No team, no inherited design. If I could not derive and cite a
+  number, I did not use it.</li>
+<li><strong>Cryogenic oxygen service.</strong> Compatibility, cavitation, and cleanliness held to
+  oxygen-service standards (CGA G-4.1, ASTM G93).</li>
 </ul>
 <h2 id="deriving-the-requirements">Deriving the requirements</h2>
-<p>Everything starts at the engine. From thrust and specific impulse I worked back to mass
-flow,</p>
+<p>From thrust and specific impulse to mass flow,</p>
 <p><div class="math-display">$$\dot{m} = \frac{F}{I_{sp}\,g_0}$$</div></p>
-<p>and from there to what each pump has to deliver: 441 m of head on the LOX side and 806 m on
-the ethanol, which also has to feed the regen jacket, at 1.86 and 1.68 L/s, for 30 to 44 kW
-of shaft power. The first useful result was not a calculation, it was a catch. My
-first-principles mass flow disagreed with the data sheet I was handed, and the reason was a
-units-label error on the sheet: it read lbm/s for a number that was really kg/s. That set
-the rule for the whole project. Derive it myself, then trust it.</p>
+<p>and from there to each pump: 441 m of head for LOX and 806 m for ethanol (which also feeds
+the regen jacket), at 1.86 and 1.68 L/s, for 30 to 44 kW of shaft power. My mass flow
+disagreed with the data sheet I was given. The sheet had a units error: it said lbm/s for a
+number in kg/s. That set the rule for the project: derive it myself, then trust it.</p>
 <h2 id="the-architecture-and-why">The architecture, and why</h2>
-<p>Three calls shaped everything downstream, and I made each to defend, not to assume.</p>
-<p><strong>Electric drive, not a gas-generator turbine.</strong> A real turbopump burns propellant to spin a
-turbine. For one person to build and control, a motor is far simpler, and it flies now, so I
-get the simplicity without the hand-waving. The pump end carries straight over to a turbine
-later, so nothing here is wasted.</p>
-<p><strong>Two independent pumps, one per propellant,</strong> instead of one shaft driving both. LOX and
-ethanol want different speeds and behave differently, and splitting them kills a whole class
-of compromise.</p>
-<p><strong>No inducer.</strong> My NPSH analysis was the make-or-break of the project. LOX comes in at
-90.2 K, which is its boiling point at one atmosphere, so at ambient tank pressure the suction
-margin is actually negative and the pump would flash to vapor before it did any work. The
-textbook fix is an inducer, a little screw ahead of the impeller, and it is also the hardest
-part to machine. Instead of adding it, I turned the finding into a hard requirement, pad the
-LOX tank to 3 to 4 bar, and deleted the riskiest part of the pump. I spent tank pressure to
-buy the margin back.</p>
+<p><strong>Electric drive, not a gas-generator turbine.</strong> Far simpler for one person to build and
+control, and the pump end carries straight over to a turbine later.</p>
+<p><strong>Two independent pumps, one per propellant.</strong> LOX and ethanol want different speeds;
+splitting them removes a whole class of compromise.</p>
+<p><strong>No inducer.</strong> LOX arrives at 90.2 K, its boiling point at one atmosphere, so at ambient
+tank pressure the suction margin is negative and the pump would cavitate. The textbook fix,
+an inducer, is the hardest part to machine. Instead I made a hard requirement to pad the LOX
+tank to 3 to 4 bar, and deleted the riskiest part of the pump.</p>
 <h2 id="the-lox-pump">The LOX pump</h2>
-<p>The first-cut LOX impeller is a 20,000 rpm, 83.6 mm semi-open centrifugal wheel: six blades,
-25 degrees of backsweep, Wiesner slip, and an inlet eye sized to hold off cavitation,
-closing self-consistently to the 441 m the engine needs. I went semi-open because a closed
-impeller with 1.4 mm internal passages is neither machinable nor inspectable at student
-level, and inspectable matters when the oxygen-cleanliness rules make me verify every wetted
-surface.</p>
-<p>The number that scared me was axial thrust, near-discharge pressure on the back of the
-impeller trying to shove the rotor into its housing. My first pass put it around 8 kN. A
-later self-audit against my sizing tool caught that I had integrated the pressure over the
-wrong radius, and the real figure is closer to 15 kN. Either way the fix holds: a back wear
-ring plus six balance holes bleed the back face down and drop the residual to a few hundred
-newtons, which an angular-contact bearing pair carries easily. I sized the shaft for a first
-bending critical near 66,000 rpm, a 3.3x margin over running speed.</p>
-<p>The whole pump is parametric CAD in Python (CadQuery), so every part regenerates from the
-inputs and exports to STEP and STL. Change one number and the pump redraws. I also built a
-pump sizing tool in a spreadsheet, a few hundred live formulas, that runs the entire chain
-from engine data to impeller geometry, cavitation margin, and the minimum tank pressure, and
-flags when a design lands in the un-machinable corner. It reproduces this pump exactly, and I
-can point it at any pump I design next.</p>
+<p>A 20,000 rpm, 83.6 mm semi-open centrifugal impeller: six blades, 25 degrees of backsweep,
+Wiesner slip, and an inlet eye sized against cavitation, closing to the required 441 m.
+Semi-open because a closed impeller with 1.4 mm passages cannot be machined or inspected at
+student level, and oxygen cleanliness requires inspecting every wetted surface.</p>
+<p><strong>Axial thrust</strong> was the scary number: pressure on the back of the impeller pushing the
+rotor into its housing. My first pass said about 8 kN; a later audit caught that I had used
+the wrong radius, and it is closer to 15 kN. The fix holds either way: a back wear ring plus
+six balance holes cut the residual to a few hundred newtons, easy for an angular-contact
+bearing pair. The shaft's first bending critical is near 66,000 rpm, a 3.3x margin.</p>
+<p>The pump is parametric CAD in Python (CadQuery): change one input and every part redraws and
+exports to STEP and STL. A spreadsheet sizing tool with a few hundred live formulas runs the
+full chain from engine data to impeller geometry, cavitation margin, and minimum tank
+pressure, and flags un-machinable designs. It reproduces this pump exactly.</p>
 <h2 id="problems-i-caught-and-fixed">Problems I caught and fixed</h2>
-<p>This is the part I most want to show, because it is where the engineering actually happened.</p>
 <ul>
-<li><strong>The ethanol pump passed every analysis, then failed at the drawing board.</strong> On paper it
-  closed. In geometry, its very low specific speed drove the impeller exit width to 0.7 mm,
-  too narrow to machine or to flow cleanly. I did not force it. I laid out three escape
-  routes, spin it faster, split it into two stages, or switch to a partial-emission design,
-  and gated the choice on which motor I can actually buy.</li>
-<li><strong>I found a cheap motor that looked perfect and rejected it.</strong> A hundred-dollar NEMA 17,
-  until a power-balance check, <span class="math-inline">$P = \tau\,\omega$</span>, showed it was about 200 times undersized.
-  The useful part was the one-line rule I pulled out of it, so now I can size any motor
-  before spending a cent. The real target is 8 to 9 N·m continuous, an eVTOL-class inrunner.</li>
-<li><strong>I keep catching my own work with a second method.</strong> Re-optimizing the inlet eye
-  invalidated a blade wrap angle I had already called done, so I redid it. A self-review of
-  the first CAD caught a volute sized 2.6 times too big for the flow. And the thrust-radius
-  error above came out of auditing the design doc against my sizing tool. None of them
-  shipped, because I check every number twice.</li>
-<li><strong>The first 3D prints caught three bugs the math never would have.</strong> When I printed the
-  parts and dry-fit them, I found a discharge bore that stopped just short of breaking
-  through the casing wall and pointed against the swirl, a bearing housing I had never
-  actually modeled, and the worst one: the impeller perched on its own blade tips because I
-  had cut a flat pocket floor against blades that taper from 8 mm tall at the eye to 1.4 mm
-  at the rim. In a semi-open pump the stationary wall has to be contoured to the blade
-  profile; it is part of the flow passage, not a lid. All three are fixed in the current CAD.
-  Holding the part in your hand finds what the screen hides.</li>
+<li><strong>The ethanol pump passed analysis, then failed in geometry.</strong> Its low specific speed drove
+  the exit width to 0.7 mm, too narrow to machine. I laid out three options (spin faster, two
+  stages, or partial emission) and gated the choice on which motor I can buy.</li>
+<li><strong>A cheap motor looked perfect.</strong> A power check, <span class="math-inline">$P = \tau\,\omega$</span>, showed a hundred-dollar
+  NEMA 17 was about 200 times undersized. The real target is 8 to 9 N·m continuous, an
+  eVTOL-class inrunner.</li>
+<li><strong>Second-method checks.</strong> Re-optimizing the inlet eye invalidated a blade wrap angle, so I
+  redid it. A CAD review caught a volute 2.6 times too big. The thrust-radius error came from
+  auditing the design doc against the sizing tool. None of them shipped.</li>
+<li><strong>The first 3D prints found three bugs the math missed:</strong> a discharge bore that stopped
+  short of the casing wall and pointed against the swirl, a bearing housing I never modeled,
+  and an impeller sitting on its blade tips because the pocket floor was flat while the blades
+  taper from 8 mm to 1.4 mm. In a semi-open pump that wall is part of the flow passage and
+  must follow the blade profile. All three are fixed in the current CAD.</li>
 </ul>
 <h2 id="validation">Validation</h2>
-<p>I cannot hot-fire a LOX pump in a garage, so I wrote a water-similarity test program to prove
-the design safely. It runs the pump on water and scales the results with the affinity laws,
-collapsing head and flow onto their dimensionless coefficients so that water data predicts
-the LOX behavior. Staged the right way it needs only about 4% of full power, the same route
-ESA and published LOX/methane electric-pump programs use to de-risk on the bench. I wrote the
-procedure with abort criteria and containment from the start, and priced the whole rig at
-roughly 600 to 1,100 dollars in parts.</p>
+<p>I cannot hot-fire a LOX pump in a garage, so I wrote a water-similarity test program. It runs
+the pump on water and scales results with the affinity laws, so water data predicts LOX
+behavior. Staged correctly it needs about 4% of full power, the same approach ESA and
+published LOX/methane electric-pump programs use. The procedure includes abort criteria and
+containment, and the rig costs roughly 600 to 1,100 dollars in parts.</p>
 <h2 id="status-and-what-is-next">Status and what is next</h2>
-<p>I am keeping this honest about where it stands. The LOX pump design, the sizing tool, and the
-test program are done, and I have the first 3D-printed parts in hand and dry-fitting, which
-is where the last three bugs came from. Nothing is in metal yet, and the ethanol pump has one
-open decision waiting on which motor I source. Next is sourcing the drive, correcting the
-prints, machining the first aluminum, and running the water test. Every number traces to a
-derivation and every decision to a logbook entry, so this is built to be picked up and pushed
-forward, not admired as finished.</p></div>
+<p>Done: the LOX pump design, the sizing tool, the test program, and first 3D-printed parts in
+dry fit. Not done: nothing is in metal yet, and the ethanol pump waits on a motor choice.
+Next: source the drive, fix the prints, machine the first aluminum, and run the water test.</p></div>
   
 </section>
 
@@ -310,88 +229,63 @@ forward, not admired as finished.</p></div>
   </header>
   <figure class="hero"><img src="assets/images/poseidon/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> Poseidon on the launch rail before flight.</figcaption></figure>
   
-  <dl class="results"><div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Advanced Propulsion Rocketry Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div></dl>
+  <dl class="results"><div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div></dl>
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Poseidon was UC Riverside's first liquid bipropellant rocket. Nothing existed to inherit:
-no prior feed system, no validated pressure vessel, no established test procedure. As
-Lead Fluid Systems Engineer I built the pressure vessel, and I designed, built, and
-validated the integrated fuel and oxidizer feed system.</p>
+<p>Poseidon was UC Riverside's first liquid bipropellant rocket, so there was nothing to
+inherit: no feed system, no proven pressure vessel, no test procedure. As Lead Fluid Systems
+Engineer I built the pressure vessel and designed, built, and validated the fuel and
+oxidizer feed system.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>First of its kind for the program.</strong> No internal heritage hardware or prior data to
-  design against.</li>
-<li><strong>Competition deadline.</strong> A fixed date that testing had to be complete before.</li>
-<li><strong>Student budget and shop access.</strong> Design had to be manufacturable with the machining
-  and assembly capability actually available to us.</li>
-<li><strong>Safety margin on a pressurized structure</strong> with people standing near it.</li>
+<li><strong>No heritage.</strong> No prior hardware or data to design against.</li>
+<li><strong>Competition deadline.</strong> Testing had to finish by a fixed date.</li>
+<li><strong>Student budget and shop.</strong> Everything had to be buildable with the tools we had.</li>
+<li><strong>People near a pressurized structure.</strong> Safety margin was not optional.</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<h3 id="why-nitrous-oxide-simplified-the-pressurization-problem">Why nitrous oxide simplified the pressurization problem</h3>
-<p>N₂O is self-pressurizing. At room temperature its vapor pressure sits near 700 to 750
-psi, so the propellant supplies its own tank pressure without a separate pressurant
-system. For a first liquid vehicle this removed an entire subsystem and let the team
-concentrate on the engine, the structure, and the feed path.</p>
-<p>The tradeoff is that vapor pressure is strongly temperature dependent, so tank pressure,
-and therefore engine performance, varies with ambient conditions on test day. That
-sensitivity is the reason our next vehicle moved to a separately pressurized
-architecture, which became <a href="clementine.html">Project Clementine</a>.</p>
-<h3 id="sizing-the-pressure-vessel">Sizing the pressure vessel</h3>
+<h3 id="nitrous-oxide-removed-the-pressurization-system">Nitrous oxide removed the pressurization system</h3>
+<p>N₂O pressurizes itself, with a vapor pressure near 700 to 750 psi at room temperature. That
+removed a whole subsystem and let the team focus on the engine, structure, and feed path.
+The cost: tank pressure, and so engine performance, shifts with the weather. That is why the
+next vehicle, <a href="clementine.html">Project Clementine</a>, moved to separate pressurization.</p>
+<h3 id="checking-the-pressure-vessel">Checking the pressure vessel</h3>
 <p>I did not originate the vessel's structural analysis, but I double-checked it before we
-committed to building the hardware. The vessel was analyzed as a thin-walled cylinder,
-valid where the radius to thickness ratio is greater than about 10. Under internal
-pressure the wall carries a hoop stress and an axial stress,</p>
-<p><div class="math-display">$$\sigma_{h} = \frac{p r}{t}, \qquad \sigma_{a} = \frac{p r}{2 t}$$</div></p>
-<p>Hoop stress is twice axial stress, so the hoop direction governs and sets the required
-wall thickness,</p>
-<p><div class="math-display">$$t \;\ge\; \frac{p_{\text{design}} \, r}{\sigma_{\text{allow}}},
-   \qquad \sigma_{\text{allow}} = \frac{\sigma_{y}}{FS}$$</div></p>
-<p>Design pressure was set from the maximum expected operating pressure with margin applied
-above it, rather than from nominal operating pressure, so that the structure is sized for
-the worst credible case rather than the intended one. The combined stress state was
-checked against yield using the von Mises criterion,</p>
+built. As a thin-walled cylinder (<span class="math-inline">$r/t > 10$</span>), hoop stress is twice axial stress, so hoop
+governs wall thickness:</p>
+<p><div class="math-display">$$\sigma_{h} = \frac{p r}{t}, \qquad \sigma_{a} = \frac{p r}{2 t}, \qquad
+   t \;\ge\; \frac{p_{\text{design}} \, r}{\sigma_{y} / FS}$$</div></p>
+<p>Design pressure came from maximum expected operating pressure plus margin, not nominal, and
+the combined stress was checked against yield with von Mises:</p>
 <p><div class="math-display">$$\sigma_{v} = \sqrt{\sigma_{h}^{2} - \sigma_{h}\sigma_{a} + \sigma_{a}^{2}}$$</div></p>
-<p>Material selection traded strength to weight against weldability and oxidizer
-compatibility, and the geometry was iterated in CAD against what the shop could actually
-produce and inspect.</p>
 <h3 id="designing-the-feed-path">Designing the feed path</h3>
-<p>The feed system had to deliver both propellants to the engine at the correct flow and
-pressure, sequence safely through fill and fire, and seal reliably. Line and orifice
-sizing followed the same incompressible relations used across the program,</p>
+<p>The feed system had to deliver both propellants at the right flow and pressure, sequence
+safely through fill and fire, and seal. Orifices and lines were sized with</p>
 <p><div class="math-display">$$\dot{m} = C_d \, A \sqrt{2 \rho \, \Delta p}$$</div></p>
-<p>with major and minor losses accumulated along each run to confirm the engine saw its
-design inlet condition rather than whatever the plumbing happened to deliver.</p>
+<p>plus major and minor losses along each run, to confirm the engine saw its design inlet
+condition.</p>
 <h2 id="what-i-built">What I built</h2>
-<p>The pressure vessel, which I built and fabricated, coordinating with manufacturing until
-it was real hardware. Then the integrated fuel and
-oxidizer feed system, assembling and validating the feed lines, valves, and interfaces
-that connected tanks to engine.</p>
+<p>The pressure vessel, built and fabricated with the manufacturing team until it was flight
+hardware, and the integrated fuel and oxidizer feed system: lines, valves, and interfaces
+from tanks to engine.</p>
 <h2 id="validation">Validation</h2>
-<p>Testing followed a deliberate ladder, each step qualifying the next:</p>
+<p>Each test step qualified the next:</p>
 <ol>
-<li><strong>Leak and pressure checks</strong> on the assembled system, to prove sealing before
-   introducing propellant.</li>
-<li><strong>Cold flow testing</strong>, flowing propellant through the complete feed path without
-   combustion. This validates flow rates, sequencing, and valve behavior while the
-   consequences of being wrong are still small.</li>
-<li><strong>Static fire</strong>, running the full engine with the vehicle restrained, to confirm the
-   feed system delivered propellant correctly under real operating and thermal
-   conditions.</li>
-<li><strong>Flight.</strong></li>
+<li><strong>Leak and pressure checks</strong> before any propellant.</li>
+<li><strong>Cold flow</strong>: propellant through the full feed path, no combustion, to prove flow rates,
+   sequencing, and valves while mistakes are still cheap.</li>
+<li><strong>Static fire</strong>: the full engine, restrained.</li>
+<li><strong>Flight</strong>: 7,340 ft, and first place for Most Efficient Liquid Engine at the 2025 FAR-OUT
+   Advanced Propulsion Rocketry Competition.</li>
 </ol>
-<p>The vehicle earned first place for Most Efficient Liquid Engine at the 2025 FAR-OUT
-Advanced Propulsion Rocketry Competition and reached 7,340 feet.</p>
 <blockquote>
-<p>The pressure vessel that flew was drilled the night before the hot fire using a jig I
-designed and manufactured on the spot. That story is written up separately in
-<a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
+<p>The vessel that flew was drilled the night before the hot fire using a jig I designed and
+made on the spot. See <a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
 </blockquote>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>I would instrument more heavily. We proved the system worked, but with more transducers
-across the feed path we would have had a far richer picture of <em>how</em> it worked, and a
-dataset to design the next vehicle against instead of starting Clementine's numbers from
-first principles again. The instrumentation density on Clementine is a direct response to
-this.</p></div>
+<p>Instrument more. We proved the system worked, but more transducers would have shown <em>how</em>,
+and given us data to design Clementine against instead of starting from scratch. Clementine's
+dense instrumentation is a direct response.</p></div>
   
   <section class="figures">
     <figure><img src="assets/images/poseidon/pressure-vessel.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The pressure vessel I built and fabricated.</figcaption></figure><figure><img src="assets/images/poseidon/feed-system.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Integrated fuel and oxidizer feed system.</figcaption></figure><figure><img src="assets/images/poseidon/static-fire.jpg" alt=""><figcaption><span class="fig-num">Figure 4.</span> Static fire test campaign.</figcaption></figure><figure><img src="assets/images/poseidon/flight.jpg" alt=""><figcaption><span class="fig-num">Figure 5.</span> Launch. The vehicle reached 7,340 ft.</figcaption></figure>
@@ -413,50 +307,36 @@ this.</p></div>
   <figure class="hero"><img src="assets/images/sizing-tool/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> Tool output for tank and line sizing with pressure-drop calculations.</figcaption></figure>
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Every change to a feed system propagates. Change a tube size and the velocity, Reynolds
-number, friction factor, and pressure drop all move, which changes the tank pressure you
-need, which changes the regulator setpoint and the structural requirement on the tank.
-Doing that by hand takes long enough that in practice you stop exploring alternatives and
-commit to the first workable answer.</p>
-<p>I wanted the team to be able to ask "what if this line were larger" and get an answer
-immediately, so that design decisions came from comparison rather than from whichever
-configuration someone happened to calculate first.</p>
+<p>In a feed system every change ripples. A new tube size moves velocity, Reynolds number,
+friction, and pressure drop, which moves the required tank pressure, regulator setpoint, and
+tank structure. By hand that takes long enough that teams stop exploring and take the first
+answer that works. I wanted "what if this line were larger?" to get an instant answer.</p>
 <h2 id="what-it-computes">What it computes</h2>
-<p>Given propellant properties, target mass flow, and a proposed line and tank geometry, the
-tool returns total pressure drop, flow rates, and line and tank sizing.</p>
-<p>Flow velocity from continuity:</p>
-<p><div class="math-display">$$v = \frac{4Q}{\pi D^{2}}$$</div></p>
-<p>Reynolds number to establish the flow regime:</p>
-<p><div class="math-display">$$Re = \frac{\rho v D}{\mu}$$</div></p>
-<p>Friction factor from the Swamee-Jain explicit approximation, which avoids iterating the
-implicit Colebrook equation:</p>
+<p>Given propellant properties, target mass flow, and line and tank geometry, it returns total
+pressure drop, flow rates, and sizing.</p>
+<p>Velocity and flow regime:</p>
+<p><div class="math-display">$$v = \frac{4Q}{\pi D^{2}}, \qquad Re = \frac{\rho v D}{\mu}$$</div></p>
+<p>Friction factor from Swamee-Jain, which avoids iterating Colebrook:</p>
 <p><div class="math-display">$$f = \frac{0.25}{\left[\log_{10}\!\left(\dfrac{\varepsilon}{3.7 D} + \dfrac{5.74}{Re^{0.9}}\right)\right]^{2}}$$</div></p>
-<p>Major losses along each run:</p>
-<p><div class="math-display">$$\Delta p_{\text{major}} = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}$$</div></p>
-<p>Minor losses through valves, elbows, and fittings:</p>
-<p><div class="math-display">$$\Delta p_{\text{minor}} = K \, \frac{\rho v^{2}}{2}$$</div></p>
-<p>Summed to a system total, which sets the tank pressure required to deliver the design
-inlet condition at the injector:</p>
+<p>Major and minor losses:</p>
+<p><div class="math-display">$$\Delta p_{\text{major}} = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}, \qquad
+   \Delta p_{\text{minor}} = K \, \frac{\rho v^{2}}{2}$$</div></p>
+<p>Summed, they set the tank pressure needed at the injector:</p>
 <p><div class="math-display">$$p_{\text{tank}} = p_{\text{injector}} + \sum \Delta p$$</div></p>
 <h2 id="a-verification-tool-for-the-poppet-valves">A verification tool for the poppet valves</h2>
-<p>Alongside the feed-system sizing, I built a second automated calculator for the teammates
-designing our poppet pneumatic valves, so they could check their own work as they went. It
-runs the three checks that decide whether a valve body holds pressure and actuates as
-intended: hoop stress in the body, a force balance across the poppet, and thread shear at
-the joints. Handing them a tool rather than a worksheet meant a valve geometry could be
-verified in seconds, and it gave the team one shared reference so everyone was checking
-against the same math.</p>
+<p>I also built a calculator for the teammates designing our pneumatic poppet valves. It runs
+the three checks that decide whether a valve holds pressure and actuates: body hoop stress,
+poppet force balance, and thread shear. Valve geometry can be checked in seconds, and everyone
+checks against the same math.</p>
 <h2 id="why-it-mattered">Why it mattered</h2>
-<p>The tool turned line sizing into a trade study rather than a guess. It is also what made
-the diagnosis on <a href="clementine.html">Project Clementine</a> immediate: when the measured GN2
-pressure drop came in high, the model said what the drop <em>should</em> have been for that
-geometry, which pointed straight at undersized tubing instead of leaving us to hunt.</p>
+<p>Line sizing became a trade study instead of a guess. It also made the
+<a href="clementine.html">Project Clementine</a> diagnosis immediate: when the GN2 pressure drop came in
+high, the model showed what it <em>should</em> have been, pointing straight at undersized tubing.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>I would build compressible flow handling in from the start. The incompressible relations
-are correct for the liquid propellant runs, but the high-pressure GN2 side is better
-described with compressibility and choked flow limits accounted for,</p>
+<p>Add compressible flow from the start. Incompressible relations suit the liquid lines, but the
+high-pressure GN2 side needs compressibility and choked-flow limits,</p>
 <p><div class="math-display">$$\frac{p^{*}}{p_{0}} = \left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}} \approx 0.528 \quad (\gamma = 1.4)$$</div></p>
-<p>so that the tool covers the pressurant side with the same rigor as the propellant side.</p></div>
+<p>so the pressurant side gets the same rigor as the propellant side.</p></div>
   
   <section class="figures">
     <figure><img src="assets/images/sizing-tool/poppet-verification.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The poppet-valve verification tool I built for the team: hoop stress, force balance, and thread shear.</figcaption></figure>
@@ -478,55 +358,41 @@ described with compressibility and choked flow limits accounted for,</p>
   
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>The lab bought a consumable staining material for its 3D-printed dental prosthetics from an
-established supplier, at a price that had never been challenged. An alternative supplier
-offered a comparable material for less. But a lower sticker price is not a decision:
-switching a production material puts product quality at risk, and for a patient-facing
-medical product quality cannot be allowed to regress. My task was to determine, with
-evidence, whether the alternative was genuinely equivalent and genuinely worth adopting.</p>
+<p>The lab bought a staining material for its 3D-printed prosthetics at a price no one had
+challenged. An alternative supplier was cheaper, but switching a production material risks
+quality on a patient-facing product. My job was to prove, with evidence, whether the
+alternative was truly equivalent and worth adopting.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>Quality could not regress.</strong> The end product is worn by patients. A cost saving that
-  compromised quality was not a saving.</li>
-<li><strong>A live production environment.</strong> Any test had to run without disrupting the
-  technicians' ongoing work.</li>
-<li><strong>A decision that had to survive scrutiny.</strong> The recommendation would drive real spend,
-  so it had to be defensible to the technicians who use the material and the management who
-  pay for it.</li>
-<li><strong>Proprietary boundaries.</strong> Supplier terms and internal costs were confidential, so the
-  work had to be documented in a way that captured the method without exposing specifics.</li>
+<li><strong>Quality could not regress.</strong> Patients wear the product.</li>
+<li><strong>Live production.</strong> Testing could not disrupt the technicians' work.</li>
+<li><strong>The decision had to hold up</strong> to both the technicians who use the material and the
+  management who pay for it.</li>
+<li><strong>Confidentiality.</strong> Supplier terms and costs stay private, so the method is documented
+  without specifics.</li>
 </ul>
 <h2 id="approach">Approach</h2>
-<p>I treated it as a trade study, not a price comparison. I built the cost side from total
-cost of use rather than unit price alone, so that anything the cheaper material might cost
-elsewhere, in waste, rework, or slower processing, would show up rather than hide. On the
-performance side, I defined what "equivalent quality" had to mean in measurable terms
-before running anything, so the result could not be argued with after the fact.</p>
+<p>A trade study, not a price comparison. Cost was built from total cost of use, so waste,
+rework, or slower processing could not hide behind a lower unit price. Quality was defined in
+measurable terms <em>before</em> testing, so the result could not be argued with afterward.</p>
 <h2 id="what-i-delivered">What I delivered</h2>
 <ul>
-<li>A <strong>side-by-side validation test</strong> that I organized and led, putting the current material
-  and the alternative in front of both the technicians who apply it and the management who
-  judge the result, under the same conditions. Structuring it as a direct comparison made
-  the outcome evidence rather than opinion.</li>
-<li>A <strong>comparative report</strong> that laid cost and quality out together and made a clear
-  recommendation. This is what the sourcing decision was actually made on.</li>
-<li><strong>Standard operating procedures and test protocols</strong>, so the change could be adopted
-  consistently across multiple technicians instead of living in one person's head.</li>
+<li>A <strong>side-by-side validation test</strong> I organized and led, comparing both materials under the
+  same conditions in front of technicians and management.</li>
+<li>A <strong>comparative report</strong> with cost and quality together and a clear recommendation. The
+  sourcing decision was made on it.</li>
+<li><strong>Standard operating procedures and test protocols</strong> so any change could be adopted
+  consistently across technicians.</li>
 </ul>
 <h2 id="result">Result</h2>
-<p>The alternative met the quality bar in the side-by-side, and the analysis put a number on
-the opportunity: more than a 30% material cost reduction, into six figures of projected
-annual savings. The lab ultimately chose not to switch suppliers, but that call was made on
-evidence rather than assumption, which was the point of the work. The standard operating
-procedures I wrote outlasted the question, giving the team a repeatable way to evaluate a
-material change across technicians.</p>
+<p>The alternative met the quality bar, and the analysis showed over a 30% material cost
+reduction, six figures in projected annual savings. The lab chose not to switch, but decided
+on evidence rather than assumption, which was the point. The procedures I wrote stayed in use
+as a repeatable way to evaluate material changes.</p>
 <h2 id="what-i-took-from-it">What I took from it</h2>
-<p>The habit I built here is the one I now use on propulsion hardware: decide what "good
-enough" has to mean, in measurable terms, before you run the test, and build the cost case
-from total cost of use rather than the number on the invoice. The cheapest or
-highest-performing option on paper is frequently not the right selection once the full
-picture is in. It is the same discipline behind how I approach component selection on a
-fluid system.</p></div>
+<p>Define what "good enough" means, in measurable terms, before running the test, and judge cost
+by total cost of use, not the invoice. I use the same discipline for component selection on
+fluid systems.</p></div>
   
 </section>
 
@@ -544,41 +410,31 @@ fluid system.</p></div>
   <figure class="hero"><img src="assets/images/drill-jig/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The drill jig (blue) clamped on the pressure vessel.</figcaption></figure>
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>The night before we were due to travel out and hot fire the rocket, the pressure vessel
-was not prepped. The bulkheads could not be installed because the holes at the ends had
-not been drilled. Without those holes there was no vessel, and without the vessel there
-was no test.</p>
+<p>The night before we left to hot fire the rocket, the pressure vessel's bulkhead holes had not
+been drilled. No holes, no vessel. No vessel, no test.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>One night.</strong> The team was leaving in the morning.</li>
-<li><strong>No second chance on the part.</strong> This was the flight pressure vessel. A misplaced hole
-  would scrap a component we could not replace before the test.</li>
-<li><strong>Repeatability across both ends</strong>, and hole positions accurate enough that the
-  bulkhead fastener pattern would actually line up.</li>
+<li><strong>One night.</strong> The team left in the morning.</li>
+<li><strong>No spare part.</strong> This was the flight vessel. One misplaced hole would scrap it.</li>
+<li><strong>Both ends had to match</strong>, accurately enough for the bulkhead fasteners to line up.</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<p>The instinct under time pressure is to mark out the holes by hand and drill. I did not,
-because hand layout puts the positional accuracy of a flight part in a scribe line and a
-steady hand, and it has to be repeated independently at both ends. Each layout is a fresh
-opportunity to be wrong.</p>
-<p>A jig moves the accuracy problem off the part and into a fixture. The hole pattern is
-established once, in the jig, and then transferred identically to every part and every
-end. The bolt circle positions follow directly from the pattern geometry,</p>
+<p>The quick option was to mark the holes by hand and drill. I did not: that puts a flight
+part's accuracy in a scribe line, twice, once per end.</p>
+<p>A jig puts the accuracy in the fixture instead. The pattern is set once and transferred
+identically to both ends. Hole positions come from the bolt circle,</p>
 <p><div class="math-display">$$\theta_i = \frac{360^{\circ}}{n}\, i, \qquad
    x_i = R\cos\theta_i, \qquad y_i = R\sin\theta_i$$</div></p>
-<p>where <span class="math-inline">$n$</span> is the number of fasteners and <span class="math-inline">$R$</span> the bolt circle radius. Locating off the jig
-also constrains the drill against wandering at entry, which on a curved surface is the
-most likely way to lose position.</p>
-<p>Spending part of a very short night building a fixture rather than drilling immediately
-was the decision that mattered. It cost time up front and bought back accuracy and a
-second identical end.</p>
+<p>where <span class="math-inline">$n$</span> is the number of fasteners and <span class="math-inline">$R$</span> the bolt circle radius. The jig also stops the
+drill wandering on the curved surface, the most likely way to lose position.</p>
+<p>Spending part of a short night on a fixture cost time up front and bought accuracy and two
+matching ends.</p>
 <h2 id="outcome">Outcome</h2>
-<p>The vessel was drilled, the bulkheads fit on both ends, and the pressure vessel was ready
-by morning. We travelled on schedule and ran the hot fire.</p>
+<p>The bulkheads fit on both ends, the vessel was ready by morning, and we ran the hot fire on
+schedule.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>The jig should have existed before the night it was needed. The requirement was knowable
-weeks earlier. What this taught me is to look ahead at which operations on the critical
-path have no tooling yet, because those are the ones that turn into overnight problems.</p></div>
+<p>The jig should have existed weeks earlier; the need was knowable. Now I look ahead for
+critical-path operations with no tooling yet, because those become overnight problems.</p></div>
   
   <section class="figures">
     <figure><img src="assets/images/drill-jig/jig.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The finished drill jig.</figcaption></figure><figure><img src="assets/images/drill-jig/drilled-vessel.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Bulkhead holes located on the pressure vessel.</figcaption></figure>
@@ -600,71 +456,43 @@ path have no tooling yet, because those are the ones that turn into overnight pr
   <figure class="hero"><img src="assets/images/copv/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> Assembling the COPV test vessel.</figcaption></figure>
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Project Poseidon fed its engine from pressurized propellant tanks. Higher tank pressure
-raises chamber pressure, and higher chamber pressure raises thrust. What limits tank
-pressure is the tank wall itself: push a metal vessel too far and the wall stress reaches
-the material's yield point. You can allow more pressure by making the wall thicker, but
-that adds weight the vehicle then has to carry all the way up.</p>
-<p>The question our small group set out to answer was whether a composite overwrapped
-pressure vessel, a COPV, could hold higher pressure without that weight penalty. I joined
-the effort as a general member.</p>
+<p>Higher tank pressure means higher chamber pressure and more thrust. The limit is the tank
+wall: a thicker metal wall holds more pressure, but adds weight. Our small group set out to
+see whether a composite overwrapped pressure vessel (COPV) could hold more pressure without
+that penalty. I joined as a general member.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>General-member role.</strong> I was not leading this. I owned the CAD, and I shared the
-  build and test with two teammates.</li>
-<li><strong>Student fabrication.</strong> The test vessels, bulkheads, and tooling all had to be things
-  we could machine and assemble ourselves.</li>
-<li><strong>A process we were still learning.</strong> None of us were experienced with carbon fiber
-  layup, so getting the process right was part of what we were testing rather than
-  something we could assume.</li>
-<li><strong>Pressurized test article.</strong> Anything that holds pressure is a hazard, so the parts
-  had to be built and handled with that in mind.</li>
+<li><strong>Not my lead.</strong> I owned the CAD and shared the build and test with two teammates.</li>
+<li><strong>Student fabrication.</strong> Everything had to be machined and assembled ourselves.</li>
+<li><strong>New process.</strong> None of us had done carbon fiber layup, so the process was part of the test.</li>
+<li><strong>Pressurized test article.</strong> Built and handled as a hazard.</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<h3 id="why-a-composite-overwrap-instead-of-a-thicker-metal-wall">Why a composite overwrap instead of a thicker metal wall</h3>
-<p>A thin-walled pressure vessel carries a hoop stress that grows with pressure and radius
-and falls with wall thickness,</p>
+<h3 id="a-composite-overwrap-instead-of-a-thicker-wall">A composite overwrap instead of a thicker wall</h3>
+<p>Hoop stress in a thin-walled vessel is</p>
 <p><div class="math-display">$$\sigma_h = \frac{p\,r}{t}$$</div></p>
-<p>To allow more pressure in an all-metal vessel you raise <span class="math-inline">$t$</span>, and that adds mass around the
-entire vessel. A COPV takes a different route. A thin metal liner holds the gas and
-provides the seal, while a carbon fiber overwrap carries most of the pressure load in
-tension. Carbon fiber has a very high strength for its weight, so the overwrap buys
-pressure capacity for far less mass than the equivalent metal would. That trade is the
-reason COPVs are used on flight vehicles in the first place.</p>
-<h3 id="capping-the-vessel-with-bulkheads-and-a-drill-jig">Capping the vessel with bulkheads and a drill jig</h3>
-<p>To turn a plain section of tube into a vessel we could actually pressurize, both ends had
-to be closed. I designed two bulkheads in SolidWorks to cap the ends of a smaller test
-vessel, and a drill jig to locate the fastener holes.</p>
-<p>The jig was the part that mattered most. The holes in the bulkhead have to line up with
-the holes in the vessel, and drilling them by hand without a guide would not hit the same
-pattern twice. Locating them with tooling instead of by eye is the same reasoning I used
-again later on the <a href="drill-jig.html">Bulkhead Drill Jig</a> for Poseidon.</p>
+<p>In all-metal, more pressure means more <span class="math-inline">$t$</span>, and more mass everywhere. In a COPV a thin metal
+liner seals the gas while carbon fiber carries most of the load in tension. Its strength to
+weight is far higher, which is why flight vehicles use COPVs.</p>
+<h3 id="bulkheads-and-a-drill-jig">Bulkheads and a drill jig</h3>
+<p>I designed two bulkheads in SolidWorks to cap a small test vessel, and a drill jig to locate
+the fastener holes. The jig mattered most: hand-drilled holes would not line up twice. I used
+the same reasoning later on the <a href="drill-jig.html">Bulkhead Drill Jig</a> for Poseidon.</p>
 <h3 id="building-the-overwrap-by-hand">Building the overwrap by hand</h3>
-<p>With the vessel assembled, we wrapped carbon fiber around one of the two test vessels and
-left the other bare as a reference. The goal was to learn the process directly: how the
-fiber is tensioned and oriented, how the layup goes down, and how the overwrapped vessel
-behaves under pressure compared to the bare one.</p>
+<p>We wrapped one of two test vessels in carbon fiber and left the other bare for comparison, to
+learn tensioning, fiber orientation, and layup firsthand.</p>
 <h2 id="what-i-built">What I built</h2>
-<p>Two bulkheads and a drill jig, all designed in SolidWorks, that turned a small tube into a
-sealed, testable pressure vessel. Working with two teammates, I helped assemble the
-vessels and overwrap one of them in carbon fiber to make the COPV test article.</p>
+<p>Two bulkheads and a drill jig, designed in SolidWorks, that made a small tube into a sealed,
+testable vessel. With two teammates, I helped assemble the vessels and overwrap one.</p>
 <h2 id="validation">Validation</h2>
-<p>We pressurized both articles and compared the bare vessel against the carbon fiber
-overwrapped one, so we could see directly how much pressure capacity the overwrap added
-rather than estimating it. That comparison, together with what it took to build and handle
-a COPV as a student team, is what the program used to weigh whether a COPV belonged on
-Poseidon.</p>
+<p>We pressurized both and compared the bare vessel to the overwrapped one, measuring how much
+capacity the overwrap added instead of estimating it. That, plus what it took to build, is
+what the program used to judge whether a COPV belonged on Poseidon.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>I would instrument the pressure test more heavily. We compared the two articles, but with
-more measurement across the wall we would have understood how the overwrap carried load,
-not only the point it reached, and we would have had data to design the next article
-against.</p>
-<p>The more honest lesson is about what the project was really for. We did not end up putting
-a COPV on Poseidon. What we kept was the carbon fiber capability: we used what we learned
-about composite layup to build lightweight housings for the fluid components exposed
-underneath the pressure vessel, on the line running to the combustion chamber. The COPV
-was the goal we set, but the composites skill was the result we actually carried forward,
-and it went on to fly on <a href="poseidon.html">Project Poseidon</a>.</p></div>
+<p>Instrument the test more, to see how the overwrap carried load and not just where it ended up.</p>
+<p>The bigger lesson: Poseidon did not get a COPV, but the carbon fiber skill stuck. We used it
+to build lightweight housings for the exposed fluid components under the pressure vessel, on
+the line to the combustion chamber, and those flew on <a href="poseidon.html">Project Poseidon</a>.</p></div>
   
   <section class="figures">
     <figure><img src="assets/images/copv/bulkheads.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The two bulkheads I designed in SolidWorks to cap the test vessel.</figcaption></figure><figure><img src="assets/images/copv/layup.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Wrapping carbon fiber around the test vessel.</figcaption></figure><figure><img src="assets/images/copv/assembly.jpg" alt=""><figcaption><span class="fig-num">Figure 4.</span> The assembled overwrapped test article.</figcaption></figure>
@@ -686,34 +514,24 @@ and it went on to fly on <a href="poseidon.html">Project Poseidon</a>.</p></div>
   <figure class="hero"><img src="assets/images/fsae-upright/iteration-3.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The final upright design, the third iteration.</figcaption></figure>
   
   <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>The upright carries wheel loads into the suspension and locates the hub, so it needs
-tight tolerances on its critical features. The first design achieved that geometry but
-was expensive to make: complex features and awkward tool access meant more machining
-operations than the part warranted.</p>
-<p>A part that cannot be produced accurately and repeatably with the equipment actually
-available is not a finished design, regardless of how it performs in CAD.</p>
+<p>The upright carries wheel loads into the suspension and locates the hub, so its critical
+features need tight tolerances. The first design hit the geometry but was expensive to make:
+complex features and poor tool access meant too many machining operations. A part that cannot
+be made accurately and repeatably with the shop you have is not finished.</p>
 <h2 id="design-decisions">Design decisions</h2>
-<p>Across three iterations I worked the geometry against the manufacturing process rather
-than only against the load case. The levers that mattered:</p>
+<p>Over three iterations I designed against the machining process, not just the load case:</p>
 <ul>
-<li><strong>Reducing the number of setups.</strong> Every time a part is unclamped and re-fixtured, cost
-  goes up and a new tolerance stack is introduced between features cut in different
-  orientations. Consolidating features into fewer orientations improves both cost and
-  achievable accuracy.</li>
-<li><strong>Improving tool access.</strong> Features that force long, thin tooling or unusual approach
-  angles machine slowly and chatter. Opening up access let standard tooling reach the
-  features.</li>
-<li><strong>Simplifying geometry that was not carrying load.</strong> Complexity that existed for its
-  own sake was removed; complexity that carried wheel loads stayed.</li>
+<li><strong>Fewer setups.</strong> Every re-fixture adds cost and a new tolerance stack. Fewer orientations
+  improves both.</li>
+<li><strong>Better tool access.</strong> Opening up features let standard tooling reach them without long,
+  chattering tools.</li>
+<li><strong>Less non-structural geometry.</strong> Complexity that carried load stayed; the rest went.</li>
 </ul>
-<p>The net result was roughly a 25% improvement in manufacturability by reduced machining
-complexity and better feature accessibility, while preserving the precision required at
-the hub and mounting interfaces.</p>
+<p>The result was about a 25% improvement in manufacturability, with the precision at the hub
+and mounting interfaces preserved.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>I would involve whoever is cutting the part in the first iteration rather than the
-second. Most of what I found in cycles two and three, a machinist would have flagged in
-five minutes looking at cycle one. Design for manufacture works far better as a
-conversation than as a solo review.</p></div>
+<p>Bring in the machinist at iteration one. Most of what I found in rounds two and three, they
+would have spotted in five minutes. Design for manufacture works best as a conversation.</p></div>
   
   <section class="figures">
     <figure><img src="assets/images/fsae-upright/iteration-1.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> First iteration in SolidWorks.</figcaption></figure><figure><img src="assets/images/fsae-upright/iteration-2.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Second iteration.</figcaption></figure>
