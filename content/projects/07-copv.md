@@ -9,6 +9,8 @@ period: 2024 - 2025
 status: complete
 order: 7
 featured: true
+did: Bulkheads, jig and carbon overwrap for a test vessel
+outcome: Assessed higher tank pressure for Poseidon
 summary: >
   Designed the bulkheads and drill jig for a small test vessel, then helped overwrap it in
   carbon fiber to see if a COPV could raise Poseidon's allowable tank pressure.

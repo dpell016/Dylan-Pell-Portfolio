@@ -1,62 +1,88 @@
 {% extends "base.html" %}
-{% block title %}{{ cfg.name }} — Engineering Portfolio{% endblock %}
+{% block title %}{{ cfg.name }} | Engineering Portfolio{% endblock %}
 {% block content %}
+<div class="wrap">
+  {% include "_topbar.html" %}
 
-<header class="masthead">
-  <div class="wrap">
-    <div class="masthead-top">
-      {% if cfg.headshot_ok %}<img class="headshot" src="assets/images/{{ cfg.headshot }}" alt="{{ cfg.name }}">{% endif %}
-      <div>
-        <p class="eyebrow">Engineering Portfolio</p>
-        <h1>{{ cfg.name }}</h1>
-        <p class="role">{{ cfg.role }}</p>
+  <header class="hdr">
+    <div>
+      <h1>{{ cfg.name }}</h1>
+      <p class="lede">{{ cfg.thesis|trim }}</p>
+      <div class="meta">
+        <span class="label hi">{{ cfg.role }}</span>
+        {% if cfg.education %}<span class="label hi">{{ cfg.education }}</span>{% endif %}
+        <span class="label">{{ cfg.location }}</span>
+        {% if cfg.availability %}<span class="label hi live">{{ cfg.availability }}</span>{% endif %}
       </div>
     </div>
-    <p class="thesis">{{ cfg.thesis }}</p>
-    <ul class="contact">
-      {% if pdf_href %}<li><a class="btn btn-primary" href="{{ pdf_href }}">Download PDF</a></li>{% endif %}
-      <li><a class="btn" href="mailto:{{ cfg.email }}">Email</a></li>
-      <li><a class="btn" href="{{ cfg.linkedin }}">LinkedIn</a></li>
-      {% if cfg.phone %}<li class="loc">{{ cfg.phone }}</li>{% endif %}
-      <li class="loc">{{ cfg.location }}</li>
-    </ul>
-  </div>
-</header>
+    {% if cfg.highlights %}
+    <dl class="facts card">
+      {% for h in cfg.highlights %}
+      <div><dt class="label">{{ h.label }}</dt><dd class="v">{{ h.value }}</dd><dd class="d">{{ h.detail }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </header>
 
-<main class="wrap">
-  <div class="section-label">
-    <h2>Projects</h2>
-    <p>{{ cfg.intro }}</p>
-  </div>
+  {% set selected = projects|selectattr("selected")|list %}
+  {% if selected %}
+  <section class="sec" aria-labelledby="selected">
+    <div class="sh"><h2 id="selected">Selected work</h2><span class="label">{{ selected|length }} of {{ projects|length }}</span></div>
+    <div class="feat">
+      {% for p in selected %}
+      <a class="fc card" href="{{ p.slug }}.html">
+        {% if p.hero_exists %}<div class="img"><img src="assets/images/{{ p.hero }}" alt="{{ p.hero_caption or p.title }}" loading="lazy"></div>
+        {% else %}<div class="img none"><span class="label">{{ p.tag }}</span></div>{% endif %}
+        <div class="fb">
+          <div class="hd"><span class="label">{{ p.tag }} &middot; {{ p.period }}</span>{% if p.status == 'active' %}<span class="label hi live">Active</span>{% endif %}</div>
+          <h3>{{ p.title }}</h3>
+          <p class="sub">{{ p.subtitle }}</p>
+          <dl>
+            <dt>Role</dt><dd>{{ p.role }}</dd>
+            <dt>Did</dt><dd>{{ p.did or p.summary }}</dd>
+            {% if p.outcome %}<dt>Result</dt><dd class="res">{{ p.outcome }}</dd>{% endif %}
+          </dl>
+          <span class="go label">Read the write-up &rarr;</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
-  <ol class="timeline">
-    {% for p in projects %}
-    <li class="node {% if p.status == 'active' %}is-active{% endif %}">
-      <div class="spine" aria-hidden="true">
-        <span class="bubble"><span class="tag">{{ p.tag }}</span></span>
-      </div>
-      <article class="card">
-        <p class="card-meta">
-          <span>{{ p.period }}</span><span class="sep">/</span><span>{{ p.org }}</span>
-          {% if p.status == 'active' %}<span class="live">Active</span>{% endif %}
-        </p>
-        <h2><a href="{{ p.slug }}.html">{{ p.title }}</a></h2>
-        <p class="subtitle">{{ p.subtitle }}</p>
-        <p class="summary">{{ p.summary }}</p>
-        {% if p.results %}
-        <dl class="results">
-          {% for r in p.results %}<div><dt>{{ r.label }}</dt><dd>{{ r.value }}</dd></div>{% endfor %}
-        </dl>
-        {% endif %}
-      </article>
-    </li>
-    {% endfor %}
-  </ol>
-</main>
+  <section class="sec" aria-labelledby="all">
+    <div class="sh"><h2 id="all">All projects</h2><span class="label">Newest first</span></div>
+    <table class="tbl">
+      <thead><tr><th>ID</th><th>Project</th><th class="o">Organization</th><th class="d">What I did</th><th>Result</th><th style="text-align:right">Year</th></tr></thead>
+      <tbody>
+      {% for p in projects %}
+      <tr>
+        <td class="c"><a href="{{ p.slug }}.html" tabindex="-1">{{ p.tag }}</a></td>
+        <td class="n"><a href="{{ p.slug }}.html">{{ p.title }}</a></td>
+        <td class="o"><a href="{{ p.slug }}.html" tabindex="-1">{{ p.org }}</a></td>
+        <td class="d"><a href="{{ p.slug }}.html" tabindex="-1">{{ p.did or p.subtitle }}</a></td>
+        <td class="r"><a href="{{ p.slug }}.html" tabindex="-1">{{ p.outcome or '' }}</a></td>
+        <td class="y"><a href="{{ p.slug }}.html" tabindex="-1">{{ p.period }}</a></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
 
-<footer class="wrap foot">
-  <p>{{ cfg.name }}</p>
-  <p><a href="mailto:{{ cfg.email }}">{{ cfg.email }}</a></p>
-</footer>
+  {% if cfg.skill_groups %}
+  <section class="sec" aria-labelledby="skills">
+    <div class="sh"><h2 id="skills">Skills</h2><span class="label">Each one used in the projects above</span></div>
+    <div class="skills">
+      {% for g in cfg.skill_groups %}
+      <div class="sk card"><span class="label">{{ g.name }}</span><ul>{% for s in g['items'] %}<li>{{ s }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
+  <footer class="ct">
+    <a class="mail" href="mailto:{{ cfg.email }}">{{ cfg.email }}</a>
+    <div class="links"><a class="ghost" href="{{ cfg.linkedin }}">LinkedIn</a>{% if pdf_href %}<a class="pill" href="{{ pdf_href }}">Portfolio PDF &darr;</a>{% endif %}</div>
+  </footer>
+</div>
 {% endblock %}

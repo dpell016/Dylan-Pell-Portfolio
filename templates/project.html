@@ -1,59 +1,60 @@
 {% extends "base.html" %}
-{% block title %}{{ p.title }} — {{ cfg.name }}{% endblock %}
+{% block title %}{{ p.title }} | {{ cfg.name }}{% endblock %}
+{% block description %}{{ p.title }}: {{ p.summary|trim }}{% endblock %}
 {% block bodyclass %}project-page{% endblock %}
 {% block content %}
+<div class="wrap">
+  {% include "_topbar.html" %}
 
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="index.html">&larr; {{ cfg.name }}</a>
-    <span class="topbar-tag">{{ p.tag }}</span>
+  <header class="ph">
+    <span class="label"><a href="index.html">Index</a> / {{ p.tag }} / {{ p.org }}, {{ p.period }}</span>
+    <h1>{{ p.title }}</h1>
+    <p class="sub">{{ p.subtitle }}</p>
+    <p class="summary">{{ p.summary|trim }}</p>
+    {% if p.results %}
+    <dl class="res-strip card">
+      {% for r in p.results %}<div><dt class="label">{{ r.label }}</dt><dd>{{ r.value }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+    {% if p.hero_exists %}
+    <figure class="hero"><img src="assets/images/{{ p.hero }}" alt="{{ p.hero_caption or p.title }}"><figcaption><span class="fig-num">Figure 1</span>{{ p.hero_caption }}</figcaption></figure>
+    {% elif p.hero %}
+    <div class="ph-slot"><div><span class="label">Drop a photo at</span><code>assets/images/{{ p.hero }}</code></div></div>
+    {% endif %}
+  </header>
+
+  <div class="pbody">
+    <aside class="side card">
+      <span class="label">Title block</span>
+      <div class="row"><span class="label">Tag</span><b>{{ p.tag }}</b></div>
+      <div class="row"><span class="label">Role</span><b>{{ p.role }}</b></div>
+      <div class="row"><span class="label">Org</span><b>{{ p.org }}</b></div>
+      <div class="row"><span class="label">Period</span><b>{{ p.period }}</b></div>
+      <div class="row"><span class="label">Status</span><b>{% if p.status == 'active' %}<span class="live"></span>Active{% else %}Complete{% endif %}</b></div>
+      {% if p.skills %}<ul>{% for s in p.skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.sections %}
+      <nav class="toc">{% for id, text in p.sections %}<a href="#{{ id }}">{{ text }}</a>{% endfor %}</nav>
+      {% endif %}
+    </aside>
+    <article class="prose">{{ p.body_html|safe }}</article>
   </div>
-</header>
-
-<main class="wrap">
-  <h1 class="proj-title">{{ p.title }}</h1>
-  <p class="proj-sub">{{ p.subtitle }}</p>
-
-  <dl class="titleblock">
-    <div><dt>Role</dt><dd>{{ p.role }}</dd></div>
-    <div><dt>Organization</dt><dd>{{ p.org }}</dd></div>
-    <div><dt>Period</dt><dd>{{ p.period }}</dd></div>
-  </dl>
-
-  {% if p.hero_exists %}
-  <figure class="hero"><img src="assets/images/{{ p.hero }}" alt="{{ p.title }}"><figcaption><span class="fig-num">Figure 1.</span> {{ p.hero_caption }}</figcaption></figure>
-  {% elif p.hero %}
-  <div class="ph hero-ph"><span>Drop a photo at</span><code>assets/images/{{ p.hero }}</code></div>
-  {% endif %}
-
-  {% if p.results %}
-  <dl class="results big">
-    {% for r in p.results %}<div><dt>{{ r.label }}</dt><dd>{{ r.value }}</dd></div>{% endfor %}
-  </dl>
-  {% endif %}
-
-  <div class="prose">{{ p.body_html|safe }}</div>
 
   {% if p.images %}
   <section class="figures">
     {% for img in p.images %}
-    <figure><img src="assets/images/{{ img.file }}" alt="{{ img.caption }}"><figcaption><span class="fig-num">Figure {{ loop.index + 1 if p.hero_exists else loop.index }}.</span> {{ img.caption }}</figcaption></figure>
+    <figure><img src="assets/images/{{ img.file }}" alt="{{ img.caption }}" ><figcaption><span class="fig-num">Figure {{ loop.index + 1 if p.hero_exists else loop.index }}</span>{{ img.caption }}</figcaption></figure>
     {% endfor %}
   </section>
-  {% endif %}
-
-  {% if p.skills %}
-  <ul class="skills">{% for s in p.skills %}<li>{{ s }}</li>{% endfor %}</ul>
   {% endif %}
 
   <nav class="pager">
     {% if prev %}<a href="{{ prev.slug }}.html"><span>&larr; Previous</span>{{ prev.title }}</a>{% endif %}
     {% if next %}<a class="next" href="{{ next.slug }}.html"><span>Next &rarr;</span>{{ next.title }}</a>{% endif %}
   </nav>
-</main>
 
-<footer class="wrap foot">
-  <p><a href="index.html">{{ cfg.name }}</a></p>
-  <p><a href="mailto:{{ cfg.email }}">{{ cfg.email }}</a></p>
-</footer>
+  <footer class="ct">
+    <a class="mail" href="mailto:{{ cfg.email }}">{{ cfg.email }}</a>
+    <div class="links"><a class="ghost" href="index.html">All projects</a>{% if pdf_href %}<a class="pill" href="{{ pdf_href }}">Portfolio PDF &darr;</a>{% endif %}</div>
+  </footer>
+</div>
 {% endblock %}

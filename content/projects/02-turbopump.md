@@ -9,6 +9,9 @@ period: 2026 - Present
 status: active
 order: 2
 featured: true
+did: Designing electric-drive propellant pumps for an 8.8 kN engine
+outcome: First-cut LOX pump, sizing tool, first prints
+selected: true
 summary: >
   A self-directed pump design for Clementine's 8.8 kN ethanol/LOX engine, electrically
   driven for now. Engine data to a first-cut LOX pump, a reusable sizing tool, and the first

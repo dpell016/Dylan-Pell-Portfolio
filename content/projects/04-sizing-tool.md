@@ -9,6 +9,8 @@ period: 2025 - Present
 status: active
 order: 4
 featured: true
+did: Automated fluid system sizing in Python and MATLAB
+outcome: Trade studies in seconds, not hours
 summary: >
   Automated fluid system sizing so the team can compare designs in seconds instead of hours
   of hand calculation.

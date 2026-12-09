@@ -41,6 +41,9 @@ collections:
       - { name: order, label: 'Order (lower = higher on the timeline)', widget: number, value_type: int }
       - { name: featured, label: 'Include in the PDF?', widget: boolean, default: true }
       - { name: summary, label: Summary, widget: text }
+      - { name: did, label: 'What I did (one short line, front-page table)', widget: string, required: false }
+      - { name: outcome, label: 'Outcome (one short line, front-page table)', widget: string, required: false }
+      - { name: selected, label: 'Show as a top card on the front page?', widget: boolean, default: false, required: false }
       - { name: skills, label: Skills, widget: list }
       - { name: hero, label: 'Hero image path (optional)', widget: string, required: false }
       - name: results

@@ -9,6 +9,8 @@ period: 2025
 status: complete
 order: 6
 featured: true
+did: Designed and made a bulkhead drill jig overnight
+outcome: Hot fire stayed on schedule
 summary: >
   Designed and made a drill jig overnight to locate the pressure vessel's bulkhead holes so
   the scheduled hot fire could go ahead.

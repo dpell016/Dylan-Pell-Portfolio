@@ -81,6 +81,11 @@ def load_projects():
             print(f"  ! skipping {path.name}: no slug in frontmatter")
             continue
         meta["body_html"] = render_markdown(body)
+        # h2 headings (id, text) for the in-page section list on project pages
+        meta["sections"] = [
+            (m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
+            for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', meta["body_html"])
+        ]
         meta["source"] = path.name
         # Only keep images that actually exist, so missing photos degrade gracefully.
         meta["images"] = [
@@ -144,6 +149,7 @@ def build(render_pdf=False):
             env.get_template("project.html").render(
                 cfg=cfg,
                 p=proj,
+                pdf_href=pdf_href,
                 prev=projects[i - 1] if i > 0 else None,
                 next=projects[i + 1] if i < len(projects) - 1 else None,
             ),

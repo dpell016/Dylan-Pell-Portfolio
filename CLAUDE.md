@@ -89,22 +89,30 @@ the methodology only.
 
 ## Design system
 
-Dark "precision instrument" look (Linear-style), adopted 2026-12 at Dylan's request.
-Tokens live at the top of `assets/css/style.css`.
+Website: void black, hairlines, one muted violet. Adopted 2026-12 at Dylan's request
+(replaced the lime "precision instrument" look). Lives in `assets/css/site.css`.
 
-- Near-black canvas `#08090a`, card surfaces `#0f1011`, hairline borders `#23252a`
-  (inset box-shadows, not drop shadows). Text greys `#ffffff` / `#d0d6e0` / `#8a8f98`.
-- One accent, acid lime `#e4f222`: only the single primary action (Download PDF) and the
-  "active" indicators. Never decoration.
-- Inter at weights 400 / 510 / 590 (never 700+), tight tracking on large type.
-  JetBrains Mono only for tags, dates, and metadata.
-- Radii: 12px cards, 6px buttons, 9999px pills, 4px badges.
-- Kept from the original: the schematic spine on the index with ISA-style instrument
-  bubbles carrying each project's tag number. Sequence is real information here.
-- The PDF stays light: `print.css` remaps the semantic tokens (`--bg`, `--text-strong`,
-  etc.) to white paper with navy `#193E5F` headings to match the resume.
-- Copy is deliberately terse. Index cards show only meta, title, subtitle, one-sentence
-  summary, and results; keep summaries to one or two short lines.
+- Canvas pure `#000`. Text `#fff` (titles, values) / `#c6c6c6` (body) / `#808080` (labels).
+  Card borders 1px `#4d4d4d`, dividers `rgba(255,255,255,.09)`. No shadows, no gradients.
+- One accent, dusk violet `#343755`: only the PDF pill button and the small "active" dot.
+- Type: serif (Tinos, a Times metric clone) for names, headings and prose. Space Grotesk
+  at 10 to 12px uppercase for labels, tags, nav. Both self-hosted in `assets/fonts/`.
+- Radii: 12px cards, 5px ghost buttons, 500px pills. Nothing in between.
+- Motion: opacity and color fades only, 0.3s ease.
+- Front page is built for a 30-second recruiter scan: header with name, thesis, education,
+  status and four highlight figures; three selected project cards; a table of every
+  project; skills; contact. No hero art, no slogans.
+
+The PDF is separate and unchanged: `print.html` loads `style.css` + `print.css` (light
+paper, Inter, navy headings to match the resume). Do not link `site.css` from print.
+
+### Where front-page content comes from
+
+- `portfolio.yaml`: `thesis`, `education`, `availability`, `highlights` (the four
+  figures), `skill_groups`. Every highlight and skill must already be true in a project.
+- Project frontmatter: `did` and `outcome` (one short line each) fill the table and the
+  cards; `selected: true` puts a project in the three top cards. `hero` is the card photo.
+- Project pages pull section links from the markdown `##` headings automatically.
 
 ## Current state
 

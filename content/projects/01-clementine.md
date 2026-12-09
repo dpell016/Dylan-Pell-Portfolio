@@ -9,6 +9,9 @@ period: 2026 - Present
 status: active
 order: 1
 featured: true
+did: Led the P&ID for a cryogenic LOX/ethanol fluid system
+outcome: Installed on the test wall
+selected: true
 summary: >
   Led the P&ID for a cryogenic LOX and ethanol fluid system, from component selection and
   pressure schedule through installation on the test wall.

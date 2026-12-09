@@ -9,6 +9,9 @@ period: 2025 - 2026
 status: complete
 order: 3
 featured: true
+did: Built the pressure vessel and integrated feed system
+outcome: 7,340 ft, 1st at FAR-OUT 2025
+selected: true
 summary: >
   Built the pressure vessel and the integrated feed system for UCR's first liquid
   bipropellant rocket, which won Most Efficient Liquid Engine at FAR-OUT 2025.

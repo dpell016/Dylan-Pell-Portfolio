@@ -3,44 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Poseidon — Dylan Encarnacion Pell</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<title>Project Poseidon | Dylan Encarnacion Pell</title>
+<meta name="description" content="Project Poseidon: Built the pressure vessel and the integrated feed system for UCR&#39;s first liquid bipropellant rocket, which won Most Efficient Liquid Engine at FAR-OUT 2025.">
+<link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="project-page">
 
-
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="index.html">&larr; Dylan Encarnacion Pell</a>
-    <span class="topbar-tag">FS-02</span>
+<div class="wrap">
+  <nav class="top">
+  <a class="brand" href="index.html"><img src="assets/images/headshot.png" alt="">Dylan Encarnacion Pell</a>
+  <div class="links">
+    <a class="ghost" href="mailto:d.pell016@gmail.com">Email</a>
+    <a class="ghost" href="https://www.linkedin.com/in/dylan-pell">LinkedIn</a>
+    <a class="pill" href="Dylan_Pell_Portfolio.pdf">Portfolio PDF &darr;</a>
   </div>
-</header>
+</nav>
 
-<main class="wrap">
-  <h1 class="proj-title">Project Poseidon</h1>
-  <p class="proj-sub">N₂O / Ethanol Liquid Bipropellant Rocket</p>
+  <header class="ph">
+    <span class="label"><a href="index.html">Index</a> / FS-02 / Highlander Space Program, UC Riverside, 2025 - 2026</span>
+    <h1>Project Poseidon</h1>
+    <p class="sub">N₂O / Ethanol Liquid Bipropellant Rocket</p>
+    <p class="summary">Built the pressure vessel and the integrated feed system for UCR&#39;s first liquid bipropellant rocket, which won Most Efficient Liquid Engine at FAR-OUT 2025.</p>
+    
+    <dl class="res-strip card">
+      <div><dt class="label">Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt class="label">Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt class="label">Flight altitude</dt><dd>7,340 ft</dd></div>
+    </dl>
+    
+    
+    <figure class="hero"><img src="assets/images/poseidon/hero.jpg" alt="Poseidon on the launch rail before flight."><figcaption><span class="fig-num">Figure 1</span>Poseidon on the launch rail before flight.</figcaption></figure>
+    
+  </header>
 
-  <dl class="titleblock">
-    <div><dt>Role</dt><dd>Lead Fluid Systems Engineer</dd></div>
-    <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
-    <div><dt>Period</dt><dd>2025 - 2026</dd></div>
-  </dl>
-
-  
-  <figure class="hero"><img src="assets/images/poseidon/hero.jpg" alt="Project Poseidon"><figcaption><span class="fig-num">Figure 1.</span> Poseidon on the launch rail before flight.</figcaption></figure>
-  
-
-  
-  <dl class="results big">
-    <div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div>
-  </dl>
-  
-
-  <div class="prose"><h2 id="the-problem">The problem</h2>
+  <div class="pbody">
+    <aside class="side card">
+      <span class="label">Title block</span>
+      <div class="row"><span class="label">Tag</span><b>FS-02</b></div>
+      <div class="row"><span class="label">Role</span><b>Lead Fluid Systems Engineer</b></div>
+      <div class="row"><span class="label">Org</span><b>Highlander Space Program, UC Riverside</b></div>
+      <div class="row"><span class="label">Period</span><b>2025 - 2026</b></div>
+      <div class="row"><span class="label">Status</span><b>Complete</b></div>
+      <ul><li>Pressure vessel fabrication</li><li>Structural analysis</li><li>Feed system integration</li><li>Cold flow and static fire testing</li><li>Design for manufacture</li></ul>
+      
+      <nav class="toc"><a href="#the-problem">The problem</a><a href="#constraints">Constraints</a><a href="#design-decisions">Design decisions</a><a href="#what-i-built">What I built</a><a href="#validation">Validation</a><a href="#what-i-would-do-differently">What I would do differently</a></nav>
+      
+    </aside>
+    <article class="prose"><h2 id="the-problem">The problem</h2>
 <p>Poseidon was UC Riverside's first liquid bipropellant rocket, so there was nothing to
 inherit: no feed system, no proven pressure vessel, no test procedure. As Lead Fluid Systems
 Engineer I built the pressure vessel and designed, built, and validated the fuel and
@@ -94,36 +104,33 @@ made on the spot. See <a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
 <p>Instrument more. We proved the system worked, but more transducers would have shown <em>how</em>,
 and given us data to design Clementine against instead of starting from scratch. Clementine's
-dense instrumentation is a direct response.</p></div>
+dense instrumentation is a direct response.</p></article>
+  </div>
 
   
   <section class="figures">
     
-    <figure><img src="assets/images/poseidon/pressure-vessel.jpg" alt="The pressure vessel I built and fabricated."><figcaption><span class="fig-num">Figure 2.</span> The pressure vessel I built and fabricated.</figcaption></figure>
+    <figure><img src="assets/images/poseidon/pressure-vessel.jpg" alt="The pressure vessel I built and fabricated." ><figcaption><span class="fig-num">Figure 2</span>The pressure vessel I built and fabricated.</figcaption></figure>
     
-    <figure><img src="assets/images/poseidon/feed-system.jpg" alt="Integrated fuel and oxidizer feed system."><figcaption><span class="fig-num">Figure 3.</span> Integrated fuel and oxidizer feed system.</figcaption></figure>
+    <figure><img src="assets/images/poseidon/feed-system.jpg" alt="Integrated fuel and oxidizer feed system." ><figcaption><span class="fig-num">Figure 3</span>Integrated fuel and oxidizer feed system.</figcaption></figure>
     
-    <figure><img src="assets/images/poseidon/static-fire.jpg" alt="Static fire test campaign."><figcaption><span class="fig-num">Figure 4.</span> Static fire test campaign.</figcaption></figure>
+    <figure><img src="assets/images/poseidon/static-fire.jpg" alt="Static fire test campaign." ><figcaption><span class="fig-num">Figure 4</span>Static fire test campaign.</figcaption></figure>
     
-    <figure><img src="assets/images/poseidon/flight.jpg" alt="Launch. The vehicle reached 7,340 ft."><figcaption><span class="fig-num">Figure 5.</span> Launch. The vehicle reached 7,340 ft.</figcaption></figure>
+    <figure><img src="assets/images/poseidon/flight.jpg" alt="Launch. The vehicle reached 7,340 ft." ><figcaption><span class="fig-num">Figure 5</span>Launch. The vehicle reached 7,340 ft.</figcaption></figure>
     
   </section>
-  
-
-  
-  <ul class="skills"><li>Pressure vessel fabrication</li><li>Structural analysis</li><li>Feed system integration</li><li>Cold flow and static fire testing</li><li>Design for manufacture</li></ul>
   
 
   <nav class="pager">
     <a href="turbopump.html"><span>&larr; Previous</span>Project Turbopump</a>
     <a class="next" href="sizing-tool.html"><span>Next &rarr;</span>Fluid System Sizing &amp; Trade Study Tool</a>
   </nav>
-</main>
 
-<footer class="wrap foot">
-  <p><a href="index.html">Dylan Encarnacion Pell</a></p>
-  <p><a href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a></p>
-</footer>
+  <footer class="ct">
+    <a class="mail" href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a>
+    <div class="links"><a class="ghost" href="index.html">All projects</a><a class="pill" href="Dylan_Pell_Portfolio.pdf">Portfolio PDF &darr;</a></div>
+  </footer>
+</div>
 
 <script src="assets/vendor/katex/katex.min.js"></script>
 <script src="assets/vendor/katex/auto-render.min.js"></script>

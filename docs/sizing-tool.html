@@ -3,40 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fluid System Sizing &amp; Trade Study Tool — Dylan Encarnacion Pell</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<title>Fluid System Sizing &amp; Trade Study Tool | Dylan Encarnacion Pell</title>
+<meta name="description" content="Fluid System Sizing &amp; Trade Study Tool: Automated fluid system sizing so the team can compare designs in seconds instead of hours of hand calculation.">
+<link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="project-page">
 
-
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="index.html">&larr; Dylan Encarnacion Pell</a>
-    <span class="topbar-tag">SW-01</span>
+<div class="wrap">
+  <nav class="top">
+  <a class="brand" href="index.html"><img src="assets/images/headshot.png" alt="">Dylan Encarnacion Pell</a>
+  <div class="links">
+    <a class="ghost" href="mailto:d.pell016@gmail.com">Email</a>
+    <a class="ghost" href="https://www.linkedin.com/in/dylan-pell">LinkedIn</a>
+    <a class="pill" href="Dylan_Pell_Portfolio.pdf">Portfolio PDF &darr;</a>
   </div>
-</header>
+</nav>
 
-<main class="wrap">
-  <h1 class="proj-title">Fluid System Sizing &amp; Trade Study Tool</h1>
-  <p class="proj-sub">Python / MATLAB design automation</p>
+  <header class="ph">
+    <span class="label"><a href="index.html">Index</a> / SW-01 / Highlander Space Program, UC Riverside, 2025 - Present</span>
+    <h1>Fluid System Sizing &amp; Trade Study Tool</h1>
+    <p class="sub">Python / MATLAB design automation</p>
+    <p class="summary">Automated fluid system sizing so the team can compare designs in seconds instead of hours of hand calculation.</p>
+    
+    
+    <figure class="hero"><img src="assets/images/sizing-tool/hero.jpg" alt="Tool output for tank and line sizing with pressure-drop calculations."><figcaption><span class="fig-num">Figure 1</span>Tool output for tank and line sizing with pressure-drop calculations.</figcaption></figure>
+    
+  </header>
 
-  <dl class="titleblock">
-    <div><dt>Role</dt><dd>Author</dd></div>
-    <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
-    <div><dt>Period</dt><dd>2025 - Present</dd></div>
-  </dl>
-
-  
-  <figure class="hero"><img src="assets/images/sizing-tool/hero.jpg" alt="Fluid System Sizing &amp; Trade Study Tool"><figcaption><span class="fig-num">Figure 1.</span> Tool output for tank and line sizing with pressure-drop calculations.</figcaption></figure>
-  
-
-  
-
-  <div class="prose"><h2 id="the-problem">The problem</h2>
+  <div class="pbody">
+    <aside class="side card">
+      <span class="label">Title block</span>
+      <div class="row"><span class="label">Tag</span><b>SW-01</b></div>
+      <div class="row"><span class="label">Role</span><b>Author</b></div>
+      <div class="row"><span class="label">Org</span><b>Highlander Space Program, UC Riverside</b></div>
+      <div class="row"><span class="label">Period</span><b>2025 - Present</b></div>
+      <div class="row"><span class="label">Status</span><b><span class="live"></span>Active</b></div>
+      <ul><li>Python</li><li>MATLAB</li><li>Fluid mechanics</li><li>Trade studies</li><li>Design automation</li></ul>
+      
+      <nav class="toc"><a href="#the-problem">The problem</a><a href="#what-it-computes">What it computes</a><a href="#a-verification-tool-for-the-poppet-valves">A verification tool for the poppet valves</a><a href="#why-it-mattered">Why it mattered</a><a href="#what-i-would-do-differently">What I would do differently</a></nav>
+      
+    </aside>
+    <article class="prose"><h2 id="the-problem">The problem</h2>
 <p>In a feed system every change ripples. A new tube size moves velocity, Reynolds number,
 friction, and pressure drop, which moves the required tank pressure, regulator setpoint, and
 tank structure. By hand that takes long enough that teams stop exploring and take the first
@@ -66,30 +76,27 @@ high, the model showed what it <em>should</em> have been, pointing straight at u
 <p>Add compressible flow from the start. Incompressible relations suit the liquid lines, but the
 high-pressure GN2 side needs compressibility and choked-flow limits,</p>
 <p><div class="math-display">$$\frac{p^{*}}{p_{0}} = \left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}} \approx 0.528 \quad (\gamma = 1.4)$$</div></p>
-<p>so the pressurant side gets the same rigor as the propellant side.</p></div>
+<p>so the pressurant side gets the same rigor as the propellant side.</p></article>
+  </div>
 
   
   <section class="figures">
     
-    <figure><img src="assets/images/sizing-tool/poppet-verification.jpg" alt="The poppet-valve verification tool I built for the team: hoop stress, force balance, and thread shear."><figcaption><span class="fig-num">Figure 2.</span> The poppet-valve verification tool I built for the team: hoop stress, force balance, and thread shear.</figcaption></figure>
+    <figure><img src="assets/images/sizing-tool/poppet-verification.jpg" alt="The poppet-valve verification tool I built for the team: hoop stress, force balance, and thread shear." ><figcaption><span class="fig-num">Figure 2</span>The poppet-valve verification tool I built for the team: hoop stress, force balance, and thread shear.</figcaption></figure>
     
   </section>
-  
-
-  
-  <ul class="skills"><li>Python</li><li>MATLAB</li><li>Fluid mechanics</li><li>Trade studies</li><li>Design automation</li></ul>
   
 
   <nav class="pager">
     <a href="poseidon.html"><span>&larr; Previous</span>Project Poseidon</a>
     <a class="next" href="skdla.html"><span>Next &rarr;</span>Supplier Cost-Benefit Analysis &amp; Validation</a>
   </nav>
-</main>
 
-<footer class="wrap foot">
-  <p><a href="index.html">Dylan Encarnacion Pell</a></p>
-  <p><a href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a></p>
-</footer>
+  <footer class="ct">
+    <a class="mail" href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a>
+    <div class="links"><a class="ghost" href="index.html">All projects</a><a class="pill" href="Dylan_Pell_Portfolio.pdf">Portfolio PDF &darr;</a></div>
+  </footer>
+</div>
 
 <script src="assets/vendor/katex/katex.min.js"></script>
 <script src="assets/vendor/katex/auto-render.min.js"></script>

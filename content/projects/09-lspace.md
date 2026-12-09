@@ -9,6 +9,8 @@ period: Sep 2024 - Dec 2024
 status: complete
 order: 9
 featured: false
+did: Power generation and storage research for a rover concept
+outcome: Contributed to mission proposals
 summary: >
   Team-selected Electrical Engineer; researched power generation and storage for a space
   rover concept and contributed to mission proposals.

@@ -3,40 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Clementine — Dylan Encarnacion Pell</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<title>Project Clementine | Dylan Encarnacion Pell</title>
+<meta name="description" content="Project Clementine: Led the P&amp;ID for a cryogenic LOX and ethanol fluid system, from component selection and pressure schedule through installation on the test wall.">
+<link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="project-page">
 
-
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="index.html">&larr; Dylan Encarnacion Pell</a>
-    <span class="topbar-tag">FS-03</span>
+<div class="wrap">
+  <nav class="top">
+  <a class="brand" href="index.html"><img src="assets/images/headshot.png" alt="">Dylan Encarnacion Pell</a>
+  <div class="links">
+    <a class="ghost" href="mailto:d.pell016@gmail.com">Email</a>
+    <a class="ghost" href="https://www.linkedin.com/in/dylan-pell">LinkedIn</a>
+    <a class="pill" href="Dylan_Pell_Portfolio.pdf">Portfolio PDF &darr;</a>
   </div>
-</header>
+</nav>
 
-<main class="wrap">
-  <h1 class="proj-title">Project Clementine</h1>
-  <p class="proj-sub">LOX / Ethanol Liquid Bipropellant Rocket</p>
+  <header class="ph">
+    <span class="label"><a href="index.html">Index</a> / FS-03 / Highlander Space Program, UC Riverside, 2026 - Present</span>
+    <h1>Project Clementine</h1>
+    <p class="sub">LOX / Ethanol Liquid Bipropellant Rocket</p>
+    <p class="summary">Led the P&amp;ID for a cryogenic LOX and ethanol fluid system, from component selection and pressure schedule through installation on the test wall.</p>
+    
+    
+    <figure class="hero"><img src="assets/images/clementine/hero.jpg" alt="The LOX and ethanol fluid wall, partway through assembly."><figcaption><span class="fig-num">Figure 1</span>The LOX and ethanol fluid wall, partway through assembly.</figcaption></figure>
+    
+  </header>
 
-  <dl class="titleblock">
-    <div><dt>Role</dt><dd>Vice President; previously Lead Fluid Systems Engineer</dd></div>
-    <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
-    <div><dt>Period</dt><dd>2026 - Present</dd></div>
-  </dl>
-
-  
-  <figure class="hero"><img src="assets/images/clementine/hero.jpg" alt="Project Clementine"><figcaption><span class="fig-num">Figure 1.</span> The LOX and ethanol fluid wall, partway through assembly.</figcaption></figure>
-  
-
-  
-
-  <div class="prose"><h2 id="the-problem">The problem</h2>
+  <div class="pbody">
+    <aside class="side card">
+      <span class="label">Title block</span>
+      <div class="row"><span class="label">Tag</span><b>FS-03</b></div>
+      <div class="row"><span class="label">Role</span><b>Vice President; previously Lead Fluid Systems Engineer</b></div>
+      <div class="row"><span class="label">Org</span><b>Highlander Space Program, UC Riverside</b></div>
+      <div class="row"><span class="label">Period</span><b>2026 - Present</b></div>
+      <div class="row"><span class="label">Status</span><b><span class="live"></span>Active</b></div>
+      <ul><li>P&amp;ID architecture</li><li>Cryogenic fluid systems</li><li>Pneumatics and regulators</li><li>Instrumentation and DAQ</li><li>Hazard analysis</li></ul>
+      
+      <nav class="toc"><a href="#the-problem">The problem</a><a href="#constraints">Constraints</a><a href="#design-decisions">Design decisions</a><a href="#what-i-built">What I built</a><a href="#validation">Validation</a><a href="#what-i-would-do-differently">What I would do differently</a></nav>
+      
+    </aside>
+    <article class="prose"><h2 id="the-problem">The problem</h2>
 <p><a href="poseidon.html">Project Poseidon</a> ran on nitrous oxide, which pressurizes itself. Liquid
 oxygen does not. It has to be pushed, so the pressurization system became something I had
 to design rather than inherit.</p>
@@ -98,36 +108,33 @@ test wall and is the stand the team now tests on.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
 <p>Build the pressure-drop budget before buying tubing. I had the
 <a href="sizing-tool.html">sizing tool</a> that would have caught the undersized run on paper and
-saved a rework cycle. Analysis is cheapest before you buy the fittings.</p></div>
+saved a rework cycle. Analysis is cheapest before you buy the fittings.</p></article>
+  </div>
 
   
   <section class="figures">
     
-    <figure><img src="assets/images/clementine/pid-draft-5.png" alt="An early draft of the P&amp;ID, iteration 5."><figcaption><span class="fig-num">Figure 2.</span> An early draft of the P&amp;ID, iteration 5.</figcaption></figure>
+    <figure><img src="assets/images/clementine/pid-draft-5.png" alt="An early draft of the P&amp;ID, iteration 5." ><figcaption><span class="fig-num">Figure 2</span>An early draft of the P&amp;ID, iteration 5.</figcaption></figure>
     
-    <figure><img src="assets/images/clementine/pid-draft-6.png" alt="Iteration 6."><figcaption><span class="fig-num">Figure 3.</span> Iteration 6.</figcaption></figure>
+    <figure><img src="assets/images/clementine/pid-draft-6.png" alt="Iteration 6." ><figcaption><span class="fig-num">Figure 3</span>Iteration 6.</figcaption></figure>
     
-    <figure><img src="assets/images/clementine/pid-draft-7.png" alt="Iteration 7, as the architecture converged."><figcaption><span class="fig-num">Figure 4.</span> Iteration 7, as the architecture converged.</figcaption></figure>
+    <figure><img src="assets/images/clementine/pid-draft-7.png" alt="Iteration 7, as the architecture converged." ><figcaption><span class="fig-num">Figure 4</span>Iteration 7, as the architecture converged.</figcaption></figure>
     
-    <figure><img src="assets/images/clementine/test-wall.jpg" alt="Drafting the fluid wall layout on a plank of wood, before the real build."><figcaption><span class="fig-num">Figure 5.</span> Drafting the fluid wall layout on a plank of wood, before the real build.</figcaption></figure>
+    <figure><img src="assets/images/clementine/test-wall.jpg" alt="Drafting the fluid wall layout on a plank of wood, before the real build." ><figcaption><span class="fig-num">Figure 5</span>Drafting the fluid wall layout on a plank of wood, before the real build.</figcaption></figure>
     
   </section>
-  
-
-  
-  <ul class="skills"><li>P&amp;ID architecture</li><li>Cryogenic fluid systems</li><li>Pneumatics and regulators</li><li>Instrumentation and DAQ</li><li>Hazard analysis</li></ul>
   
 
   <nav class="pager">
     
     <a class="next" href="turbopump.html"><span>Next &rarr;</span>Project Turbopump</a>
   </nav>
-</main>
 
-<footer class="wrap foot">
-  <p><a href="index.html">Dylan Encarnacion Pell</a></p>
-  <p><a href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a></p>
-</footer>
+  <footer class="ct">
+    <a class="mail" href="mailto:d.pell016@gmail.com">d.pell016@gmail.com</a>
+    <div class="links"><a class="ghost" href="index.html">All projects</a><a class="pill" href="Dylan_Pell_Portfolio.pdf">Portfolio PDF &darr;</a></div>
+  </footer>
+</div>
 
 <script src="assets/vendor/katex/katex.min.js"></script>
 <script src="assets/vendor/katex/auto-render.min.js"></script>

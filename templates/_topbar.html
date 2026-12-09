@@ -1,0 +1,8 @@
+<nav class="top">
+  <a class="brand" href="index.html">{% if cfg.headshot_ok %}<img src="assets/images/{{ cfg.headshot }}" alt="">{% endif %}{{ cfg.name }}</a>
+  <div class="links">
+    <a class="ghost" href="mailto:{{ cfg.email }}">Email</a>
+    <a class="ghost" href="{{ cfg.linkedin }}">LinkedIn</a>
+    {% if pdf_href %}<a class="pill" href="{{ pdf_href }}">Portfolio PDF &darr;</a>{% endif %}
+  </div>
+</nav>

@@ -10,6 +10,9 @@ period: 2026                  # displayed on the timeline
 status: active                # active | complete
 order: 99                     # sort order on the timeline (low = newest/top)
 featured: true                # include in the generated PDF
+did: What you did, one short line   # front-page table
+outcome: The result, one short line  # front-page table
+selected: false               # true = one of the three cards at the top of the site
 summary: >
   Two-line summary shown on the timeline and at the top of the page.
 skills:

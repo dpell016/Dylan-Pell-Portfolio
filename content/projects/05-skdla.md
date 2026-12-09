@@ -9,6 +9,8 @@ period: Jul 2025 - Oct 2025
 status: complete
 order: 5
 featured: true
+did: Validated an alternative material supplier
+outcome: Equal quality, over 30% lower cost
 summary: >
   Ran a cost-benefit analysis and side-by-side validation of an alternative supplier's
   material, showing equal quality at over 30% lower material cost, six figures a year.

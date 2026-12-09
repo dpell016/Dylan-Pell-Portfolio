@@ -9,6 +9,8 @@ period: 2024 - 2025
 status: complete
 order: 8
 featured: true
+did: Three SolidWorks iterations of a suspension upright
+outcome: About 25% easier to manufacture
 summary: >
   Took a precision suspension upright through three SolidWorks iterations, improving
   manufacturability about 25% while keeping critical tolerances.
