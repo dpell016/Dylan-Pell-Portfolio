@@ -32,10 +32,12 @@ browser and use Print > Save as PDF. Same result.
 ```
 content/projects/NN-slug.md   project content + frontmatter (the source of truth)
 content/projects/_TEMPLATE.md copy this to start a new project
-portfolio.yaml                name, contact, thesis, PDF options
-templates/                    Jinja2: base, index (timeline), project, print
-assets/css/style.css          design system
-assets/css/print.css          PDF-only overrides
+portfolio.yaml                name, contact, thesis, highlights, skills, PDF options
+templates/                    Jinja2: base, _topbar, index, project (website); print (PDF)
+assets/css/site.css           website design system
+assets/css/style.css          PDF base styles (loaded only by print.html)
+assets/css/print.css          PDF light-paper overrides on top of style.css
+assets/fonts/                 self-hosted website fonts (Tinos, Space Grotesk)
 assets/images/<slug>/         photos for that project
 assets/vendor/katex/          vendored KaTeX (offline math, do not edit)
 build.py                      the whole build
@@ -45,8 +47,11 @@ docs/                         generated output (safe to delete, regenerated)
 ## Adding a project
 
 1. `cp content/projects/_TEMPLATE.md content/projects/07-thing.md`
-2. Fill in the frontmatter. `slug` sets the URL, `order` sets timeline position (low =
-   top), `featured: true` includes it in the PDF, `tag` is the P&ID-style bubble label.
+2. Fill in the frontmatter. `slug` sets the URL, `order` sets position in the project
+   table (low = top), `featured: true` includes it in the PDF, `tag` is the short
+   P&ID-style ID (e.g. FS-03) shown on cards, the table, and the PDF. Add `did` and
+   `outcome` (one short line each) for the front-page table, and `selected: true` only if
+   it should replace one of the three top cards.
 3. Write the body using the standard section order below.
 4. Put photos in `assets/images/<slug>/` and list them under `images:` in frontmatter.
 5. `python3 build.py --pdf`
@@ -116,17 +121,19 @@ paper, Inter, navy headings to match the resume). Do not link `site.css` from pr
 
 ## Current state
 
-Six projects written: Clementine, Poseidon, sizing tool, drill jig, FSAE upright,
-L'SPACE. Five are in the PDF; L'SPACE is `featured: false`.
+Nine projects written: Clementine, Turbopump, Poseidon, sizing tool, SKDLA, drill jig,
+COPV, FSAE upright, L'SPACE. Eight are in the PDF; L'SPACE is `featured: false`. The three
+selected cards are Clementine, Turbopump, and Poseidon.
 
-**Photos are not in yet.** Every project has image slots declared in frontmatter. Missing
-files degrade gracefully: the site shows a dashed placeholder naming the exact path to
-drop the file at, and the PDF omits the figure entirely. Adding photos is just copying
-files to the right paths.
+Every declared photo is in place. Turbopump, SKDLA, and L'SPACE have no photos declared
+(Turbopump renders can go in `assets/images/turbopump/`). A missing file still degrades
+gracefully: the site shows a dashed placeholder naming the path, and the PDF omits it.
+
+Live at https://dpell016.github.io/Dylan-Pell-Portfolio/ (GitHub Pages from `docs/`). Any
+push to source paths rebuilds the site and PDF in CI and commits `docs/` back, so pull
+before pushing.
 
 ## Likely next steps
 
-- Add photos to `assets/images/*/`
-- Write up the SKDLA internship, genericized (`07-skdla.md`)
-- Fill `site_url` in `portfolio.yaml` once hosted, then add the URL to his resume
-- Publish with GitHub Pages: push, then Settings > Pages > deploy from `docs/`
+- Add Turbopump renders or hardware photos once they exist
+- Fill `site_url` in `portfolio.yaml` if a custom domain is added, then rebuild `--pdf`
