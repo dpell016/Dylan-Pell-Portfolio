@@ -17,8 +17,8 @@ domain: ""
 
 # One-sentence thesis shown at the top of the site and PDF.
 thesis: >
-  I design, build, and test liquid rocket propulsion hardware, from single components
-  to the feed system on a vehicle that flew to a full cryogenic fluid system.
+  I design, build, and test liquid rocket propulsion hardware, from a feed system that
+  flew to a full cryogenic test stand.
 
 # One short line above the project list (and on the PDF cover).
 intro: >
@@ -54,10 +54,10 @@ highlights:
 # Skills shown on the front page. Each item should appear in a project's skills list.
 skill_groups:
   - name: Fluid systems
-    items: [P&ID architecture, Cryogenic fluid systems, Feed system integration, Pneumatics and regulators, Instrumentation and DAQ]
+    items: [P&ID architecture, Cryogenic fluid systems, Feed system integration, Instrumentation and DAQ]
   - name: Structures and turbomachinery
-    items: [Pressure vessel fabrication, Structural analysis, Carbon fiber composites, Turbomachinery design, Cavitation and NPSH analysis]
+    items: [Pressure vessel fabrication, Structural analysis, Carbon fiber composites, Turbomachinery design]
   - name: Manufacturing and test
-    items: [Design for manufacture, Fixture design and machining, Cold flow and static fire testing, Hazard analysis, Validation testing]
+    items: [Design for manufacture, Fixture design, Cold flow and static fire testing, Hazard analysis]
   - name: Software and analysis
-    items: [SolidWorks, Python, MATLAB, Parametric CAD (CadQuery), Trade studies]
+    items: [SolidWorks, Python, MATLAB, Parametric CAD (Python / CadQuery)]

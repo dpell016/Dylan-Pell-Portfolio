@@ -12,8 +12,7 @@ featured: false
 did: Power generation and storage research for a rover concept
 outcome: Contributed to mission proposals
 summary: >
-  Team-selected Electrical Engineer; researched power generation and storage for a space
-  rover concept and contributed to mission proposals.
+  Researched rover power systems as team Electrical Engineer at NASA L'SPACE.
 skills:
   - Systems trade studies
   - Power systems
@@ -22,22 +21,16 @@ skills:
 
 ## Scope
 
-Competitively selected into NASA's Mission Concept Academy and chosen by my team as its
-Electrical Engineer. The work was proposals and trade research, not hardware.
+Selected for NASA's Mission Concept Academy and chosen by my team as Electrical
+Engineer. Proposals and trade research, no hardware.
 
 ## What I researched
 
-Power generation and storage for a rover in a space environment:
+- Perovskite vs. conventional solar: specific power against radiation durability
+- Lithium-sulfur and solid-state batteries: specific energy against cycle life and maturity
+- Power management: conditioning, distribution, and protection
 
-- **Perovskite solar cells** versus conventional photovoltaics: efficiency and specific power
-  against radiation and thermal-cycling durability.
-- **Lithium-sulfur and solid-state batteries**: specific energy against cycle life and maturity.
-- **Power management units**: conditioning, distribution, and protection across subsystems.
+## Takeaway
 
-The common thread: the best option on paper is often wrong once mission duration,
-environment, and maturity enter the trade.
-
-## Why it is here
-
-This is where I learned to structure a trade study before reaching for an answer, and to
-defend a selection in writing.
+The best option on paper often loses once mission duration, environment, and maturity
+enter the trade.

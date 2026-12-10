@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Clementine | Dylan Encarnacion Pell</title>
-<meta name="description" content="Project Clementine: Led the P&amp;ID for a cryogenic LOX and ethanol fluid system, from component selection and pressure schedule through installation on the test wall.">
+<meta name="description" content="Project Clementine: Led the P&amp;ID for a cryogenic LOX/ethanol fluid system, now the team&#39;s test stand.">
 <link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
@@ -26,7 +26,7 @@
     <span class="label"><a href="index.html">Index</a> / FS-03 / Highlander Space Program, UC Riverside, 2026 - Present</span>
     <h1>Project Clementine</h1>
     <p class="sub">LOX / Ethanol Liquid Bipropellant Rocket</p>
-    <p class="summary">Led the P&amp;ID for a cryogenic LOX and ethanol fluid system, from component selection and pressure schedule through installation on the test wall.</p>
+    <p class="summary">Led the P&amp;ID for a cryogenic LOX/ethanol fluid system, now the team&#39;s test stand.</p>
     
     
     <figure class="hero"><img src="assets/images/clementine/hero.jpg" alt="The LOX and ethanol fluid wall, partway through assembly."><figcaption><span class="fig-num">Figure 1</span>The LOX and ethanol fluid wall, partway through assembly.</figcaption></figure>
@@ -47,68 +47,40 @@
       
     </aside>
     <article class="prose"><h2 id="the-problem">The problem</h2>
-<p><a href="poseidon.html">Project Poseidon</a> ran on nitrous oxide, which pressurizes itself. Liquid
-oxygen does not. It has to be pushed, so the pressurization system became something I had
-to design rather than inherit.</p>
-<p>I led the P&amp;ID and did most of the design, with the fluids team contributing. I sized the
-lines and pressure drops, selected the pneumatics, valves, and regulators, set the pressure
-schedule, defined the interfaces between pressurization, propellant, and ignition, presented
-weekly to the team, and installed the result on our test wall. The P&amp;ID belongs to
-Highlander Space Program.</p>
+<p>Poseidon's nitrous pressurized itself. LOX does not, so Clementine needed a
+pressurization system designed from scratch. I led the P&amp;ID and did most of the design:
+line sizing, component selection, pressure schedule, subsystem interfaces, and
+installation on the test wall. The P&amp;ID is Highlander Space Program property.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>One pressurant source.</strong> A single GN2 bottle feeds both valve actuation and the tanks.</li>
-<li><strong>Cryogenic propellant.</strong> LOX brings material, thermal, and trapped-volume hazards.</li>
-<li><strong>Student build.</strong> Off-the-shelf parts, limited machining, and rotating operators who need
-  to run it safely without deep context.</li>
-<li><strong>Every test is hazardous.</strong> The system has to be safe and legible, not just correct.</li>
+<li>One GN2 bottle feeds both valve actuation and tank pressurization</li>
+<li>Cryogenic LOX: material, thermal, and trapped-volume hazards</li>
+<li>Student budget, and rotating operators who must run it safely</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<h3 id="constant-tank-pressure-from-a-draining-bottle">Constant tank pressure from a draining bottle</h3>
-<p>As the GN2 bottle empties, its pressure falls:</p>
-<p><div class="math-display">$$\frac{p_1 V}{T_1} = \frac{p_2 V}{T_2}$$</div></p>
-<p>A single spring regulator <strong>droops</strong> with it, so tank pressure, and therefore chamber
-pressure, would drift during a test. I used <strong>two-stage regulation</strong>: a spring regulator
-sets the dome pressure of a dome-loaded regulator. The dome regulator references that steady
-pressure across a large diaphragm, so its outlet stays flat as the bottle drains and flow
-varies.</p>
-<h3 id="sizing-the-pressurant-lines">Sizing the pressurant lines</h3>
-<p>At checkout the GN2 line pressure drop was over budget. Instead of raising supply pressure,
-I traced it to undersized tubing. From Darcy-Weisbach and continuity,</p>
-<p><div class="math-display">$$\Delta p = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}, \qquad v = \frac{4Q}{\pi D^{2}}$$</div></p>
-<p><div class="math-display">$$\Delta p \;\propto\; \frac{1}{D^{5}}$$</div></p>
-<p>At fixed flow, pressure drop scales with the <strong>inverse fifth power</strong> of diameter, so one tube
-size up fixes it at the source. Upsizing brought the drop back inside budget. Fittings and
-bends were added as minor losses, with the friction factor from Reynolds number:</p>
-<p><div class="math-display">$$\Delta p_{\text{total}} = \sum f \frac{L}{D}\frac{\rho v^{2}}{2} + \sum K \frac{\rho v^{2}}{2}, \qquad Re = \frac{\rho v D}{\mu}$$</div></p>
-<h3 id="a-relief-valve-on-every-isolable-section">A relief valve on every isolable section</h3>
-<p>Trapped LOX that warms expands roughly 860 times from liquid to gas. I walked the P&amp;ID and
-put a relief valve on every volume that two valves could seal off. The rule: no operator
-sequence, right or wrong, can create a sealed volume with no relief path.</p>
-<h3 id="a-gauge-and-a-transducer-at-every-node">A gauge and a transducer at every node</h3>
-<p>The <strong>transducer</strong> feeds the DAQ for live monitoring and post-test data. The <strong>gauge</strong> works
-without power or software, so an operator can check state by eye. When they disagree, you
-know immediately whether it is a sensor fault or a real anomaly, which decides whether you
-safe the stand or keep working.</p>
-<h3 id="igniter-propellant-split">Igniter propellant split</h3>
-<p>A small bleed of each propellant feeds the torch igniter. It is sized as an orifice,</p>
-<p><div class="math-display">$$\dot{m} = C_d \, A \sqrt{2 \rho \, \Delta p}$$</div></p>
-<p>large enough for reliable ignition without disturbing flow to the main injector.</p>
+<ul>
+<li><strong>Two-stage regulation.</strong> One regulator droops as the bottle drains, so chamber
+  pressure would drift mid-test. A spring regulator loads a dome regulator, which holds
+  tank pressure flat.</li>
+<li><strong>Bigger GN2 lines, not more supply pressure.</strong> Checkout showed too much pressure drop.
+  At fixed flow, <span class="math-inline">$\Delta p \propto 1/D^{5}$</span>, so one tube size up fixed it at the source.</li>
+<li><strong>Relief on every isolable section.</strong> Trapped LOX expands about 860 times as it warms.
+  No valve sequence, right or wrong, can seal a volume with no relief path.</li>
+<li><strong>A gauge and a transducer at every node.</strong> If they disagree, it is a sensor fault, not
+  a real anomaly. That decides whether to safe the stand.</li>
+<li><strong>Igniter bleed sized as an orifice</strong>, so the torch lights reliably without starving the
+  main injector.</li>
+</ul>
 <h2 id="what-i-built">What I built</h2>
-<p>A complete pressurization, propellant, and ignition system: GN2 supply with two-stage
-regulation, fuel and oxidizer run tanks, pneumatic poppet valves, a torch igniter feed,
-relief on every isolable section, and instrumentation at each node. It is installed on our
-test wall and is the stand the team now tests on.</p>
+<p>The full pressurization, propellant, and ignition system: two-stage GN2 regulation, run
+tanks, pneumatic poppet valves, torch igniter feed, relief protection, and DAQ
+instrumentation.</p>
 <h2 id="validation">Validation</h2>
-<ol>
-<li><strong>Bench tests</strong> of each regulator, valve, and transducer before integration.</li>
-<li><strong>System pressure checks</strong>, comparing measured drops to the sizing model.</li>
-<li><strong>Fix and re-test</strong>: the GN2 line drop was found here, corrected, and confirmed.</li>
-</ol>
+<p>Bench-tested every component, then compared installed pressure drops to the sizing
+model. The GN2 line problem was caught here, fixed, and re-verified.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Build the pressure-drop budget before buying tubing. I had the
-<a href="sizing-tool.html">sizing tool</a> that would have caught the undersized run on paper and
-saved a rework cycle. Analysis is cheapest before you buy the fittings.</p></article>
+<p>Budget pressure drop before buying tubing. My own <a href="sizing-tool.html">sizing tool</a> would
+have caught it on paper.</p></article>
   </div>
 
   

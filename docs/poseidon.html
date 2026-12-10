@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Poseidon | Dylan Encarnacion Pell</title>
-<meta name="description" content="Project Poseidon: Built the pressure vessel and the integrated feed system for UCR&#39;s first liquid bipropellant rocket, which won Most Efficient Liquid Engine at FAR-OUT 2025.">
+<meta name="description" content="Project Poseidon: Built the pressure vessel and feed system for UCR&#39;s first liquid rocket: 7,340 ft, 1st at FAR-OUT 2025.">
 <link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
@@ -26,7 +26,7 @@
     <span class="label"><a href="index.html">Index</a> / FS-02 / Highlander Space Program, UC Riverside, 2025 - 2026</span>
     <h1>Project Poseidon</h1>
     <p class="sub">N₂O / Ethanol Liquid Bipropellant Rocket</p>
-    <p class="summary">Built the pressure vessel and the integrated feed system for UCR&#39;s first liquid bipropellant rocket, which won Most Efficient Liquid Engine at FAR-OUT 2025.</p>
+    <p class="summary">Built the pressure vessel and feed system for UCR&#39;s first liquid rocket: 7,340 ft, 1st at FAR-OUT 2025.</p>
     
     <dl class="res-strip card">
       <div><dt class="label">Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt class="label">Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt class="label">Flight altitude</dt><dd>7,340 ft</dd></div>
@@ -51,60 +51,38 @@
       
     </aside>
     <article class="prose"><h2 id="the-problem">The problem</h2>
-<p>Poseidon was UC Riverside's first liquid bipropellant rocket, so there was nothing to
-inherit: no feed system, no proven pressure vessel, no test procedure. As Lead Fluid Systems
-Engineer I built the pressure vessel and designed, built, and validated the fuel and
-oxidizer feed system.</p>
+<p>UCR's first liquid bipropellant rocket, with no heritage hardware, data, or test
+procedures. As Lead Fluid Systems Engineer I built the pressure vessel and designed,
+built, and validated the feed system.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>No heritage.</strong> No prior hardware or data to design against.</li>
-<li><strong>Competition deadline.</strong> Testing had to finish by a fixed date.</li>
-<li><strong>Student budget and shop.</strong> Everything had to be buildable with the tools we had.</li>
-<li><strong>People near a pressurized structure.</strong> Safety margin was not optional.</li>
+<li>Fixed competition deadline</li>
+<li>Student budget and shop</li>
+<li>People standing near a pressurized structure</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<h3 id="nitrous-oxide-removed-the-pressurization-system">Nitrous oxide removed the pressurization system</h3>
-<p>N₂O pressurizes itself, with a vapor pressure near 700 to 750 psi at room temperature. That
-removed a whole subsystem and let the team focus on the engine, structure, and feed path.
-The cost: tank pressure, and so engine performance, shifts with the weather. That is why the
-next vehicle, <a href="clementine.html">Project Clementine</a>, moved to separate pressurization.</p>
-<h3 id="checking-the-pressure-vessel">Checking the pressure vessel</h3>
-<p>I did not originate the vessel's structural analysis, but I double-checked it before we
-built. As a thin-walled cylinder (<span class="math-inline">$r/t > 10$</span>), hoop stress is twice axial stress, so hoop
-governs wall thickness:</p>
-<p><div class="math-display">$$\sigma_{h} = \frac{p r}{t}, \qquad \sigma_{a} = \frac{p r}{2 t}, \qquad
-   t \;\ge\; \frac{p_{\text{design}} \, r}{\sigma_{y} / FS}$$</div></p>
-<p>Design pressure came from maximum expected operating pressure plus margin, not nominal, and
-the combined stress was checked against yield with von Mises:</p>
-<p><div class="math-display">$$\sigma_{v} = \sqrt{\sigma_{h}^{2} - \sigma_{h}\sigma_{a} + \sigma_{a}^{2}}$$</div></p>
-<h3 id="designing-the-feed-path">Designing the feed path</h3>
-<p>The feed system had to deliver both propellants at the right flow and pressure, sequence
-safely through fill and fire, and seal. Orifices and lines were sized with</p>
-<p><div class="math-display">$$\dot{m} = C_d \, A \sqrt{2 \rho \, \Delta p}$$</div></p>
-<p>plus major and minor losses along each run, to confirm the engine saw its design inlet
-condition.</p>
+<ul>
+<li><strong>Nitrous oxide.</strong> Self-pressurizing at about 700 to 750 psi, which removed a whole
+  subsystem. The catch, pressure that shifts with temperature, is why
+  <a href="clementine.html">Clementine</a> moved to LOX.</li>
+<li><strong>Double-checked the vessel analysis (not mine) before building.</strong> Hoop stress,
+  <span class="math-inline">$\sigma_h = pr/t$</span>, is twice axial and sets the wall. Sized to maximum expected pressure plus margin, checked with von Mises.</li>
+<li><strong>Feed lines sized to the engine's inlet condition</strong>, with orifice flow and line losses
+  on every run.</li>
+</ul>
 <h2 id="what-i-built">What I built</h2>
-<p>The pressure vessel, built and fabricated with the manufacturing team until it was flight
-hardware, and the integrated fuel and oxidizer feed system: lines, valves, and interfaces
-from tanks to engine.</p>
+<p>The pressure vessel, fabricated with our manufacturing team, and the fuel and oxidizer
+feed system: lines, valves, and interfaces.</p>
 <h2 id="validation">Validation</h2>
-<p>Each test step qualified the next:</p>
-<ol>
-<li><strong>Leak and pressure checks</strong> before any propellant.</li>
-<li><strong>Cold flow</strong>: propellant through the full feed path, no combustion, to prove flow rates,
-   sequencing, and valves while mistakes are still cheap.</li>
-<li><strong>Static fire</strong>: the full engine, restrained.</li>
-<li><strong>Flight</strong>: 7,340 ft, and first place for Most Efficient Liquid Engine at the 2025 FAR-OUT
-   Advanced Propulsion Rocketry Competition.</li>
-</ol>
+<p>Leak checks, then cold flow, then static fire, then flight: 7,340 ft and 1st place for
+Most Efficient Liquid Engine at the 2025 FAR-OUT competition.</p>
 <blockquote>
-<p>The vessel that flew was drilled the night before the hot fire using a jig I designed and
-made on the spot. See <a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
+<p>The flight vessel was drilled the night before hot fire with a jig I made on the spot.
+See <a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
 </blockquote>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Instrument more. We proved the system worked, but more transducers would have shown <em>how</em>,
-and given us data to design Clementine against instead of starting from scratch. Clementine's
-dense instrumentation is a direct response.</p></article>
+<p>More sensors. We proved it worked, not <em>how</em> it worked. Clementine's dense
+instrumentation is the fix.</p></article>
   </div>
 
   

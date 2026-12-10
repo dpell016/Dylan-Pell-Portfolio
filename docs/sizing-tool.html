@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fluid System Sizing &amp; Trade Study Tool | Dylan Encarnacion Pell</title>
-<meta name="description" content="Fluid System Sizing &amp; Trade Study Tool: Automated fluid system sizing so the team can compare designs in seconds instead of hours of hand calculation.">
+<meta name="description" content="Fluid System Sizing &amp; Trade Study Tool: A Python/MATLAB tool that sizes fluid systems in seconds instead of hours.">
 <link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
@@ -26,7 +26,7 @@
     <span class="label"><a href="index.html">Index</a> / SW-01 / Highlander Space Program, UC Riverside, 2025 - Present</span>
     <h1>Fluid System Sizing &amp; Trade Study Tool</h1>
     <p class="sub">Python / MATLAB design automation</p>
-    <p class="summary">Automated fluid system sizing so the team can compare designs in seconds instead of hours of hand calculation.</p>
+    <p class="summary">A Python/MATLAB tool that sizes fluid systems in seconds instead of hours.</p>
     
     
     <figure class="hero"><img src="assets/images/sizing-tool/hero.jpg" alt="Tool output for tank and line sizing with pressure-drop calculations."><figcaption><span class="fig-num">Figure 1</span>Tool output for tank and line sizing with pressure-drop calculations.</figcaption></figure>
@@ -43,40 +43,26 @@
       <div class="row"><span class="label">Status</span><b><span class="live"></span>Active</b></div>
       <ul><li>Python</li><li>MATLAB</li><li>Fluid mechanics</li><li>Trade studies</li><li>Design automation</li></ul>
       
-      <nav class="toc"><a href="#the-problem">The problem</a><a href="#what-it-computes">What it computes</a><a href="#a-verification-tool-for-the-poppet-valves">A verification tool for the poppet valves</a><a href="#why-it-mattered">Why it mattered</a><a href="#what-i-would-do-differently">What I would do differently</a></nav>
+      <nav class="toc"><a href="#the-problem">The problem</a><a href="#what-it-does">What it does</a><a href="#poppet-valve-checker">Poppet valve checker</a><a href="#impact">Impact</a><a href="#what-i-would-do-differently">What I would do differently</a></nav>
       
     </aside>
     <article class="prose"><h2 id="the-problem">The problem</h2>
-<p>In a feed system every change ripples. A new tube size moves velocity, Reynolds number,
-friction, and pressure drop, which moves the required tank pressure, regulator setpoint, and
-tank structure. By hand that takes long enough that teams stop exploring and take the first
-answer that works. I wanted "what if this line were larger?" to get an instant answer.</p>
-<h2 id="what-it-computes">What it computes</h2>
-<p>Given propellant properties, target mass flow, and line and tank geometry, it returns total
-pressure drop, flow rates, and sizing.</p>
-<p>Velocity and flow regime:</p>
-<p><div class="math-display">$$v = \frac{4Q}{\pi D^{2}}, \qquad Re = \frac{\rho v D}{\mu}$$</div></p>
-<p>Friction factor from Swamee-Jain, which avoids iterating Colebrook:</p>
-<p><div class="math-display">$$f = \frac{0.25}{\left[\log_{10}\!\left(\dfrac{\varepsilon}{3.7 D} + \dfrac{5.74}{Re^{0.9}}\right)\right]^{2}}$$</div></p>
-<p>Major and minor losses:</p>
-<p><div class="math-display">$$\Delta p_{\text{major}} = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}, \qquad
-   \Delta p_{\text{minor}} = K \, \frac{\rho v^{2}}{2}$$</div></p>
-<p>Summed, they set the tank pressure needed at the injector:</p>
+<p>Change one tube size and pressure drop, tank pressure, regulator setpoint, and tank
+structure all move. By hand that is slow, so teams stop comparing options. I wanted
+"what if this line were bigger?" answered instantly.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>Inputs: propellant, mass flow, line and tank geometry. Outputs: pressure drop, flow
+rates, and sizing. It chains continuity, Reynolds number, Swamee-Jain friction (no
+Colebrook iteration), and major and minor losses into the tank pressure required:</p>
 <p><div class="math-display">$$p_{\text{tank}} = p_{\text{injector}} + \sum \Delta p$$</div></p>
-<h2 id="a-verification-tool-for-the-poppet-valves">A verification tool for the poppet valves</h2>
-<p>I also built a calculator for the teammates designing our pneumatic poppet valves. It runs
-the three checks that decide whether a valve holds pressure and actuates: body hoop stress,
-poppet force balance, and thread shear. Valve geometry can be checked in seconds, and everyone
-checks against the same math.</p>
-<h2 id="why-it-mattered">Why it mattered</h2>
-<p>Line sizing became a trade study instead of a guess. It also made the
-<a href="clementine.html">Project Clementine</a> diagnosis immediate: when the GN2 pressure drop came in
-high, the model showed what it <em>should</em> have been, pointing straight at undersized tubing.</p>
+<h2 id="poppet-valve-checker">Poppet valve checker</h2>
+<p>A second tool for teammates designing our pneumatic poppet valves: body hoop stress,
+poppet force balance, and thread shear. Seconds per check, and one shared set of math.</p>
+<h2 id="impact">Impact</h2>
+<p>Line sizing became a trade study, not a guess. When Clementine's GN2 pressure drop came
+in high, the model pointed straight at undersized tubing.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Add compressible flow from the start. Incompressible relations suit the liquid lines, but the
-high-pressure GN2 side needs compressibility and choked-flow limits,</p>
-<p><div class="math-display">$$\frac{p^{*}}{p_{0}} = \left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}} \approx 0.528 \quad (\gamma = 1.4)$$</div></p>
-<p>so the pressurant side gets the same rigor as the propellant side.</p></article>
+<p>Model compressible and choked flow on the GN2 side from day one.</p></article>
   </div>
 
   

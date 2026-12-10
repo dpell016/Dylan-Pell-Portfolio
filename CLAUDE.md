@@ -73,6 +73,11 @@ as a gallery.
 - **No em dashes.** Dylan's preference across all his application materials. Use commas,
   periods, or colons.
 - First person, plain and direct. Short sentences. No marketing voice.
+- Written for a recruiter's quick scan (2026-12): about 100 to 250 words per project,
+  bullets over paragraphs, `summary` is one sentence, constraints are 2 to 3 bullets.
+  Lead each decision bullet with a bold claim, then the reason in one line.
+- At most one or two equations per project, only where they drove a decision. Prefer
+  inline math inside the bullet over display blocks.
 - State the decision, then the reason, then the equation. Never an equation without the
   reason it mattered.
 - Claim only what actually happened. Distinguish projected from realized results. The

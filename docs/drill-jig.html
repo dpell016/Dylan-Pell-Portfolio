@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bulkhead Drill Jig | Dylan Encarnacion Pell</title>
-<meta name="description" content="Bulkhead Drill Jig: Designed and made a drill jig overnight to locate the pressure vessel&#39;s bulkhead holes so the scheduled hot fire could go ahead.">
+<meta name="description" content="Bulkhead Drill Jig: Designed and made a drill jig overnight to save a scheduled hot fire.">
 <link rel="preload" href="assets/fonts/tinos-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
@@ -26,7 +26,7 @@
     <span class="label"><a href="index.html">Index</a> / MF-01 / Highlander Space Program, UC Riverside, 2025</span>
     <h1>Bulkhead Drill Jig</h1>
     <p class="sub">Overnight fixture design under a test deadline</p>
-    <p class="summary">Designed and made a drill jig overnight to locate the pressure vessel&#39;s bulkhead holes so the scheduled hot fire could go ahead.</p>
+    <p class="summary">Designed and made a drill jig overnight to save a scheduled hot fire.</p>
     
     
     <figure class="hero"><img src="assets/images/drill-jig/hero.jpg" alt="The drill jig (blue) clamped on the pressure vessel."><figcaption><span class="fig-num">Figure 1</span>The drill jig (blue) clamped on the pressure vessel.</figcaption></figure>
@@ -47,31 +47,23 @@
       
     </aside>
     <article class="prose"><h2 id="the-problem">The problem</h2>
-<p>The night before we left to hot fire the rocket, the pressure vessel's bulkhead holes had not
-been drilled. No holes, no vessel. No vessel, no test.</p>
+<p>The night before we left to hot fire, the flight pressure vessel's bulkhead holes were
+not drilled. No holes, no test.</p>
 <h2 id="constraints">Constraints</h2>
 <ul>
-<li><strong>One night.</strong> The team left in the morning.</li>
-<li><strong>No spare part.</strong> This was the flight vessel. One misplaced hole would scrap it.</li>
-<li><strong>Both ends had to match</strong>, accurately enough for the bulkhead fasteners to line up.</li>
+<li>One night</li>
+<li>No spare vessel: one bad hole scraps it</li>
+<li>Both ends had to match the bulkhead bolt pattern</li>
 </ul>
 <h2 id="design-decisions">Design decisions</h2>
-<p>The quick option was to mark the holes by hand and drill. I did not: that puts a flight
-part's accuracy in a scribe line, twice, once per end.</p>
-<p>A jig puts the accuracy in the fixture instead. The pattern is set once and transferred
-identically to both ends. Hole positions come from the bolt circle,</p>
-<p><div class="math-display">$$\theta_i = \frac{360^{\circ}}{n}\, i, \qquad
-   x_i = R\cos\theta_i, \qquad y_i = R\sin\theta_i$$</div></p>
-<p>where <span class="math-inline">$n$</span> is the number of fasteners and <span class="math-inline">$R$</span> the bolt circle radius. The jig also stops the
-drill wandering on the curved surface, the most likely way to lose position.</p>
-<p>Spending part of a short night on a fixture cost time up front and bought accuracy and two
-matching ends.</p>
+<p>Hand layout puts a flight part's accuracy in a scribe line, twice. A jig sets the bolt
+circle once, <span class="math-inline">$\theta_i = 360^{\circ}\, i / n$</span>, transfers it identically to both ends, and
+stops the drill walking on the curved surface.</p>
 <h2 id="outcome">Outcome</h2>
-<p>The bulkheads fit on both ends, the vessel was ready by morning, and we ran the hot fire on
-schedule.</p>
+<p>Both bulkheads fit, the vessel was ready by morning, and the hot fire ran on schedule.</p>
 <h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>The jig should have existed weeks earlier; the need was knowable. Now I look ahead for
-critical-path operations with no tooling yet, because those become overnight problems.</p></article>
+<p>The need was knowable weeks earlier. I now check the critical path for operations that
+have no tooling yet.</p></article>
   </div>
 
   

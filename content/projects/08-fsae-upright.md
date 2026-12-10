@@ -12,8 +12,7 @@ featured: true
 did: Three SolidWorks iterations of a suspension upright
 outcome: About 25% easier to manufacture
 summary: >
-  Took a precision suspension upright through three SolidWorks iterations, improving
-  manufacturability about 25% while keeping critical tolerances.
+  Reworked a suspension upright over three iterations: about 25% easier to make.
 skills:
   - SolidWorks
   - Design for manufacture
@@ -30,25 +29,22 @@ images:
 
 ## The problem
 
-The upright carries wheel loads into the suspension and locates the hub, so its critical
-features need tight tolerances. The first design hit the geometry but was expensive to make:
-complex features and poor tool access meant too many machining operations. A part that cannot
-be made accurately and repeatably with the shop you have is not finished.
+The upright locates the hub and carries wheel loads, so it needs tight tolerances. The
+first design hit them but took too many machining operations.
 
 ## Design decisions
 
-Over three iterations I designed against the machining process, not just the load case:
+Three iterations designed against the machining process:
 
-- **Fewer setups.** Every re-fixture adds cost and a new tolerance stack. Fewer orientations
-  improves both.
-- **Better tool access.** Opening up features let standard tooling reach them without long,
-  chattering tools.
-- **Less non-structural geometry.** Complexity that carried load stayed; the rest went.
+- **Fewer setups**: lower cost and fewer tolerance stacks
+- **Better tool access**: standard tooling, no long tools that chatter
+- **Less non-structural geometry**: if it did not carry load, it went
 
-The result was about a 25% improvement in manufacturability, with the precision at the hub
-and mounting interfaces preserved.
+## Result
+
+About 25% easier to manufacture, with hub and mounting precision kept.
 
 ## What I would do differently
 
-Bring in the machinist at iteration one. Most of what I found in rounds two and three, they
-would have spotted in five minutes. Design for manufacture works best as a conversation.
+Bring in the machinist at iteration one. They would have spotted most of my round two
+and three fixes in five minutes.

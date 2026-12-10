@@ -12,8 +12,7 @@ featured: true
 did: Automated fluid system sizing in Python and MATLAB
 outcome: Trade studies in seconds, not hours
 summary: >
-  Automated fluid system sizing so the team can compare designs in seconds instead of hours
-  of hand calculation.
+  A Python/MATLAB tool that sizes fluid systems in seconds instead of hours.
 skills:
   - Python
   - MATLAB
@@ -29,51 +28,28 @@ images:
 
 ## The problem
 
-In a feed system every change ripples. A new tube size moves velocity, Reynolds number,
-friction, and pressure drop, which moves the required tank pressure, regulator setpoint, and
-tank structure. By hand that takes long enough that teams stop exploring and take the first
-answer that works. I wanted "what if this line were larger?" to get an instant answer.
+Change one tube size and pressure drop, tank pressure, regulator setpoint, and tank
+structure all move. By hand that is slow, so teams stop comparing options. I wanted
+"what if this line were bigger?" answered instantly.
 
-## What it computes
+## What it does
 
-Given propellant properties, target mass flow, and line and tank geometry, it returns total
-pressure drop, flow rates, and sizing.
-
-Velocity and flow regime:
-
-$$ v = \frac{4Q}{\pi D^{2}}, \qquad Re = \frac{\rho v D}{\mu} $$
-
-Friction factor from Swamee-Jain, which avoids iterating Colebrook:
-
-$$ f = \frac{0.25}{\left[\log_{10}\!\left(\dfrac{\varepsilon}{3.7 D} + \dfrac{5.74}{Re^{0.9}}\right)\right]^{2}} $$
-
-Major and minor losses:
-
-$$ \Delta p_{\text{major}} = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2}, \qquad
-   \Delta p_{\text{minor}} = K \, \frac{\rho v^{2}}{2} $$
-
-Summed, they set the tank pressure needed at the injector:
+Inputs: propellant, mass flow, line and tank geometry. Outputs: pressure drop, flow
+rates, and sizing. It chains continuity, Reynolds number, Swamee-Jain friction (no
+Colebrook iteration), and major and minor losses into the tank pressure required:
 
 $$ p_{\text{tank}} = p_{\text{injector}} + \sum \Delta p $$
 
-## A verification tool for the poppet valves
+## Poppet valve checker
 
-I also built a calculator for the teammates designing our pneumatic poppet valves. It runs
-the three checks that decide whether a valve holds pressure and actuates: body hoop stress,
-poppet force balance, and thread shear. Valve geometry can be checked in seconds, and everyone
-checks against the same math.
+A second tool for teammates designing our pneumatic poppet valves: body hoop stress,
+poppet force balance, and thread shear. Seconds per check, and one shared set of math.
 
-## Why it mattered
+## Impact
 
-Line sizing became a trade study instead of a guess. It also made the
-[Project Clementine](clementine.html) diagnosis immediate: when the GN2 pressure drop came in
-high, the model showed what it *should* have been, pointing straight at undersized tubing.
+Line sizing became a trade study, not a guess. When Clementine's GN2 pressure drop came
+in high, the model pointed straight at undersized tubing.
 
 ## What I would do differently
 
-Add compressible flow from the start. Incompressible relations suit the liquid lines, but the
-high-pressure GN2 side needs compressibility and choked-flow limits,
-
-$$ \frac{p^{*}}{p_{0}} = \left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}} \approx 0.528 \quad (\gamma = 1.4) $$
-
-so the pressurant side gets the same rigor as the propellant side.
+Model compressible and choked flow on the GN2 side from day one.
