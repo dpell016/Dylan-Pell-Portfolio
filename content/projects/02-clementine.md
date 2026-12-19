@@ -8,7 +8,7 @@ role: Vice President; previously Lead Fluid Systems Engineer
 org: Highlander Space Program, UC Riverside
 period: 2026 - Present
 status: active
-order: 1
+order: 2
 featured: true
 did: Led the P&ID for a cryogenic LOX/ethanol fluid system.
 outcome: Now the team's test stand

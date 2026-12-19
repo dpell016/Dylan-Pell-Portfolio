@@ -59,7 +59,9 @@ docs/                         generated output (safe to delete, regenerated)
 ## Section order for every project
 
 Dylan cut the portfolio hard in 2026-12 because readers skipped most of it. Keep each body
-at about 60 to 90 words (Poseidon runs slightly over for its two merged projects):
+at about 60 to 90 words. Poseidon is the exception: it is the lead project, listed first at
+Dylan's request, and covers how he built the vessel and feed system, PAD 1, and two merged
+projects. Its vessel analysis was double-checked by Dylan, not originated by him.
 
 1. **Problem**: one or two sentences
 2. **Key decisions**: two to four bullets, bold claim then the reason in one line
@@ -118,8 +120,8 @@ paper, Inter, navy headings to match the resume). Do not link `site.css` from pr
 
 ## Current state
 
-Five projects: Clementine (includes the sizing tool), Turbopump, Poseidon (includes the drill
-jig and the carbon overwrap study), SKDLA, FSAE upright. All are in the PDF. L'SPACE was
+Five projects, in order: Poseidon (includes the drill jig and the carbon overwrap study),
+Clementine (includes the sizing tool), Turbopump, SKDLA, FSAE upright. All are in the PDF. L'SPACE was
 removed at Dylan's request.
 
 Dylan wants every photo kept as backup, so `assets/images/` holds photos no page uses. Do not

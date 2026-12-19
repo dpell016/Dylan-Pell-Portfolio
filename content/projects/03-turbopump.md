@@ -7,7 +7,7 @@ role: Sole designer
 org: Personal project
 period: 2026 - Present
 status: active
-order: 2
+order: 3
 featured: true
 did: Designing electric pumps for a LOX/ethanol engine, solo.
 outcome: LOX pump designed, first parts printed
