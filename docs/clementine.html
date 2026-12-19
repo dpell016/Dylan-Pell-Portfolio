@@ -23,10 +23,13 @@
 </nav>
 
   <header class="ph">
-    <span class="label"><a href="index.html">Index</a> / FS-03 / Highlander Space Program, UC Riverside, 2026 - Present</span>
+    <a class="label" href="index.html">&larr; All projects</a>
     <h1>Project Clementine</h1>
     <p class="sub">LOX / Ethanol Liquid Bipropellant Rocket</p>
-    <p class="summary">Led the P&amp;ID for a cryogenic LOX/ethanol fluid system, now the team&#39;s test stand.</p>
+    
+    <dl class="res-strip card">
+      <div><dt class="label">Engine</dt><dd>8.8 kN LOX / ethanol</dd></div><div><dt class="label">My part</dt><dd>P&amp;ID lead</dd></div><div><dt class="label">Outcome</dt><dd>Now the team&#39;s test stand</dd></div>
+    </dl>
     
     
     <figure class="hero"><img src="assets/images/clementine/hero.jpg" alt="The LOX and ethanol fluid wall, partway through assembly."><figcaption><span class="fig-num">Figure 1</span>The LOX and ethanol fluid wall, partway through assembly.</figcaption></figure>
@@ -35,64 +38,36 @@
 
   <div class="pbody">
     <aside class="side card">
-      <span class="label">Title block</span>
-      <div class="row"><span class="label">Tag</span><b>FS-03</b></div>
       <div class="row"><span class="label">Role</span><b>Vice President; previously Lead Fluid Systems Engineer</b></div>
       <div class="row"><span class="label">Org</span><b>Highlander Space Program, UC Riverside</b></div>
       <div class="row"><span class="label">Period</span><b>2026 - Present</b></div>
-      <div class="row"><span class="label">Status</span><b><span class="live"></span>Active</b></div>
-      <ul><li>P&amp;ID architecture</li><li>Cryogenic fluid systems</li><li>Pneumatics and regulators</li><li>Instrumentation and DAQ</li><li>Hazard analysis</li></ul>
-      
-      <nav class="toc"><a href="#the-problem">The problem</a><a href="#constraints">Constraints</a><a href="#design-decisions">Design decisions</a><a href="#what-i-built">What I built</a><a href="#validation">Validation</a><a href="#what-i-would-do-differently">What I would do differently</a></nav>
-      
+      <ul><li>P&amp;ID architecture</li><li>Cryogenic fluid systems</li><li>Instrumentation and DAQ</li><li>Hazard analysis</li><li>Python</li><li>MATLAB</li></ul>
     </aside>
-    <article class="prose"><h2 id="the-problem">The problem</h2>
-<p>Poseidon's nitrous pressurized itself. LOX does not, so Clementine needed a
-pressurization system designed from scratch. I led the P&amp;ID and did most of the design:
-line sizing, component selection, pressure schedule, subsystem interfaces, and
-installation on the test wall. The P&amp;ID is Highlander Space Program property.</p>
-<h2 id="constraints">Constraints</h2>
+    <article class="prose"><h2 id="problem">Problem</h2>
+<p>LOX does not pressurize itself like <a href="poseidon.html">Poseidon's</a> nitrous, so Clementine
+needed a pressurization system from scratch.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li>One GN2 bottle feeds both valve actuation and tank pressurization</li>
-<li>Cryogenic LOX: material, thermal, and trapped-volume hazards</li>
-<li>Student budget, and rotating operators who must run it safely</li>
+<li><strong>Two-stage regulation</strong> holds tank pressure flat as the GN2 bottle drains.</li>
+<li><strong>Relief on every isolable section</strong>, because trapped LOX expands about 860 times as it
+  warms.</li>
+<li><strong>A gauge and a transducer at every node</strong> separate a bad sensor from a real anomaly.</li>
 </ul>
-<h2 id="design-decisions">Design decisions</h2>
-<ul>
-<li><strong>Two-stage regulation.</strong> One regulator droops as the bottle drains, so chamber
-  pressure would drift mid-test. A spring regulator loads a dome regulator, which holds
-  tank pressure flat.</li>
-<li><strong>Bigger GN2 lines, not more supply pressure.</strong> Checkout showed too much pressure drop.
-  At fixed flow, <span class="math-inline">$\Delta p \propto 1/D^{5}$</span>, so one tube size up fixed it at the source.</li>
-<li><strong>Relief on every isolable section.</strong> Trapped LOX expands about 860 times as it warms.
-  No valve sequence, right or wrong, can seal a volume with no relief path.</li>
-<li><strong>A gauge and a transducer at every node.</strong> If they disagree, it is a sensor fault, not
-  a real anomaly. That decides whether to safe the stand.</li>
-<li><strong>Igniter bleed sized as an orifice</strong>, so the torch lights reliably without starving the
-  main injector.</li>
-</ul>
-<h2 id="what-i-built">What I built</h2>
-<p>The full pressurization, propellant, and ignition system: two-stage GN2 regulation, run
-tanks, pneumatic poppet valves, torch igniter feed, relief protection, and DAQ
-instrumentation.</p>
-<h2 id="validation">Validation</h2>
-<p>Bench-tested every component, then compared installed pressure drops to the sizing
-model. The GN2 line problem was caught here, fixed, and re-verified.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Budget pressure drop before buying tubing. My own <a href="sizing-tool.html">sizing tool</a> would
-have caught it on paper.</p></article>
+<h2 id="sizing-tool">Sizing tool</h2>
+<p>I wrote a Python/MATLAB tool that cuts line sizing from hours to seconds. It traced high
+GN2 pressure drop to undersized tubing. One size up fixed it.</p></article>
   </div>
 
   
   <section class="figures">
     
-    <figure><img src="assets/images/clementine/pid-draft-5.png" alt="An early draft of the P&amp;ID, iteration 5." ><figcaption><span class="fig-num">Figure 2</span>An early draft of the P&amp;ID, iteration 5.</figcaption></figure>
+    <figure><img src="assets/images/clementine/pid-draft-7.png" alt="An early P&amp;ID draft, iteration 7. Highlander Space Program property." ><figcaption><span class="fig-num">Figure 2</span>An early P&amp;ID draft, iteration 7. Highlander Space Program property.</figcaption></figure>
     
-    <figure><img src="assets/images/clementine/pid-draft-6.png" alt="Iteration 6." ><figcaption><span class="fig-num">Figure 3</span>Iteration 6.</figcaption></figure>
+    <figure><img src="assets/images/clementine/test-wall.jpg" alt="Laying out the fluid wall on a plank before the real build." ><figcaption><span class="fig-num">Figure 3</span>Laying out the fluid wall on a plank before the real build.</figcaption></figure>
     
-    <figure><img src="assets/images/clementine/pid-draft-7.png" alt="Iteration 7, as the architecture converged." ><figcaption><span class="fig-num">Figure 4</span>Iteration 7, as the architecture converged.</figcaption></figure>
+    <figure><img src="assets/images/sizing-tool/hero.jpg" alt="My sizing tool: tank and line sizing with pressure drop." ><figcaption><span class="fig-num">Figure 4</span>My sizing tool: tank and line sizing with pressure drop.</figcaption></figure>
     
-    <figure><img src="assets/images/clementine/test-wall.jpg" alt="Drafting the fluid wall layout on a plank of wood, before the real build." ><figcaption><span class="fig-num">Figure 5</span>Drafting the fluid wall layout on a plank of wood, before the real build.</figcaption></figure>
+    <figure><img src="assets/images/sizing-tool/poppet-verification.jpg" alt="My poppet valve checker: hoop stress, force balance, thread shear." ><figcaption><span class="fig-num">Figure 5</span>My poppet valve checker: hoop stress, force balance, thread shear.</figcaption></figure>
     
   </section>
   

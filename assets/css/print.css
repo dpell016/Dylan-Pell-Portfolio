@@ -80,9 +80,12 @@ body.printdoc {
 .printdoc .results dd { font-size: 10pt; margin-bottom: 4pt; }
 
 .printdoc figure { margin: 12pt 0; break-inside: avoid; page-break-inside: avoid; }
-.printdoc figure img { max-height: 3.4in; object-fit: contain; border-radius: 6px; }
+.printdoc figure img { max-height: 2.3in; object-fit: contain; border-radius: 6px; }
 .printdoc figcaption { font-size: 8.5pt; margin-top: 5pt; }
-.printdoc .figures { margin: 14pt 0 0; }
+.printdoc .figures { margin: 14pt 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10pt 14pt; }
+.printdoc .figures figure { margin: 0; }
+.printdoc .figures img { height: 1.8in; width: 100%; }
+.printdoc .figures figcaption { margin-top: 3pt; }
 
 .printdoc .skills, .printdoc .pager, .printdoc .foot, .printdoc .ph { display: none; }
 

@@ -1,7 +1,7 @@
 # Engineering Portfolio — Dylan Encarnacion Pell
 
-Liquid propulsion and fluid systems work, organized as a timeline with the design
-reasoning behind each decision.
+Liquid propulsion and fluid systems work, with the key decisions behind each
+project.
 
 One markdown source generates both the website and the PDF.
 
@@ -26,7 +26,7 @@ Print > Save as PDF.
 ## Adding a project
 
 1. Copy `content/projects/_TEMPLATE.md` to `content/projects/07-name.md`
-2. Fill in the frontmatter and write the six standard sections
+2. Fill in the frontmatter and write the short body (see the template)
 3. Drop photos into `assets/images/<slug>/`
 4. Rebuild
 

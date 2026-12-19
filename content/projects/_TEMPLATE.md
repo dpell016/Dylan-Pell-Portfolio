@@ -1,56 +1,40 @@
 ---
 # Copy this file to add a project. Filename controls order: NN-slug.md
 slug: my-project              # used for the page URL: my-project.html
+aliases: []                   # optional; old page slugs that should redirect here
 title: Project Name
 subtitle: One line describing what it is
-tag: XX-00                    # P&ID-style tag shown on the timeline node
+tag: XX-00                    # short ID shown in the PDF
 role: Your role
 org: Organization
-period: 2026                  # displayed on the timeline
+period: 2026
 status: active                # active | complete
-order: 99                     # sort order on the timeline (low = newest/top)
+order: 99                     # position on the front page (low = first)
 featured: true                # include in the generated PDF
-did: What you did, one short line   # front-page table
-outcome: The result, one short line  # front-page table
-selected: false               # true = one of the three cards at the top of the site
+did: What you did, one short line.   # front-page card
+outcome: The result, one short line  # front-page card
 summary: >
-  Two-line summary shown on the timeline and at the top of the page.
+  One sentence, used as the page description in search results and link previews.
 skills:
   - Skill one
   - Skill two
 hero: my-project/hero.jpg     # optional; drop file in assets/images/my-project/
-results:                      # optional; renders as a results strip
+results:                      # three short facts; the first stands in for a missing photo
   - label: Outcome
     value: What happened
-images:                       # optional; captioned figures on the page
+images:                       # optional; captioned figures on the page, two or four
   - file: my-project/photo.jpg
     caption: What this shows.
 ---
 
-## The problem
+## Problem
 
-What needed to be solved, and why it was not trivial.
+One or two sentences.
 
-## Constraints
+## Key decisions
 
-- Budget, schedule, manufacturing capability, safety, team.
+- **The choice**, then the reason in one line. Three or four bullets at most.
 
-## Design decisions
+## Result
 
-The reasoning. This is the section that matters most. State the decision, then why, and
-show the governing relation where it applies. Inline math uses $E = mc^2$ and display
-math uses double dollars:
-
-$$ \Delta p = f \, \frac{L}{D} \, \frac{\rho v^{2}}{2} $$
-
-## What I built
-
-The deliverable, concretely.
-
-## Validation
-
-How you proved it worked. Test ladder, measurements, comparison against prediction.
-
-## What I would do differently
-
-Honest retrospective. This section signals engineering maturity; do not skip it.
+What happened, including what is not done yet.

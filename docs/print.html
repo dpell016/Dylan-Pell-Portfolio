@@ -14,14 +14,14 @@
   <p class="eyebrow">Engineering Portfolio</p>
   <h1>Dylan Encarnacion Pell</h1>
   <p class="role">Mechanical Engineering · Liquid Propulsion &amp; Fluid Systems</p>
-  <p class="thesis">I design, build, and test liquid rocket propulsion hardware, from a feed system that flew to a full cryogenic test stand.
+  <p class="thesis">I design, build, and test liquid rocket propulsion hardware.
 </p>
   <ul class="contact">
     <li>Los Angeles, CA</li><li>d.pell016@gmail.com</li>
     
   </ul>
   <hr>
-  <p class="intro">Newest first. Each covers the problem, the key decisions, and how it was proven.
+  <p class="intro">Five projects, newest first.
 </p>
   <ol class="toc">
     
@@ -31,15 +31,9 @@
     
     <li><span class="t">FS-02</span><span class="n">Project Poseidon</span><span class="d">2025 - 2026</span></li>
     
-    <li><span class="t">SW-01</span><span class="n">Fluid System Sizing &amp; Trade Study Tool</span><span class="d">2025 - Present</span></li>
+    <li><span class="t">RD-01</span><span class="n">Supplier Validation</span><span class="d">Jul 2025 - Oct 2025</span></li>
     
-    <li><span class="t">RD-01</span><span class="n">Supplier Cost-Benefit Analysis &amp; Validation</span><span class="d">Jul 2025 - Oct 2025</span></li>
-    
-    <li><span class="t">MF-01</span><span class="n">Bulkhead Drill Jig</span><span class="d">2025</span></li>
-    
-    <li><span class="t">ST-01</span><span class="n">Composite Overwrapped Pressure Vessel Study</span><span class="d">2024 - 2025</span></li>
-    
-    <li><span class="t">MD-01</span><span class="n">Formula SAE Suspension Upright</span><span class="d">2024 - 2025</span></li>
+    <li><span class="t">MD-01</span><span class="n">Formula SAE Upright</span><span class="d">2024 - 2025</span></li>
     
   </ol>
 </section>
@@ -58,44 +52,24 @@
   </header>
   <figure class="hero"><img src="assets/images/clementine/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The LOX and ethanol fluid wall, partway through assembly.</figcaption></figure>
   
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Poseidon's nitrous pressurized itself. LOX does not, so Clementine needed a
-pressurization system designed from scratch. I led the P&amp;ID and did most of the design:
-line sizing, component selection, pressure schedule, subsystem interfaces, and
-installation on the test wall. The P&amp;ID is Highlander Space Program property.</p>
-<h2 id="constraints">Constraints</h2>
+  <dl class="results"><div><dt>Engine</dt><dd>8.8 kN LOX / ethanol</dd></div><div><dt>My part</dt><dd>P&amp;ID lead</dd></div><div><dt>Outcome</dt><dd>Now the team&#39;s test stand</dd></div></dl>
+  
+  <div class="prose"><h2 id="problem">Problem</h2>
+<p>LOX does not pressurize itself like <a href="poseidon.html">Poseidon's</a> nitrous, so Clementine
+needed a pressurization system from scratch.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li>One GN2 bottle feeds both valve actuation and tank pressurization</li>
-<li>Cryogenic LOX: material, thermal, and trapped-volume hazards</li>
-<li>Student budget, and rotating operators who must run it safely</li>
+<li><strong>Two-stage regulation</strong> holds tank pressure flat as the GN2 bottle drains.</li>
+<li><strong>Relief on every isolable section</strong>, because trapped LOX expands about 860 times as it
+  warms.</li>
+<li><strong>A gauge and a transducer at every node</strong> separate a bad sensor from a real anomaly.</li>
 </ul>
-<h2 id="design-decisions">Design decisions</h2>
-<ul>
-<li><strong>Two-stage regulation.</strong> One regulator droops as the bottle drains, so chamber
-  pressure would drift mid-test. A spring regulator loads a dome regulator, which holds
-  tank pressure flat.</li>
-<li><strong>Bigger GN2 lines, not more supply pressure.</strong> Checkout showed too much pressure drop.
-  At fixed flow, <span class="math-inline">$\Delta p \propto 1/D^{5}$</span>, so one tube size up fixed it at the source.</li>
-<li><strong>Relief on every isolable section.</strong> Trapped LOX expands about 860 times as it warms.
-  No valve sequence, right or wrong, can seal a volume with no relief path.</li>
-<li><strong>A gauge and a transducer at every node.</strong> If they disagree, it is a sensor fault, not
-  a real anomaly. That decides whether to safe the stand.</li>
-<li><strong>Igniter bleed sized as an orifice</strong>, so the torch lights reliably without starving the
-  main injector.</li>
-</ul>
-<h2 id="what-i-built">What I built</h2>
-<p>The full pressurization, propellant, and ignition system: two-stage GN2 regulation, run
-tanks, pneumatic poppet valves, torch igniter feed, relief protection, and DAQ
-instrumentation.</p>
-<h2 id="validation">Validation</h2>
-<p>Bench-tested every component, then compared installed pressure drops to the sizing
-model. The GN2 line problem was caught here, fixed, and re-verified.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Budget pressure drop before buying tubing. My own <a href="sizing-tool.html">sizing tool</a> would
-have caught it on paper.</p></div>
+<h2 id="sizing-tool">Sizing tool</h2>
+<p>I wrote a Python/MATLAB tool that cuts line sizing from hours to seconds. It traced high
+GN2 pressure drop to undersized tubing. One size up fixed it.</p></div>
   
   <section class="figures">
-    <figure><img src="assets/images/clementine/pid-draft-5.png" alt=""><figcaption><span class="fig-num">Figure 2.</span> An early draft of the P&amp;ID, iteration 5.</figcaption></figure><figure><img src="assets/images/clementine/pid-draft-6.png" alt=""><figcaption><span class="fig-num">Figure 3.</span> Iteration 6.</figcaption></figure><figure><img src="assets/images/clementine/pid-draft-7.png" alt=""><figcaption><span class="fig-num">Figure 4.</span> Iteration 7, as the architecture converged.</figcaption></figure><figure><img src="assets/images/clementine/test-wall.jpg" alt=""><figcaption><span class="fig-num">Figure 5.</span> Drafting the fluid wall layout on a plank of wood, before the real build.</figcaption></figure>
+    <figure><img src="assets/images/clementine/pid-draft-7.png" alt=""><figcaption><span class="fig-num">Figure 2.</span> An early P&amp;ID draft, iteration 7. Highlander Space Program property.</figcaption></figure><figure><img src="assets/images/clementine/test-wall.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Laying out the fluid wall on a plank before the real build.</figcaption></figure><figure><img src="assets/images/sizing-tool/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 4.</span> My sizing tool: tank and line sizing with pressure drop.</figcaption></figure><figure><img src="assets/images/sizing-tool/poppet-verification.jpg" alt=""><figcaption><span class="fig-num">Figure 5.</span> My poppet valve checker: hoop stress, force balance, thread shear.</figcaption></figure>
   </section>
   
 </section>
@@ -104,7 +78,7 @@ have caught it on paper.</p></div>
   <header>
     <span class="tag">TM-01</span>
     <h1>Project Turbopump</h1>
-    <p class="proj-sub">Electric-drive propellant pumps, from first principles to first prints</p>
+    <p class="proj-sub">Electric-drive propellant pumps for an 8.8 kN engine</p>
     <dl class="titleblock">
       <div><dt>Role</dt><dd>Sole designer</dd></div>
       <div><dt>Organization</dt><dd>Personal project</dd></div>
@@ -113,50 +87,21 @@ have caught it on paper.</p></div>
   </header>
   
   
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p><a href="clementine.html">Clementine</a> is pressure-fed: heavy GN2 and tanks, and tank pressure
-caps engine performance. I am designing electric-driven pumps instead, the approach
-Rocket Lab flies on Rutherford, working back from Clementine's 8.8 kN, 600 psig engine.
-This is the pump end of a turbopump; turbine drive is a later phase.</p>
-<h2 id="constraints">Constraints</h2>
+  <dl class="results"><div><dt>Impeller speed</dt><dd>20,000 rpm</dd></div><div><dt>Shaft power</dt><dd>30 to 44 kW</dd></div><div><dt>Status</dt><dd>First 3D prints in dry fit</dd></div></dl>
+  
+  <div class="prose"><h2 id="problem">Problem</h2>
+<p><a href="clementine.html">Clementine</a> is pressure-fed: its tanks are heavy, and tank pressure caps
+engine performance. Pumps remove that limit.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li>Solo and from first principles: every number derived and cited</li>
-<li>LOX service: cavitation, compatibility, and oxygen cleanliness (CGA G-4.1, ASTM G93)</li>
-</ul>
-<h2 id="design-decisions">Design decisions</h2>
-<ul>
-<li><strong>Derived the requirements myself.</strong> <span class="math-inline">$\dot{m} = F/(I_{sp}\,g_0)$</span> gives 441 m of head for
-  LOX and 806 m for ethanol, 30 to 44 kW of shaft power. Doing it myself caught a units
-  error on the data sheet I was given.</li>
-<li><strong>Electric drive, two independent pumps.</strong> Far simpler than a gas-generator turbine,
-  and LOX and ethanol want different speeds.</li>
-<li><strong>No inducer.</strong> LOX at its boiling point gives negative suction margin. Instead of
-  adding the hardest part to machine, I set a requirement: pad the LOX tank to 3 to 4 bar.</li>
-<li><strong>Semi-open impeller.</strong> 20,000 rpm, 83.6 mm, six blades. A closed impeller's 1.4 mm
-  passages cannot be machined or inspected for oxygen cleanliness.</li>
-<li><strong>Balanced axial thrust.</strong> About 15 kN on the impeller, cut to a few hundred newtons with
-  a back wear ring and six balance holes. Shaft critical speed sits at 3.3x running speed.</li>
-</ul>
-<h2 id="what-i-built">What I built</h2>
-<ul>
-<li>Parametric pump CAD in Python (CadQuery): change one input and every part regenerates</li>
-<li>A sizing tool that runs engine data to impeller geometry and cavitation margin, and
-  flags designs that cannot be machined</li>
-<li>First 3D-printed parts, in dry fit</li>
-</ul>
-<h2 id="validation">Validation</h2>
-<ul>
-<li>Second-method checks caught three errors: a wrong-radius thrust estimate (8 kN was
-  really 15 kN), a volute 2.6x too big, and a motor 200x too small (<span class="math-inline">$P = \tau\,\omega$</span>).</li>
-<li>The 3D prints caught three bugs the math missed, including an impeller resting on its
-  blade tips. All fixed in CAD.</li>
-<li>Water test plan: affinity laws scale water results to LOX at about 4% of full power,
-  with abort criteria. Rig cost: roughly 600 to 1,100 dollars.</li>
+<li><strong>Electric drive</strong>, far simpler than a gas-generator turbine.</li>
+<li><strong>Semi-open impeller</strong>, because a closed one's 1.4 mm passages cannot be machined or
+  inspected for oxygen cleanliness.</li>
+<li><strong>Balanced axial thrust</strong>, cut from about 15 kN to a few hundred newtons.</li>
 </ul>
 <h2 id="status">Status</h2>
-<p>Not in metal yet. The ethanol pump's 0.7 mm exit width is too narrow to machine; the fix
-depends on which motor I source. Next: source the motor, machine aluminum, run the water
-test.</p></div>
+<p>Not in metal yet. The 3D prints caught three bugs the math missed, all fixed in CAD. Next:
+source the motor, machine aluminum, run the water test.</p></div>
   
 </section>
 
@@ -173,81 +118,24 @@ test.</p></div>
   </header>
   <figure class="hero"><img src="assets/images/poseidon/static-fire.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> Static fire test campaign.</figcaption></figure>
   
-  <dl class="results"><div><dt>Competition result</dt><dd>1st place, Most Efficient Liquid Engine</dd></div><div><dt>Event</dt><dd>2025 FAR-OUT Competition</dd></div><div><dt>Flight altitude</dt><dd>7,340 ft</dd></div></dl>
+  <dl class="results"><div><dt>Flight</dt><dd>7,340 ft</dd></div><div><dt>FAR-OUT 2025</dt><dd>1st, Most Efficient Liquid Engine</dd></div><div><dt>My part</dt><dd>Pressure vessel and feed system</dd></div></dl>
   
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>UCR's first liquid bipropellant rocket, with no heritage hardware, data, or test
-procedures. As Lead Fluid Systems Engineer I built the pressure vessel and designed,
-built, and validated the feed system.</p>
-<h2 id="constraints">Constraints</h2>
+  <div class="prose"><h2 id="problem">Problem</h2>
+<p>UCR's first liquid rocket: no heritage hardware, data, or test procedures.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li>Fixed competition deadline</li>
-<li>Student budget and shop</li>
-<li>People standing near a pressurized structure</li>
+<li><strong>Nitrous oxide</strong> pressurizes itself, which removed a whole subsystem.</li>
+<li><strong>Tested in steps</strong>: leak check, cold flow, static fire, then flight.</li>
 </ul>
-<h2 id="design-decisions">Design decisions</h2>
-<ul>
-<li><strong>Nitrous oxide.</strong> Self-pressurizing at about 700 to 750 psi, which removed a whole
-  subsystem. The catch, pressure that shifts with temperature, is why
-  <a href="clementine.html">Clementine</a> moved to LOX.</li>
-<li><strong>Double-checked the vessel analysis (not mine) before building.</strong> Hoop stress,
-  <span class="math-inline">$\sigma_h = pr/t$</span>, is twice axial and sets the wall. Sized to maximum expected pressure plus margin, checked with von Mises.</li>
-<li><strong>Feed lines sized to the engine's inlet condition</strong>, with orifice flow and line losses
-  on every run.</li>
-</ul>
-<h2 id="what-i-built">What I built</h2>
-<p>The pressure vessel, fabricated with our manufacturing team, and the fuel and oxidizer
-feed system: lines, valves, and interfaces.</p>
-<h2 id="validation">Validation</h2>
-<p>Leak checks, then cold flow, then static fire, then flight: 7,340 ft and 1st place for
-Most Efficient Liquid Engine at the 2025 FAR-OUT competition.</p>
-<blockquote>
-<p>The flight vessel was drilled the night before hot fire with a jig I made on the spot.
-See <a href="drill-jig.html">Bulkhead Drill Jig</a>.</p>
-</blockquote>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>More sensors. We proved it worked, not <em>how</em> it worked. Clementine's dense
-instrumentation is the fix.</p></div>
+<h2 id="overnight-drill-jig">Overnight drill jig</h2>
+<p>The night before hot fire, the vessel's bulkhead holes were not drilled. I designed and
+made a jig that night. Both bulkheads fit and the test ran on schedule.</p>
+<h2 id="carbon-overwrap-study">Carbon overwrap study</h2>
+<p>Earlier, three of us tested a carbon-wrapped vessel against a bare one. Poseidon flew
+without the wrap, but used our layup skill for lightweight housings.</p></div>
   
   <section class="figures">
-    <figure><img src="assets/images/poseidon/pressure-vessel.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The pressure vessel I built and fabricated.</figcaption></figure><figure><img src="assets/images/poseidon/feed-system.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Integrated fuel and oxidizer feed system.</figcaption></figure><figure><img src="assets/images/poseidon/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 4.</span> Poseidon on the launch rail before flight.</figcaption></figure><figure><img src="assets/images/poseidon/flight.jpg" alt=""><figcaption><span class="fig-num">Figure 5.</span> Launch. The vehicle reached 7,340 ft.</figcaption></figure>
-  </section>
-  
-</section>
-
-<section class="printproj">
-  <header>
-    <span class="tag">SW-01</span>
-    <h1>Fluid System Sizing &amp; Trade Study Tool</h1>
-    <p class="proj-sub">Python / MATLAB design automation</p>
-    <dl class="titleblock">
-      <div><dt>Role</dt><dd>Author</dd></div>
-      <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
-      <div><dt>Period</dt><dd>2025 - Present</dd></div>
-    </dl>
-  </header>
-  <figure class="hero"><img src="assets/images/sizing-tool/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> Tool output for tank and line sizing with pressure-drop calculations.</figcaption></figure>
-  
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>Change one tube size and pressure drop, tank pressure, regulator setpoint, and tank
-structure all move. By hand that is slow, so teams stop comparing options. I wanted
-"what if this line were bigger?" answered instantly.</p>
-<h2 id="what-it-does">What it does</h2>
-<p>Inputs: propellant, mass flow, line and tank geometry. Outputs: pressure drop, flow
-rates, and sizing. It chains continuity, Reynolds number, Swamee-Jain friction (no
-Colebrook iteration), and major and minor losses into the tank pressure required:</p>
-<p><div class="math-display">$$p_{\text{tank}} = p_{\text{injector}} + \sum \Delta p$$</div></p>
-<h2 id="poppet-valve-checker">Poppet valve checker</h2>
-<p>A second tool for teammates designing our pneumatic poppet valves: body hoop stress,
-poppet force balance, and thread shear. Seconds per check, and one shared set of math.</p>
-<h2 id="impact">Impact</h2>
-<p>Line sizing became a trade study, not a guess. When Clementine's GN2 pressure drop came
-in high, the model pointed straight at undersized tubing.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Model compressible and choked flow on the GN2 side from day one.</p></div>
-  
-  <section class="figures">
-    <figure><img src="assets/images/sizing-tool/poppet-verification.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The poppet-valve verification tool I built for the team: hoop stress, force balance, and thread shear.</figcaption></figure>
+    <figure><img src="assets/images/poseidon/feed-system.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> Integrated fuel and oxidizer feed system.</figcaption></figure><figure><img src="assets/images/poseidon/flight.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Launch.</figcaption></figure><figure><img src="assets/images/drill-jig/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 4.</span> The overnight drill jig (blue) clamped on the pressure vessel.</figcaption></figure><figure><img src="assets/images/copv/layup.jpg" alt=""><figcaption><span class="fig-num">Figure 5.</span> Carbon fiber layup for the overwrap study.</figcaption></figure>
   </section>
   
 </section>
@@ -255,7 +143,7 @@ in high, the model pointed straight at undersized tubing.</p>
 <section class="printproj">
   <header>
     <span class="tag">RD-01</span>
-    <h1>Supplier Cost-Benefit Analysis &amp; Validation</h1>
+    <h1>Supplier Validation</h1>
     <p class="proj-sub">Materials sourcing for 3D-printed dental prosthetics</p>
     <dl class="titleblock">
       <div><dt>Role</dt><dd>Engineering Research &amp; Development Intern</dd></div>
@@ -265,150 +153,49 @@ in high, the model pointed straight at undersized tubing.</p>
   </header>
   
   
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>The lab paid an unchallenged price for a staining material used in 3D-printed
-prosthetics. A cheaper supplier existed, but switching a patient-facing material risks
-quality. My job: prove whether it was truly equivalent.</p>
-<h2 id="constraints">Constraints</h2>
+  <dl class="results"><div><dt>Material cost</dt><dd>Over 30% lower</dd></div><div><dt>Quality</dt><dd>Equal in side-by-side test</dd></div><div><dt>Projected savings</dt><dd>Six figures a year</dd></div></dl>
+  
+  <div class="prose"><h2 id="problem">Problem</h2>
+<p>A cheaper staining material existed, but switching a patient-facing product risks quality.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li>Quality could not regress</li>
-<li>No disruption to live production</li>
-<li>The decision had to convince both technicians and management</li>
-</ul>
-<h2 id="approach">Approach</h2>
-<ul>
-<li>Cost from <strong>total cost of use</strong> (waste, rework, speed), not unit price</li>
-<li>Quality defined in measurable terms <strong>before</strong> testing</li>
-</ul>
-<h2 id="what-i-delivered">What I delivered</h2>
-<ul>
-<li>A side-by-side validation test that I organized and led</li>
-<li>A cost and quality report with a clear recommendation</li>
-<li>SOPs and test protocols for consistent adoption</li>
+<li><strong>Defined quality in measurable terms</strong> before testing.</li>
+<li><strong>Compared total cost of use</strong>, including waste, rework, and speed, not unit price.</li>
+<li><strong>Ran a side-by-side test</strong> without disrupting live production.</li>
 </ul>
 <h2 id="result">Result</h2>
-<p>Equal quality at over 30% lower material cost, six figures a year in projected savings.
-The lab chose not to switch, but decided on evidence. The SOPs stayed in use.</p>
-<h2 id="what-i-took-from-it">What I took from it</h2>
-<p>Define "good enough" before testing, and judge cost by total cost of use.</p></div>
-  
-</section>
-
-<section class="printproj">
-  <header>
-    <span class="tag">MF-01</span>
-    <h1>Bulkhead Drill Jig</h1>
-    <p class="proj-sub">Overnight fixture design under a test deadline</p>
-    <dl class="titleblock">
-      <div><dt>Role</dt><dd>Designer and machinist</dd></div>
-      <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
-      <div><dt>Period</dt><dd>2025</dd></div>
-    </dl>
-  </header>
-  <figure class="hero"><img src="assets/images/drill-jig/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The drill jig (blue) clamped on the pressure vessel.</figcaption></figure>
-  
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>The night before we left to hot fire, the flight pressure vessel's bulkhead holes were
-not drilled. No holes, no test.</p>
-<h2 id="constraints">Constraints</h2>
-<ul>
-<li>One night</li>
-<li>No spare vessel: one bad hole scraps it</li>
-<li>Both ends had to match the bulkhead bolt pattern</li>
-</ul>
-<h2 id="design-decisions">Design decisions</h2>
-<p>Hand layout puts a flight part's accuracy in a scribe line, twice. A jig sets the bolt
-circle once, <span class="math-inline">$\theta_i = 360^{\circ}\, i / n$</span>, transfers it identically to both ends, and
-stops the drill walking on the curved surface.</p>
-<h2 id="outcome">Outcome</h2>
-<p>Both bulkheads fit, the vessel was ready by morning, and the hot fire ran on schedule.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>The need was knowable weeks earlier. I now check the critical path for operations that
-have no tooling yet.</p></div>
-  
-  <section class="figures">
-    <figure><img src="assets/images/drill-jig/jig.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The finished drill jig.</figcaption></figure><figure><img src="assets/images/drill-jig/drilled-vessel.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Bulkhead holes located on the pressure vessel.</figcaption></figure>
-  </section>
-  
-</section>
-
-<section class="printproj">
-  <header>
-    <span class="tag">ST-01</span>
-    <h1>Composite Overwrapped Pressure Vessel Study</h1>
-    <p class="proj-sub">Carbon fiber overwrap testing for higher tank pressure</p>
-    <dl class="titleblock">
-      <div><dt>Role</dt><dd>General Member</dd></div>
-      <div><dt>Organization</dt><dd>Highlander Space Program, UC Riverside</dd></div>
-      <div><dt>Period</dt><dd>2024 - 2025</dd></div>
-    </dl>
-  </header>
-  <figure class="hero"><img src="assets/images/copv/hero.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> Assembling the COPV test vessel.</figcaption></figure>
-  
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>More tank pressure means more thrust, but a thicker metal wall adds weight. Could a
-composite overwrapped pressure vessel (COPV) hold more pressure without it?</p>
-<h2 id="constraints">Constraints</h2>
-<ul>
-<li>General member: I owned the CAD and shared the build and test with two teammates</li>
-<li>First carbon fiber layup for all of us</li>
-</ul>
-<h2 id="design-decisions">Design decisions</h2>
-<ul>
-<li><strong>Overwrap, not a thicker wall.</strong> Hoop stress is <span class="math-inline">$\sigma_h = pr/t$</span>. A thin liner seals
-  while carbon fiber carries the load at far better strength to weight.</li>
-<li><strong>Bulkheads and a drill jig</strong> in SolidWorks, so the fastener holes line up. I reused the
-  idea on the <a href="drill-jig.html">drill jig</a>.</li>
-<li><strong>One vessel wrapped, one bare</strong>, for a direct comparison.</li>
-</ul>
-<h2 id="what-i-built">What I built</h2>
-<p>Two bulkheads and a drill jig that turned a tube into a testable vessel. I helped
-assemble and overwrap the test article.</p>
-<h2 id="validation">Validation</h2>
-<p>We pressurized both vessels and compared them directly, which informed whether a COPV
-belonged on Poseidon.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Instrument the test more. And the real result: Poseidon did not get a COPV, but the
-carbon fiber skill flew, as lightweight housings for exposed feed components on
-<a href="poseidon.html">Poseidon</a>.</p></div>
-  
-  <section class="figures">
-    <figure><img src="assets/images/copv/bulkheads.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> The two bulkheads I designed in SolidWorks to cap the test vessel.</figcaption></figure><figure><img src="assets/images/copv/layup.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Wrapping carbon fiber around the test vessel.</figcaption></figure><figure><img src="assets/images/copv/assembly.jpg" alt=""><figcaption><span class="fig-num">Figure 4.</span> The assembled overwrapped test article.</figcaption></figure>
-  </section>
+<p>I delivered the test, the report, and the SOPs. The lab chose not to switch, but decided on
+evidence, and the SOPs stayed in use.</p></div>
   
 </section>
 
 <section class="printproj">
   <header>
     <span class="tag">MD-01</span>
-    <h1>Formula SAE Suspension Upright</h1>
-    <p class="proj-sub">Three design iterations for manufacturability</p>
+    <h1>Formula SAE Upright</h1>
+    <p class="proj-sub">Suspension upright redesigned for manufacture</p>
     <dl class="titleblock">
       <div><dt>Role</dt><dd>Suspension Engineer</dd></div>
       <div><dt>Organization</dt><dd>Formula SAE, UC Riverside</dd></div>
       <div><dt>Period</dt><dd>2024 - 2025</dd></div>
     </dl>
   </header>
-  <figure class="hero"><img src="assets/images/fsae-upright/iteration-3.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The final upright design, the third iteration.</figcaption></figure>
+  <figure class="hero"><img src="assets/images/fsae-upright/iteration-3.jpg" alt=""><figcaption><span class="fig-num">Figure 1.</span> The final upright, third iteration.</figcaption></figure>
   
-  <div class="prose"><h2 id="the-problem">The problem</h2>
-<p>The upright locates the hub and carries wheel loads, so it needs tight tolerances. The
-first design hit them but took too many machining operations.</p>
-<h2 id="design-decisions">Design decisions</h2>
-<p>Three iterations designed against the machining process:</p>
+  <dl class="results"><div><dt>Manufacturing</dt><dd>About 25% easier</dd></div><div><dt>Iterations</dt><dd>Three, in SolidWorks</dd></div><div><dt>Precision</dt><dd>Kept at hub and mounts</dd></div></dl>
+  
+  <div class="prose"><h2 id="problem">Problem</h2>
+<p>The upright carries wheel loads and needs tight tolerances. The first design met them but
+took too many machining operations.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li><strong>Fewer setups</strong>: lower cost and fewer tolerance stacks</li>
-<li><strong>Better tool access</strong>: standard tooling, no long tools that chatter</li>
-<li><strong>Less non-structural geometry</strong>: if it did not carry load, it went</li>
-</ul>
-<h2 id="result">Result</h2>
-<p>About 25% easier to manufacture, with hub and mounting precision kept.</p>
-<h2 id="what-i-would-do-differently">What I would do differently</h2>
-<p>Bring in the machinist at iteration one. They would have spotted most of my round two
-and three fixes in five minutes.</p></div>
+<li><strong>Fewer setups</strong>: lower cost, fewer tolerance stacks.</li>
+<li><strong>Better tool access</strong>: standard tooling, no long tools that chatter.</li>
+<li><strong>Less material</strong>: if it did not carry load, it went.</li>
+</ul></div>
   
   <section class="figures">
-    <figure><img src="assets/images/fsae-upright/iteration-1.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> First iteration in SolidWorks.</figcaption></figure><figure><img src="assets/images/fsae-upright/iteration-2.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Second iteration.</figcaption></figure>
+    <figure><img src="assets/images/fsae-upright/iteration-1.jpg" alt=""><figcaption><span class="fig-num">Figure 2.</span> First iteration.</figcaption></figure><figure><img src="assets/images/fsae-upright/iteration-2.jpg" alt=""><figcaption><span class="fig-num">Figure 3.</span> Second iteration.</figcaption></figure>
   </section>
   
 </section>

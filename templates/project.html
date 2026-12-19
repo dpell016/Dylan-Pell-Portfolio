@@ -7,10 +7,9 @@
   {% include "_topbar.html" %}
 
   <header class="ph">
-    <span class="label"><a href="index.html">Index</a> / {{ p.tag }} / {{ p.org }}, {{ p.period }}</span>
+    <a class="label" href="index.html">&larr; All projects</a>
     <h1>{{ p.title }}</h1>
     <p class="sub">{{ p.subtitle }}</p>
-    <p class="summary">{{ p.summary|trim }}</p>
     {% if p.results %}
     <dl class="res-strip card">
       {% for r in p.results %}<div><dt class="label">{{ r.label }}</dt><dd>{{ r.value }}</dd></div>{% endfor %}
@@ -25,16 +24,10 @@
 
   <div class="pbody">
     <aside class="side card">
-      <span class="label">Title block</span>
-      <div class="row"><span class="label">Tag</span><b>{{ p.tag }}</b></div>
       <div class="row"><span class="label">Role</span><b>{{ p.role }}</b></div>
       <div class="row"><span class="label">Org</span><b>{{ p.org }}</b></div>
       <div class="row"><span class="label">Period</span><b>{{ p.period }}</b></div>
-      <div class="row"><span class="label">Status</span><b>{% if p.status == 'active' %}<span class="live"></span>Active{% else %}Complete{% endif %}</b></div>
       {% if p.skills %}<ul>{% for s in p.skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
-      {% if p.sections %}
-      <nav class="toc">{% for id, text in p.sections %}<a href="#{{ id }}">{{ text }}</a>{% endfor %}</nav>
-      {% endif %}
     </aside>
     <article class="prose">{{ p.body_html|safe }}</article>
   </div>

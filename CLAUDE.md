@@ -9,7 +9,7 @@ Vast, Howmet.
 
 One content source generates two outputs:
 
-- **Website** — `docs/`, a static site. Timeline on the index, one page per project.
+- **Website** — `docs/`, a static site. Project cards on the index, one page per project.
 - **PDF** — `Dylan_Pell_Portfolio.pdf`, generated from the same markdown.
 
 Content lives in `content/projects/*.md`. Nothing about a project is duplicated anywhere
@@ -33,7 +33,7 @@ browser and use Print > Save as PDF. Same result.
 content/projects/NN-slug.md   project content + frontmatter (the source of truth)
 content/projects/_TEMPLATE.md copy this to start a new project
 portfolio.yaml                name, contact, thesis, highlights, skills, PDF options
-templates/                    Jinja2: base, _topbar, index, project (website); print (PDF)
+templates/                    Jinja2: base, _topbar, index, project, redirect (website); print (PDF)
 assets/css/site.css           website design system
 assets/css/style.css          PDF base styles (loaded only by print.html)
 assets/css/print.css          PDF light-paper overrides on top of style.css
@@ -47,39 +47,33 @@ docs/                         generated output (safe to delete, regenerated)
 ## Adding a project
 
 1. `cp content/projects/_TEMPLATE.md content/projects/07-thing.md`
-2. Fill in the frontmatter. `slug` sets the URL, `order` sets position in the project
-   table (low = top), `featured: true` includes it in the PDF, `tag` is the short
-   P&ID-style ID (e.g. FS-03) shown on cards, the table, and the PDF. Add `did` and
-   `outcome` (one short line each) for the front-page table, and `selected: true` only if
-   it should replace one of the three top cards.
-3. Write the body using the standard section order below.
+2. Fill in the frontmatter. `slug` sets the URL, `order` sets the front-page position
+   (low = first), `featured: true` includes it in the PDF, `tag` is a short ID shown only in
+   the PDF. `did` and `outcome` (one short line each) are the front-page card. `results` is
+   three short facts; the first stands in for the photo when there is no `hero`.
+3. Write the body using the section order below. Merging a project into another? List its old
+   slug under `aliases:` so the old URL redirects.
 4. Put photos in `assets/images/<slug>/` and list them under `images:` in frontmatter.
 5. `python3 build.py --pdf`
 
 ## Section order for every project
 
-Keep this consistent. It is the reason the portfolio reads as engineering rather than
-as a gallery.
+Dylan cut the portfolio hard in 2026-12 because readers skipped most of it. Keep each body
+at about 60 to 90 words (Poseidon runs slightly over for its two merged projects):
 
-1. **The problem** — what needed solving and why it was not trivial
-2. **Constraints** — budget, schedule, manufacturing capability, safety, team
-3. **Design decisions** — the reasoning, with governing equations where they apply
-4. **What I built** — the concrete deliverable
-5. **Validation** — how it was proven, measurements against prediction
-6. **What I would do differently** — honest retrospective; never omit this
+1. **Problem**: one or two sentences
+2. **Key decisions**: two to four bullets, bold claim then the reason in one line
+3. **Result** or **Status**, only if the results strip does not already say it
+4. A short named section for work merged in (sizing tool, drill jig, overwrap study)
+
+Further detail is for the interview. The longer write-ups are in git history (`3f47d2d`).
 
 ## Writing conventions
 
 - **No em dashes.** Dylan's preference across all his application materials. Use commas,
   periods, or colons.
 - First person, plain and direct. Short sentences. No marketing voice.
-- Written for a recruiter's quick scan (2026-12): about 100 to 250 words per project,
-  bullets over paragraphs, `summary` is one sentence, constraints are 2 to 3 bullets.
-  Lead each decision bullet with a bold claim, then the reason in one line.
-- At most one or two equations per project, only where they drove a decision. Prefer
-  inline math inside the bullet over display blocks.
-- State the decision, then the reason, then the equation. Never an equation without the
-  reason it mattered.
+- No equations unless one is the point of the project. State the decision, then the reason.
 - Claim only what actually happened. Distinguish projected from realized results. The
   rocket and team won the competition; Dylan built the pressure vessel and feed system.
 - Math: `$inline$` and `$$display$$`, rendered by KaTeX at page load.
@@ -110,29 +104,28 @@ Website: void black, hairlines, one muted violet. Adopted 2026-12 at Dylan's req
 - Radii: 12px cards, 5px ghost buttons, 500px pills. Nothing in between.
 - Motion: opacity and color fades only, 0.3s ease.
 - Front page is built for a 30-second recruiter scan: header with name, thesis, education,
-  status and four highlight figures; three selected project cards; a table of every
-  project; skills; contact. No hero art, no slogans.
+  status and four highlight figures; one card per project, rockets
+  first; skills; contact. No hero art, no slogans.
 
-The PDF is separate and unchanged: `print.html` loads `style.css` + `print.css` (light
+The PDF is separate: `print.html` loads `style.css` + `print.css` (light
 paper, Inter, navy headings to match the resume). Do not link `site.css` from print.
 
 ### Where front-page content comes from
 
 - `portfolio.yaml`: `thesis`, `education`, `availability`, `highlights` (the four
   figures), `skill_groups`. Every highlight and skill must already be true in a project.
-- Project frontmatter: `did` and `outcome` (one short line each) fill the table and the
-  cards; `selected: true` puts a project in the three top cards. `hero` is the card photo.
-- Project pages pull section links from the markdown `##` headings automatically.
+- Project frontmatter: `did`, `outcome`, and `hero` fill the cards.
 
 ## Current state
 
-Nine projects written: Clementine, Turbopump, Poseidon, sizing tool, SKDLA, drill jig,
-COPV, FSAE upright, L'SPACE. Eight are in the PDF; L'SPACE is `featured: false`. The three
-selected cards are Clementine, Turbopump, and Poseidon.
+Five projects: Clementine (includes the sizing tool), Turbopump, Poseidon (includes the drill
+jig and the carbon overwrap study), SKDLA, FSAE upright. All are in the PDF. L'SPACE was
+removed at Dylan's request.
 
-Every declared photo is in place. Turbopump, SKDLA, and L'SPACE have no photos declared
-(Turbopump renders can go in `assets/images/turbopump/`). A missing file still degrades
-gracefully: the site shows a dashed placeholder naming the path, and the PDF omits it.
+Dylan wants every photo kept as backup, so `assets/images/` holds photos no page uses. Do not
+delete them. Turbopump and SKDLA have no photos declared (Turbopump renders can go in
+`assets/images/turbopump/`). A missing file degrades gracefully: the site shows a dashed
+placeholder naming the path, and the PDF omits it.
 
 Live at https://dpell016.github.io/Dylan-Pell-Portfolio/ (GitHub Pages from `docs/`). Any
 push to source paths rebuilds the site and PDF in CI and commits `docs/` back, so pull

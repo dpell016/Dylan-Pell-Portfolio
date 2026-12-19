@@ -81,11 +81,6 @@ def load_projects():
             print(f"  ! skipping {path.name}: no slug in frontmatter")
             continue
         meta["body_html"] = render_markdown(body)
-        # h2 headings (id, text) for the in-page section list on project pages
-        meta["sections"] = [
-            (m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
-            for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', meta["body_html"])
-        ]
         meta["source"] = path.name
         # Only keep images that actually exist, so missing photos degrade gracefully.
         meta["images"] = [
@@ -135,7 +130,7 @@ def build(render_pdf=False):
         shutil.copy2(root_pdf, SITE / pdf_name)
     pdf_href = pdf_name if (render_pdf or root_pdf.exists()) else None
 
-    # Timeline / index
+    # Front page
     (SITE / "index.html").write_text(
         env.get_template("index.html").render(
             cfg=cfg, projects=projects, pdf_href=pdf_href
@@ -156,6 +151,12 @@ def build(render_pdf=False):
             encoding="utf-8",
         )
         print(f"  built {proj['slug']}.html")
+        # Pages merged into this one: keep their old URLs working.
+        for old in proj.get("aliases") or []:
+            (SITE / f"{old}.html").write_text(
+                env.get_template("redirect.html").render(p=proj), encoding="utf-8"
+            )
+            print(f"  built {old}.html -> {proj['slug']}.html")
 
     # Print view: the PDF source
     include = (cfg.get("pdf") or {}).get("include") or []

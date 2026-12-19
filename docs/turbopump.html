@@ -23,71 +23,37 @@
 </nav>
 
   <header class="ph">
-    <span class="label"><a href="index.html">Index</a> / TM-01 / Personal project, 2026 - Present</span>
+    <a class="label" href="index.html">&larr; All projects</a>
     <h1>Project Turbopump</h1>
-    <p class="sub">Electric-drive propellant pumps, from first principles to first prints</p>
-    <p class="summary">Designing electric-drive propellant pumps for an 8.8 kN LOX/ethanol engine, solo and from first principles.</p>
+    <p class="sub">Electric-drive propellant pumps for an 8.8 kN engine</p>
+    
+    <dl class="res-strip card">
+      <div><dt class="label">Impeller speed</dt><dd>20,000 rpm</dd></div><div><dt class="label">Shaft power</dt><dd>30 to 44 kW</dd></div><div><dt class="label">Status</dt><dd>First 3D prints in dry fit</dd></div>
+    </dl>
     
     
   </header>
 
   <div class="pbody">
     <aside class="side card">
-      <span class="label">Title block</span>
-      <div class="row"><span class="label">Tag</span><b>TM-01</b></div>
       <div class="row"><span class="label">Role</span><b>Sole designer</b></div>
       <div class="row"><span class="label">Org</span><b>Personal project</b></div>
       <div class="row"><span class="label">Period</span><b>2026 - Present</b></div>
-      <div class="row"><span class="label">Status</span><b><span class="live"></span>Active</b></div>
-      <ul><li>Turbomachinery design</li><li>Requirements derivation</li><li>Cavitation and NPSH analysis</li><li>Rotordynamics</li><li>Parametric CAD (Python / CadQuery)</li><li>Test planning and safety engineering</li></ul>
-      
-      <nav class="toc"><a href="#the-problem">The problem</a><a href="#constraints">Constraints</a><a href="#design-decisions">Design decisions</a><a href="#what-i-built">What I built</a><a href="#validation">Validation</a><a href="#status">Status</a></nav>
-      
+      <ul><li>Turbomachinery design</li><li>Cavitation and NPSH analysis</li><li>Rotordynamics</li><li>Parametric CAD (Python / CadQuery)</li></ul>
     </aside>
-    <article class="prose"><h2 id="the-problem">The problem</h2>
-<p><a href="clementine.html">Clementine</a> is pressure-fed: heavy GN2 and tanks, and tank pressure
-caps engine performance. I am designing electric-driven pumps instead, the approach
-Rocket Lab flies on Rutherford, working back from Clementine's 8.8 kN, 600 psig engine.
-This is the pump end of a turbopump; turbine drive is a later phase.</p>
-<h2 id="constraints">Constraints</h2>
+    <article class="prose"><h2 id="problem">Problem</h2>
+<p><a href="clementine.html">Clementine</a> is pressure-fed: its tanks are heavy, and tank pressure caps
+engine performance. Pumps remove that limit.</p>
+<h2 id="key-decisions">Key decisions</h2>
 <ul>
-<li>Solo and from first principles: every number derived and cited</li>
-<li>LOX service: cavitation, compatibility, and oxygen cleanliness (CGA G-4.1, ASTM G93)</li>
-</ul>
-<h2 id="design-decisions">Design decisions</h2>
-<ul>
-<li><strong>Derived the requirements myself.</strong> <span class="math-inline">$\dot{m} = F/(I_{sp}\,g_0)$</span> gives 441 m of head for
-  LOX and 806 m for ethanol, 30 to 44 kW of shaft power. Doing it myself caught a units
-  error on the data sheet I was given.</li>
-<li><strong>Electric drive, two independent pumps.</strong> Far simpler than a gas-generator turbine,
-  and LOX and ethanol want different speeds.</li>
-<li><strong>No inducer.</strong> LOX at its boiling point gives negative suction margin. Instead of
-  adding the hardest part to machine, I set a requirement: pad the LOX tank to 3 to 4 bar.</li>
-<li><strong>Semi-open impeller.</strong> 20,000 rpm, 83.6 mm, six blades. A closed impeller's 1.4 mm
-  passages cannot be machined or inspected for oxygen cleanliness.</li>
-<li><strong>Balanced axial thrust.</strong> About 15 kN on the impeller, cut to a few hundred newtons with
-  a back wear ring and six balance holes. Shaft critical speed sits at 3.3x running speed.</li>
-</ul>
-<h2 id="what-i-built">What I built</h2>
-<ul>
-<li>Parametric pump CAD in Python (CadQuery): change one input and every part regenerates</li>
-<li>A sizing tool that runs engine data to impeller geometry and cavitation margin, and
-  flags designs that cannot be machined</li>
-<li>First 3D-printed parts, in dry fit</li>
-</ul>
-<h2 id="validation">Validation</h2>
-<ul>
-<li>Second-method checks caught three errors: a wrong-radius thrust estimate (8 kN was
-  really 15 kN), a volute 2.6x too big, and a motor 200x too small (<span class="math-inline">$P = \tau\,\omega$</span>).</li>
-<li>The 3D prints caught three bugs the math missed, including an impeller resting on its
-  blade tips. All fixed in CAD.</li>
-<li>Water test plan: affinity laws scale water results to LOX at about 4% of full power,
-  with abort criteria. Rig cost: roughly 600 to 1,100 dollars.</li>
+<li><strong>Electric drive</strong>, far simpler than a gas-generator turbine.</li>
+<li><strong>Semi-open impeller</strong>, because a closed one's 1.4 mm passages cannot be machined or
+  inspected for oxygen cleanliness.</li>
+<li><strong>Balanced axial thrust</strong>, cut from about 15 kN to a few hundred newtons.</li>
 </ul>
 <h2 id="status">Status</h2>
-<p>Not in metal yet. The ethanol pump's 0.7 mm exit width is too narrow to machine; the fix
-depends on which motor I source. Next: source the motor, machine aluminum, run the water
-test.</p></article>
+<p>Not in metal yet. The 3D prints caught three bugs the math missed, all fixed in CAD. Next:
+source the motor, machine aluminum, run the water test.</p></article>
   </div>
 
   

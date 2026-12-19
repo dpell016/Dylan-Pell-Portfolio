@@ -31,6 +31,7 @@ collections:
     summary: '{{fields.order}} — {{title}}'
     fields:
       - { name: slug, label: 'Slug (page URL, e.g. clementine)', widget: string }
+      - { name: aliases, label: 'Old page slugs that redirect here (optional)', widget: list, required: false }
       - { name: title, label: Title, widget: string }
       - { name: subtitle, label: Subtitle, widget: string }
       - { name: tag, label: 'Tag (e.g. FS-03)', widget: string }
@@ -38,12 +39,11 @@ collections:
       - { name: org, label: Organization, widget: string }
       - { name: period, label: 'Period (e.g. 2025 - Present)', widget: string }
       - { name: status, label: Status, widget: select, options: [active, complete] }
-      - { name: order, label: 'Order (lower = higher on the timeline)', widget: number, value_type: int }
+      - { name: order, label: 'Order (lower = earlier on the front page)', widget: number, value_type: int }
       - { name: featured, label: 'Include in the PDF?', widget: boolean, default: true }
       - { name: summary, label: Summary, widget: text }
-      - { name: did, label: 'What I did (one short line, front-page table)', widget: string, required: false }
-      - { name: outcome, label: 'Outcome (one short line, front-page table)', widget: string, required: false }
-      - { name: selected, label: 'Show as a top card on the front page?', widget: boolean, default: false, required: false }
+      - { name: did, label: 'What I did (one short line, front-page card)', widget: string, required: false }
+      - { name: outcome, label: 'Outcome (one short line, front-page card)', widget: string, required: false }
       - { name: skills, label: Skills, widget: list }
       - { name: hero, label: 'Hero image path (optional)', widget: string, required: false }
       - name: results
